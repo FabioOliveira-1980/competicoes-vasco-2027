@@ -1,0 +1,7 @@
+# Gerados pelo atualizador (mudam a cada 15 minutos)
+dados/
+logs/
+*.tmp
+
+# Configuração local do Claude (caminhos deste computador)
+.claude/

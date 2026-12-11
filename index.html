@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competições Vasco 2027</title>
+<style>
+  :root { --fundo:#f4f5f7; --cartao:#fff; --texto:#1b1e24; --suave:#6b7280; --linha:#e6e8ec; --destaque:#fff7d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--fundo); color:var(--texto); }
+  /* Faixa preta: logo à esquerda com a mesma margem em cima e embaixo (16px); abas centralizadas na página. */
+  header { --margem:16px; --logo:120px; position:relative; background:#111; color:#fff; min-height:calc(var(--logo) + 2 * var(--margem));
+    padding:var(--margem) 28px 0; display:flex; flex-direction:column; justify-content:space-between; }
+  header .logo { position:absolute; left:28px; top:var(--margem); width:var(--logo); height:var(--logo); object-fit:contain; }
+  .topo { margin-left:calc(var(--logo) + 20px); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 20px; }
+  /* Título com o meio na mesma altura do meio do logo. */
+  header h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--margem) + var(--logo) / 2);
+    transform:translateY(-50%); margin:0; font-size:32px; line-height:1.2; }
+  .topo { justify-content:flex-end; }
+  .infos { text-align:right; color:#c8c8c8; font-size:16px; line-height:1.5; margin-top:6px; }
+  .infos .assinatura { color:#fff; font-weight:600; }
+  .abas { display:flex; justify-content:center; gap:6px; }
+  .abas button { background:transparent; color:#bbb; border:0; border-bottom:3px solid transparent; padding:10px 18px; font-size:19px; cursor:pointer; font-family:inherit; }
+  @media (max-width:700px) {
+    header { --logo:72px; }
+    header h1 { position:static; transform:none; font-size:24px; }
+    .topo { justify-content:flex-start; }
+    .infos { text-align:left; font-size:14px; }
+  }
+  .abas button.ativa { color:#fff; border-bottom-color:#fff; font-weight:600; }
+  main { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px; align-items:start; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  section { background:var(--cartao); border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); padding:16px; }
+  h2 { margin:0 0 14px; font-size:21px; }
+  table { width:100%; border-collapse:collapse; font-size:16.5px; }
+  th { color:var(--suave); font-weight:600; font-size:14px; text-align:center; padding:7px 5px; border-bottom:2px solid var(--linha); }
+  td { text-align:center; padding:8px 5px; border-bottom:1px solid var(--linha); }
+  td.time, th.time { text-align:left; }
+  td.time { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  td.pos { font-weight:700; border-left:4px solid transparent; }
+  td.pts { font-weight:700; }
+  tr.destaque td { background:var(--destaque); font-weight:600; }
+  img.escudo { width:28px; height:28px; object-fit:contain; }
+  .ultimos span { display:inline-block; width:19px; height:19px; line-height:19px; border-radius:50%; font-size:11px; color:#fff; margin:0 1px; }
+  .V { background:#1f9d55; } .E { background:#9ca3af; } .D { background:#d64545; }
+  .legenda { display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:14px; color:var(--suave); }
+  .legenda i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .nav button { border:1px solid var(--linha); background:#fff; border-radius:6px; padding:4px 14px; font-size:22px; cursor:pointer; }
+  .nav button:disabled { opacity:.3; cursor:default; }
+  .jogo { border-bottom:1px solid var(--linha); padding:10px 0; }
+  .jogo .info { font-size:14px; color:var(--suave); text-align:center; margin-bottom:6px; }
+  .jogo .placar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; font-size:16.5px; }
+  .jogo .placar .m { display:flex; justify-content:flex-end; align-items:center; gap:8px; text-align:right; }
+  .jogo .placar .v { display:flex; align-items:center; gap:8px; }
+  .jogo .gols { font-weight:700; font-size:21px; min-width:72px; text-align:center; }
+  .jogo .gols input { width:44px; height:38px; font-size:20px; font-weight:700; text-align:center; border:1px solid #c9cdd4; border-radius:6px; font-family:inherit; -moz-appearance:textfield; }
+  .jogo .gols input::-webkit-inner-spin-button, .jogo .gols input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  .jogo .gols input:focus { outline:2px solid #2f6fdb; border-color:transparent; }
+  .jogo .real { font-size:13px; color:var(--suave); display:block; font-weight:400; }
+  .jogo.destaque { background:var(--destaque); }
+  .controles { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; font-size:15px; }
+  .controles .grupo { display:inline-flex; border:1px solid var(--linha); border-radius:8px; overflow:hidden; }
+  .controles .grupo button { border:0; background:#fff; padding:8px 14px; cursor:pointer; font-family:inherit; font-size:15px; }
+  .controles .grupo button.ativo { background:#111; color:#fff; }
+  .controles .limpar { border:1px solid #e5b4b4; color:#b33; background:#fff; border-radius:8px; padding:8px 14px; cursor:pointer; font-family:inherit; font-size:15px; }
+  .controles .conta { color:var(--suave); margin-left:auto; }
+  header h1 { display:flex; align-items:center; gap:4px; }
+  header h1 .seta { background:transparent; border:0; color:#9a9a9a; font-size:36px; line-height:1; padding:0 8px 4px; cursor:pointer; font-family:inherit; }
+  header h1 .seta:hover { color:#fff; }
+  .fases { max-width:1200px; margin:18px auto 0; padding:0 16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .fases button { border:1px solid #c9cdd4; background:#fff; border-radius:999px; padding:7px 16px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .fases button.ativa { background:#111; color:#fff; border-color:#111; }
+  main.mata { grid-template-columns:1fr; }
+  .confrontos { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:14px; }
+  .confronto { border:1px solid var(--linha); border-radius:10px; padding:10px 12px; }
+  .confronto h3 { margin:0 0 4px; font-size:16px; color:var(--suave); font-weight:600; }
+  .confronto .resumo { text-align:center; font-size:15px; padding:8px 0 2px; }
+  .confronto .resumo b { color:#1f7a45; }
+  .confronto .penaltis { display:flex; justify-content:center; align-items:center; gap:8px; font-size:15px; padding-top:6px; }
+  .confronto .penaltis input { width:44px; height:34px; font-size:18px; font-weight:700; text-align:center; border:1px solid #c9cdd4; border-radius:6px; }
+  .rotulo { color:var(--suave); font-style:italic; }
+  h3.grupo { margin:18px 0 6px; font-size:17px; }
+  h3.grupo:first-of-type { margin-top:0; }
+  .aviso-pequeno { max-width:1200px; margin:12px auto 0; padding:0 16px; text-align:center; color:var(--suave); font-size:15px; }
+  .aviso { max-width:700px; margin:60px auto; text-align:center; font-size:21px; }
+  @media (max-width:600px) { .esconde-celular { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div class="topo">
+    <h1><button class="seta" id="campAnt" aria-label="Campeonato anterior">‹</button><span id="titulo"></span><button class="seta" id="campProx" aria-label="Próximo campeonato">›</button></h1>
+    <div class="infos">
+      <div id="atualizado"></div>
+      <div class="assinatura">Feito por Fabio Oliveira</div>
+    </div>
+  </div>
+  <nav class="abas">
+    <button id="abaOficial">Tabela oficial</button>
+    <button id="abaSimulador">Simulador</button>
+  </nav>
+</header>
+<div id="conteudo"></div>
+<script src="dados/brasileirao.js"></script>
+<script src="dados/carioca.js"></script>
+<script src="dados/copa-do-brasil.js"></script>
+<script src="dados/sul-americana.js"></script>
+<script src="classificacao.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "destaque": "Vasco",
+  "intervaloMinutos": 15,
+  "campeonatos": [
+    {
+      "id": "carioca",
+      "nome": "Campeonato Carioca",
+      "ano": 2027,
+      "fonte": "ge-ferj-carioca",
+      "escudos": {
+        "americano": "americano.png",
+        "bangu": "bangu.png",
+        "boavista": "boavista.png",
+        "madureira": "madureira.png",
+        "nova iguacu": "nova-iguacu.png",
+        "portuguesa": "portuguesa-rj.png",
+        "sampaio correa": "sampaio-correa.png",
+        "volta redonda": "volta-redonda.png"
+      }
+    },
+    {
+      "id": "brasileirao",
+      "nome": "Brasileirão Série A",
+      "ano": 2027,
+      "fonte": "cbf-brasileirao",
+      "serie": "a",
+      "zonas": [
+        {
+          "de": 1,
+          "ate": 4,
+          "nome": "Libertadores",
+          "cor": "#1f9d55"
+        },
+        {
+          "de": 5,
+          "ate": 6,
+          "nome": "Pré-Libertadores",
+          "cor": "#7cc576"
+        },
+        {
+          "de": 7,
+          "ate": 12,
+          "nome": "Sul-Americana",
+          "cor": "#2f6fdb"
+        },
+        {
+          "de": 17,
+          "ate": 20,
+          "nome": "Rebaixamento",
+          "cor": "#d64545"
+        }
+      ],
+      "anoReserva": 2026
+    },
+    {
+      "id": "sul-americana",
+      "nome": "Sul-Americana",
+      "ano": 2027,
+      "fonte": "espn-sul-americana",
+      "ligaEspn": "conmebol.sudamericana",
+      "anoReserva": 2026
+    },
+    {
+      "id": "copa-do-brasil",
+      "nome": "Copa do Brasil",
+      "ano": 2027,
+      "fonte": "cbf-copa",
+      "escudosPorNome": false,
+      "anoReserva": 2026
+    }
+  ],
+  "escudos": {
+    "athletico": "athletico-pr.png",
+    "atletico mineiro": "atletico-mg.png",
+    "atletico mg": "atletico-mg.png",
+    "bahia": "bahia.png",
+    "botafogo": "botafogo.png",
+    "bragantino": "bragantino.png",
+    "chapecoense": "chapecoense.png",
+    "corinthians": "corinthians.png",
+    "coritiba": "coritiba.png",
+    "cruzeiro": "cruzeiro.png",
+    "flamengo": "flamengo.png",
+    "fluminense": "fluminense.png",
+    "fortaleza": "fortaleza.png",
+    "gremio": "gremio.png",
+    "internacional": "internacional.png",
+    "juventude": "juventude.png",
+    "mirassol": "mirassol.png",
+    "novorizontino": "novorizontino.png",
+    "palmeiras": "palmeiras.png",
+    "remo": "remo.png",
+    "santos": "santos.png",
+    "sao paulo": "sao-paulo.png",
+    "vasco": "vasco.png",
+    "vila nova": "vila-nova.png",
+    "vitoria": "vitoria.png"
+  }
+}

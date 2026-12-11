@@ -1,0 +1,73 @@
+# Competições Vasco 2027
+
+Tabela oficial e simulador de 4 campeonatos: **Brasileirão Série A**, **Campeonato Carioca**, **Copa do Brasil** e **Sul-Americana**.
+
+## Como abrir
+Dê dois cliques em `index.html`. A página recarrega sozinha a cada 5 minutos (na aba Tabela oficial).
+- **‹ ›** ao lado do nome: troca de campeonato.
+- Botões redondos abaixo do topo: troca de fase (grupos, quartas, semifinal…).
+
+## Simulador
+Na aba **Simulador**, digite os placares e tudo é recalculado na hora.
+- **A partir de hoje**: jogos já disputados ficam com o placar real; você preenche os que faltam.
+- **Do zero**: todos os jogos em branco.
+- Mata-mata: com ida e volta, mostra a soma. Se empatar, aparecem os campos de **pênaltis**.
+- **Carioca**: a chave se monta sozinha (1º A x 4º A, vencedores para a semifinal, perdedores das quartas para a Taça Rio).
+- **Copa do Brasil** e **Sul-Americana**: as fases seguintes dependem de sorteio, então só aparecem depois do sorteio.
+- Os palpites ficam salvos no navegador, separados por campeonato e por modo. **Limpar palpites** apaga os do campeonato aberto.
+- A atualização automática não mexe nos palpites.
+
+Desempate usado no simulador:
+- Brasileirão e Carioca: pontos, vitórias, saldo, gols pró, confronto direto, cartões, ordem alfabética (no lugar do sorteio).
+- Sul-Americana: pontos, saldo, gols pró, gols como visitante, ordem alfabética.
+
+## De onde vêm os dados
+| Campeonato | Fonte |
+|---|---|
+| Brasileirão, Copa do Brasil | site da CBF |
+| Carioca | ge.globo (grupos e chave) + FERJ (lista de jogos) |
+| Sul-Americana | ESPN (não oficial) |
+
+ge e ESPN não são fontes oficiais e podem mudar sem aviso. O ge só mostra a edição atual do Carioca.
+
+## Troca de ano (automática)
+Em `config.json`, cada campeonato tem `"ano": 2027` e `"anoReserva": 2026`.
+Enquanto a edição 2027 não for publicada, a página mostra a de 2026 com um aviso. Quando a tabela de 2027 sair, ela troca sozinha.
+Depois de trocar, não volta para 2026 nem se a fonte falhar: mantém os dados de 2027 que já tinha.
+O Carioca já está em 2027 e não tem reserva (o ge só mostra a edição atual).
+Para 2028: mude `"ano"` para 2028 e `"anoReserva"` para 2027.
+
+Outras opções do `config.json`:
+- `destaque`: time destacado (hoje "Vasco").
+- `zonas` (Brasileirão): faixas de cores. Confira a cada temporada.
+- `escudos`: qual arquivo da pasta `escudos/` cada time usa.
+
+## Escudos
+Ficam na pasta `escudos/` (copiados de `D:\Escudos dos Times e Foto dos Estadios\BRASILEIRÃO 2027` e `CARIOCÃO 2027`).
+Para trocar um escudo, substitua o arquivo mantendo o mesmo nome. Time sem escudo próprio usa o da fonte.
+Sem logos das competições (decisão do Fabio).
+
+## Como atualiza
+O Agendador de Tarefas do Windows roda a tarefa **"Competicoes Vasco 2027"** a cada 15 minutos.
+Ela busca os 4 campeonatos e salva em `dados/<campeonato>.js`.
+Só funciona com o computador ligado, internet e o HD D: conectado.
+
+Para atualizar na hora, abra o PowerShell nesta pasta e rode:
+```
+node atualizar.js
+```
+Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `copa-do-brasil`, `sul-americana`).
+
+## Conferir o cálculo
+`node teste.js` compara o cálculo do simulador com as tabelas oficiais (Brasileirão e Sul-Americana).
+
+## Se der problema
+Veja `logs/atualizacao.log`. Cada campeonato escreve uma linha; erros começam com `ERRO`.
+Se um campeonato der erro, a página continua mostrando os últimos dados dele que deram certo; os outros seguem normais.
+
+## Como desligar
+No PowerShell:
+```
+Disable-ScheduledTask -TaskName "Competicoes Vasco 2027"
+```
+Para religar, use `Enable-ScheduledTask`. Para remover de vez, use `Unregister-ScheduledTask`.
