@@ -6,6 +6,7 @@
 - **CONMEBOL desempata diferente da CBF**: pontos → saldo → gols pró → gols fora (saldo antes de vitórias). Em 2026, Juventud (7 pts, 1 V, +3) ficou à frente de Puerto Cabello (7 pts, 2 V, −3). Cada campeonato tem seu `desempate` na fase; teste contra a tabela oficial.
 - **Erro da API nem sempre é "sem dados"**: a CBF dá HTTP 500 na Copa do Brasil 2027 só porque não há jogos. Detecte "não publicado" por um sinal próprio (`phasesList:[]`), nunca pelo erro, senão um dia de instabilidade apaga dados bons.
 - **Não rodar o atualizador várias vezes seguidas contra a CBF**: depois de ~8 execuções em 10 min ela respondeu HTTP 429 (pedidos demais). Nos testes, rode um campeonato só (`node atualizar.js carioca`) e espere entre as rodadas.
+- **git push que pede login: rodar numa aba visível do Terminal**, não em segundo plano. Em segundo plano o login do navegador não se completou e o GitHub respondeu "Repository not found" (que, em repositório privado, quer dizer "sem acesso", não "não existe").
 - **Aproveitamento da CBF é cortado, não arredondado** (82 pts em 38 jogos = 71,9% → 71%). Use Math.floor.
 - **Comentário `//` no fim de uma linha com `}`** engole a chave. Ponha o comentário na linha de cima.
 - **Para ver a página no painel do app, use o servidor local** (`.claude/launch.json`, "pagina", porta 8765). Cópias de teste embutidas confundiram o Fabio (achou que faltavam escudos) e o painel não abre arquivos da pasta do projeto direto.

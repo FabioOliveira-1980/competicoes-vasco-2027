@@ -1,5 +1,8 @@
-# Gerados pelo atualizador (mudam a cada 15 minutos)
-dados/
+# Os dados (dados/*.js) vão para o GitHub: é deles que o link do GitHub Pages lê.
+# Ficam de fora só o cache grande da FERJ e arquivos de trabalho do atualizador.
+dados/cache-ferj.ndjson
+dados/cache-ferj.ndjson.etag
+dados/escudos-por-id.json
 logs/
 *.tmp
 
