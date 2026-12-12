@@ -103,3 +103,4 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 - [x] Testar com o Brasileirão 2026 "voltando no tempo" (escondendo as últimas rodadas) e conferir se faz sentido
 - [ ] Ver as chances do Carioca com jogos de verdade (a partir da 1ª rodada de 2027, em 13/01) e conferir com as do ge/UFMG
 - [ ] Conferir se a FERJ publicou nova versão do regulamento 2027 (prazo de ajustes até ~12/12): https://ferj360.azurewebsites.net/futebolcarioca/documentos.php?competicao=152&ano=2027
+- [ ] Copa do Brasil 2027: 1ª fase sorteada em 10/12/2026 (só em notícia da CBF). Conferir no log a troca automática para 2027 quando a CBF preencher a tabela.
