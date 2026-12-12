@@ -48,9 +48,14 @@ Para trocar um escudo, substitua o arquivo mantendo o mesmo nome. Time sem escud
 Sem logos das competições (decisão do Fabio).
 
 ## Como atualiza
-O Agendador de Tarefas do Windows roda a tarefa **"Competicoes Vasco 2027"** a cada 15 minutos.
-Ela busca os 4 campeonatos e salva em `dados/<campeonato>.js`.
-Só funciona com o computador ligado, internet e o HD D: conectado.
+Desde 12/12/2026 quem atualiza são os **servidores do GitHub** (GitHub Actions), de 15 em 15 minutos, **com o computador desligado**.
+- A rotina fica em `.github/workflows/atualizar.yml`: roda `atualizar.js` (um campeonato por vez) e `publicar.js` (envia só se algo mudou de verdade). O site mostra a novidade 1 a 2 minutos depois.
+- Para ver como foi: no GitHub, aba **Actions** → "Atualizar dados" → a execução mostra um aviso por campeonato (ERRO em vermelho se a fonte falhar).
+- Para rodar na hora: Actions → "Atualizar dados" → **Run workflow**.
+- O GitHub às vezes atrasa as execuções agendadas (de alguns minutos a meia hora, em horário de muito movimento).
+- Se o repositório ficar **60 dias sem nenhuma mudança**, o GitHub pausa a rotina e manda um e-mail; é só reativar na aba Actions. (Em época de jogos, os próprios dados mudam e isso não acontece.)
+- A tarefa do Windows **"Competicoes Vasco 2027"** ficou **desligada**, para não brigar com o GitHub. Religar só se desligar a rotina do GitHub (aba Actions → "Atualizar dados" → Disable workflow).
+- Antes de enviar mudanças de código pelo computador, rode `git pull --rebase`: o GitHub faz commits de dados sozinho.
 
 Para atualizar na hora, abra o PowerShell nesta pasta e rode:
 ```
@@ -60,8 +65,7 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 
 ## Link público (GitHub Pages)
 **https://fabiooliveira-1980.github.io/competicoes-vasco-2027/** abre em qualquer lugar, para qualquer pessoa.
-- Depois de cada atualização, o `publicar.js` envia os dados ao GitHub (só quando placar, jogos ou classificação mudam). O GitHub leva 1 a 2 minutos para mostrar.
-- O envio aparece no `logs/atualizacao.log` como `GitHub: enviado`. Falha aparece como `ERRO GitHub` e é tentada de novo na vez seguinte.
+- Os envios de dados aparecem no histórico do repositório como "Dados atualizados dd/mm hh:mm", feitos por github-actions[bot].
 - Configuração no GitHub: Settings → Pages → Fonte "Implantar a partir de uma ramificação", ramo **main**, pasta **/ (raiz)**, domínio personalizado vazio.
 - Para tirar do ar: em Settings → Pages, troque o ramo para "Nenhum" e salve.
 
@@ -85,12 +89,9 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 `node teste.js` compara o cálculo do simulador com as tabelas oficiais (Brasileirão e Sul-Americana).
 
 ## Se der problema
-Veja `logs/atualizacao.log`. Cada campeonato escreve uma linha; erros começam com `ERRO`.
+Veja a aba **Actions** do repositório (um aviso por campeonato). Rodando pelo computador, veja `logs/atualizacao.log`; erros começam com `ERRO`.
 Se um campeonato der erro, a página continua mostrando os últimos dados dele que deram certo; os outros seguem normais.
 
 ## Como desligar
-No PowerShell:
-```
-Disable-ScheduledTask -TaskName "Competicoes Vasco 2027"
-```
-Para religar, use `Enable-ScheduledTask`. Para remover de vez, use `Unregister-ScheduledTask`.
+No GitHub: aba Actions → "Atualizar dados" → "..." → **Disable workflow** (para religar, Enable workflow).
+A tarefa antiga do Windows já está desligada; para voltar a atualizar pelo computador, rode no PowerShell `Enable-ScheduledTask -TaskName "Competicoes Vasco 2027"` (e desligue a do GitHub).
