@@ -7,11 +7,11 @@
 <meta name="claude:search" content="Tabelas de classificação e simulador de campeonatos de futebol em que o Vasco joga: Brasileirão Série A, Carioca, Copa do Brasil e Sul-Americana. A pessoa troca de campeonato pelas setas, vê a tabela oficial e digita placares para simular a classificação e o mata-mata. Faixa preta no topo com logo, tabelas brancas com escudos dos clubes.">
 
 <style>
-  :root { --fundo:#f4f5f7; --cartao:#fff; --texto:#1b1e24; --suave:#6b7280; --linha:#e6e8ec; --destaque:#fff7d6; }
+  :root { --fundo:#f4f5f7; --cartao:#fff; --texto:#1b1e24; --suave:#6b7280; --linha:#e6e8ec; --destaque:#fff7d6; --faixa:#fff; --faixa-texto:#1b1e24; --faixa-suave:#6b7280; --faixa-borda:#c9cdd4; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--fundo); color:var(--texto); }
   /* Faixa preta: logo à esquerda com a mesma margem em cima e embaixo (16px); abas centralizadas na página. */
-  header { --margem:16px; --logo:120px; position:relative; background:#111; color:#fff; min-height:calc(var(--logo) + 2 * var(--margem));
+  header { --margem:16px; --logo:120px; position:relative; background:var(--faixa); color:var(--faixa-texto); border-bottom:1px solid var(--linha); min-height:calc(var(--logo) + 2 * var(--margem));
     padding:var(--margem) 28px 0; display:flex; flex-direction:column; justify-content:space-between; }
   header .logo { position:absolute; left:28px; top:var(--margem); width:var(--logo); height:var(--logo); object-fit:contain; }
   .topo { margin-left:calc(var(--logo) + 20px); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 20px; }
@@ -19,17 +19,17 @@
   header h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--margem) + var(--logo) / 2);
     transform:translateY(-50%); margin:0; font-size:32px; line-height:1.2; }
   .topo { justify-content:flex-end; }
-  .infos { text-align:right; color:#c8c8c8; font-size:16px; line-height:1.5; margin-top:6px; }
-  .infos .assinatura { color:#fff; font-weight:600; }
+  .infos { text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.5; margin-top:6px; }
+  .infos .assinatura { color:var(--faixa-texto); font-weight:600; }
   .abas { display:flex; justify-content:center; gap:6px; }
-  .abas button { background:transparent; color:#bbb; border:0; border-bottom:3px solid transparent; padding:10px 18px; font-size:19px; cursor:pointer; font-family:inherit; }
+  .abas button { background:transparent; color:var(--faixa-suave); border:0; border-bottom:3px solid transparent; padding:10px 18px; font-size:19px; cursor:pointer; font-family:inherit; }
   @media (max-width:700px) {
     header { --logo:72px; }
     header h1 { position:static; transform:none; font-size:24px; }
     .topo { justify-content:flex-start; }
     .infos { text-align:left; font-size:14px; }
   }
-  .abas button.ativa { color:#fff; border-bottom-color:#fff; font-weight:600; }
+  .abas button.ativa { color:var(--faixa-texto); border-bottom-color:var(--faixa-texto); font-weight:600; }
   main { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px; align-items:start; }
   @media (max-width:900px) { main { grid-template-columns:1fr; } }
   section { background:var(--cartao); border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); padding:16px; }
@@ -69,7 +69,7 @@
   .controles .conta { color:var(--suave); margin-left:auto; }
   header h1 { display:flex; align-items:center; gap:4px; }
   header h1 .seta { background:transparent; border:0; color:#9a9a9a; font-size:36px; line-height:1; padding:0 8px 4px; cursor:pointer; font-family:inherit; }
-  header h1 .seta:hover { color:#fff; }
+  header h1 .seta:hover { color:var(--faixa-texto); }
   .fases { max-width:1200px; margin:18px auto 0; padding:0 16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
   .fases button { border:1px solid #c9cdd4; background:#fff; border-radius:999px; padding:7px 16px; font-size:15px; cursor:pointer; font-family:inherit; }
   .fases button.ativa { background:#111; color:#fff; border-color:#111; }
@@ -88,12 +88,11 @@
   .aviso { max-width:700px; margin:60px auto; text-align:center; font-size:21px; }
   @media (max-width:600px) { .esconde-celular { display:none; } }
   /* Botão de modo claro/escuro, embaixo da assinatura. */
-  .botao-tema { margin-top:6px; background:transparent; color:#c8c8c8; border:1px solid #555; border-radius:999px; padding:3px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
-  .botao-tema:hover { color:#fff; border-color:#999; }
+  .botao-tema { margin-top:6px; background:transparent; color:var(--faixa-suave); border:1px solid var(--faixa-borda); border-radius:999px; padding:3px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .botao-tema:hover { color:var(--faixa-texto); border-color:var(--faixa-suave); }
   /* Modo escuro: troca as cores básicas e os fundos brancos fixos. */
   :root { color-scheme:light; }
-  :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0f1115; --cartao:#1a1d23; --texto:#e6e8ec; --suave:#9ca3af; --linha:#2c313a; --destaque:#3b3416; }
-  [data-tema="escuro"] header { border-bottom:1px solid #2c313a; }
+  :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0f1115; --cartao:#1a1d23; --texto:#e6e8ec; --suave:#9ca3af; --linha:#2c313a; --destaque:#3b3416; --faixa:#111; --faixa-texto:#fff; --faixa-suave:#c8c8c8; --faixa-borda:#555; }
   [data-tema="escuro"] section { box-shadow:none; border:1px solid var(--linha); }
   [data-tema="escuro"] .nav button, [data-tema="escuro"] .controles .grupo button, [data-tema="escuro"] .controles .limpar,
   [data-tema="escuro"] .fases button { background:var(--cartao); color:var(--texto); border-color:#3a404b; }
