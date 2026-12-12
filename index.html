@@ -87,7 +87,23 @@
   .aviso-pequeno { max-width:1200px; margin:12px auto 0; padding:0 16px; text-align:center; color:var(--suave); font-size:15px; }
   .aviso { max-width:700px; margin:60px auto; text-align:center; font-size:21px; }
   @media (max-width:600px) { .esconde-celular { display:none; } }
+  /* Botão de modo claro/escuro, embaixo da assinatura. */
+  .botao-tema { margin-top:6px; background:transparent; color:#c8c8c8; border:1px solid #555; border-radius:999px; padding:3px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .botao-tema:hover { color:#fff; border-color:#999; }
+  /* Modo escuro: troca as cores básicas e os fundos brancos fixos. */
+  :root { color-scheme:light; }
+  :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0f1115; --cartao:#1a1d23; --texto:#e6e8ec; --suave:#9ca3af; --linha:#2c313a; --destaque:#3b3416; }
+  [data-tema="escuro"] header { border-bottom:1px solid #2c313a; }
+  [data-tema="escuro"] section { box-shadow:none; border:1px solid var(--linha); }
+  [data-tema="escuro"] .nav button, [data-tema="escuro"] .controles .grupo button, [data-tema="escuro"] .controles .limpar,
+  [data-tema="escuro"] .fases button { background:var(--cartao); color:var(--texto); border-color:#3a404b; }
+  [data-tema="escuro"] .controles .grupo button.ativo, [data-tema="escuro"] .fases button.ativa { background:#e6e8ec; color:#111; border-color:#e6e8ec; }
+  [data-tema="escuro"] .controles .limpar { color:#f08a8a; border-color:#7a3a3a; }
+  [data-tema="escuro"] .jogo .gols input, [data-tema="escuro"] .confronto .penaltis input { background:#0f1115; color:var(--texto); border-color:#3a404b; }
+  [data-tema="escuro"] .confronto .resumo b { color:#4cc38a; }
+  [data-tema="escuro"] img.escudo { filter:drop-shadow(0 0 1px rgba(255,255,255,.55)); }
 </style>
+<script src="tema.js"></script>
 </head>
 <body>
 <header>
@@ -96,7 +112,8 @@
     <h1><button class="seta" id="campAnt" aria-label="Campeonato anterior">‹</button><span id="titulo"></span><button class="seta" id="campProx" aria-label="Próximo campeonato">›</button></h1>
     <div class="infos">
       <div id="atualizado"></div>
-      <div class="assinatura">Feito por Fabio Oliveira</div>
+      <div class="assinatura">Desenvolvido por Fabio Oliveira</div>
+      <button class="botao-tema" id="botaoTema" type="button"></button>
     </div>
   </div>
   <nav class="abas">

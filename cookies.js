@@ -15,9 +15,10 @@
 
   const estilo = document.createElement('style');
   estilo.textContent = `
-    .rodape { text-align:center; color:#6b7280; font-size:15px; padding:24px 16px 32px; }
-    .rodape a, .rodape button { color:#6b7280; font:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
-    .rodape a:hover, .rodape button:hover { color:#1b1e24; }
+    .rodape { text-align:center; color:var(--suave); font-size:15px; padding:24px 16px 32px; }
+    .rodape a, .rodape button { color:var(--suave); font:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+    .rodape a:hover, .rodape button:hover { color:var(--texto); }
+    [data-tema="escuro"] .aviso-cookies { border:1px solid #3a404b; }
     .aviso-cookies { position:fixed; left:16px; right:16px; bottom:16px; z-index:1000; max-width:860px; margin:0 auto;
       background:#111; color:#eee; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.3);
       padding:16px 20px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; font-family:"Segoe UI",system-ui,sans-serif; font-size:15.5px; line-height:1.5; }

@@ -70,6 +70,10 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 - `cookies.js`: aviso de cookies (Aceitar/Recusar) e rodapé com "Política de Privacidade" e "Preferências de cookies". A escolha fica no navegador do visitante.
 - Anúncios no futuro: o código do Google AdSense vai dentro de `quandoAceitarCookies(function () { ... })`, que só roda para quem clicou em "Aceitar".
 
+## Modo claro e escuro
+- `tema.js` (carregado no topo das duas páginas) liga o modo escuro e o botão "Modo escuro / Modo claro" embaixo da assinatura.
+- Sem escolha, segue o aparelho da pessoa; a escolha fica no navegador. As cores do modo escuro estão no fim do `<style>` de `index.html` e `privacidade.html` (`[data-tema="escuro"]`).
+
 ## Conferir o cálculo
 `node teste.js` compara o cálculo do simulador com as tabelas oficiais (Brasileirão e Sul-Americana).
 
