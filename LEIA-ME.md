@@ -58,6 +58,13 @@ node atualizar.js
 ```
 Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `copa-do-brasil`, `sul-americana`).
 
+## Link público (GitHub Pages)
+**https://fabiooliveira-1980.github.io/competicoes-vasco-2027/** abre em qualquer lugar, para qualquer pessoa.
+- Depois de cada atualização, o `publicar.js` envia os dados ao GitHub (só quando placar, jogos ou classificação mudam). O GitHub leva 1 a 2 minutos para mostrar.
+- O envio aparece no `logs/atualizacao.log` como `GitHub: enviado`. Falha aparece como `ERRO GitHub` e é tentada de novo na vez seguinte.
+- Configuração no GitHub: Settings → Pages → Fonte "Implantar a partir de uma ramificação", ramo **main**, pasta **/ (raiz)**, domínio personalizado vazio.
+- Para tirar do ar: em Settings → Pages, troque o ramo para "Nenhum" e salve.
+
 ## Conferir o cálculo
 `node teste.js` compara o cálculo do simulador com as tabelas oficiais (Brasileirão e Sul-Americana).
 

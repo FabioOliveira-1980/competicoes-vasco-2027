@@ -85,3 +85,10 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 ### Limites
 - O Carioca de 2026 não dá mais para testar pelo ge (ele só mostra 2027). Os testes do Carioca serão com os jogos de 2026 da FERJ e com a 1ª rodada de 2027.
 - Em 11/12 o site da CBF ficou fora do ar por um tempo (erro 504) e depois voltou.
+
+## Plano 4: GitHub e link público
+- [x] Repositório no GitHub (FabioOliveira-1980/competicoes-vasco-2027), público
+- [x] Dados (dados/*.js) no repositório; cache da FERJ fica de fora
+- [x] publicar.js: envia ao GitHub depois de cada atualização, só quando algo muda de verdade (testado: só a data mudando não envia)
+- [x] GitHub Pages ligado: https://fabiooliveira-1980.github.io/competicoes-vasco-2027/ (todos os arquivos respondem 200)
+- [ ] Ver no log o primeiro "GitHub: enviado" automático, na próxima mudança real dos dados
