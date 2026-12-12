@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Tabelas de classificação e simulador de campeonatos de futebol em que o Vasco joga: Brasileirão Série A, Carioca, Copa do Brasil e Sul-Americana. A pessoa troca de campeonato pelas setas, vê a tabela oficial e digita placares para simular a classificação e o mata-mata. Faixa preta no topo com logo, tabelas brancas com escudos dos clubes.">
 
 <style>
-  :root { --fundo:#f4f5f7; --cartao:#fff; --texto:#1b1e24; --suave:#6b7280; --linha:#e6e8ec; --destaque:#fff7d6; --faixa:#fff; --faixa-texto:#1b1e24; --faixa-suave:#6b7280; --faixa-borda:#c9cdd4; }
+  :root { --fundo:#f4f5f7; --cartao:#fff; --texto:#1b1e24; --suave:#6b7280; --linha:#e6e8ec; --destaque:#fff7d6; --faixa:#111; --faixa-texto:#fff; --faixa-suave:#c8c8c8; --faixa-borda:#555; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--fundo); color:var(--texto); }
   /* Faixa preta: logo à esquerda com a mesma margem em cima e embaixo (16px); abas centralizadas na página. */
@@ -92,7 +92,7 @@
   .botao-tema:hover { color:var(--faixa-texto); border-color:var(--faixa-suave); }
   /* Modo escuro: troca as cores básicas e os fundos brancos fixos. */
   :root { color-scheme:light; }
-  :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0f1115; --cartao:#1a1d23; --texto:#e6e8ec; --suave:#9ca3af; --linha:#2c313a; --destaque:#3b3416; --faixa:#111; --faixa-texto:#fff; --faixa-suave:#c8c8c8; --faixa-borda:#555; }
+  :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0f1115; --cartao:#1a1d23; --texto:#e6e8ec; --suave:#9ca3af; --linha:#2c313a; --destaque:#3b3416; --faixa:#fff; --faixa-texto:#1b1e24; --faixa-suave:#6b7280; --faixa-borda:#c9cdd4; }
   [data-tema="escuro"] section { box-shadow:none; border:1px solid var(--linha); }
   [data-tema="escuro"] .nav button, [data-tema="escuro"] .controles .grupo button, [data-tema="escuro"] .controles .limpar,
   [data-tema="escuro"] .fases button { background:var(--cartao); color:var(--texto); border-color:#3a404b; }
