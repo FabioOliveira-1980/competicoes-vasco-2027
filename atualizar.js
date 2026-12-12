@@ -55,7 +55,7 @@ function jaTemEdicaoNova(camp) {
 function lerSalvo(camp) {
   try {
     const texto = fs.readFileSync(path.join(PASTA, 'dados', `${camp.id}.js`), 'utf8');
-    return JSON.parse(texto.slice(texto.indexOf('= ') + 2).trim().replace(/;$/, ''));
+    return JSON.parse(texto.slice(texto.indexOf('] = ') + 4).trim().replace(/;$/, ''));
   } catch { return null; }
 }
 
