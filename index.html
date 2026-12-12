@@ -96,6 +96,10 @@
   th.chance, td.chance { white-space:nowrap; }
   td.chance { font-variant-numeric:tabular-nums; }
   th.chance.primeira, td.chance.primeira { border-left:2px solid var(--linha); padding-left:8px; }
+  .so-celular { display:none; }
+  @media (max-width:600px) { .so-celular { display:table-cell; } }
+  tr.grupo-chances th { border-bottom:0; padding-bottom:0; }
+  tr.grupo-chances th.chance { color:var(--texto); font-size:13.5px; white-space:normal; }
   .nota-chances { margin:10px 0 0; font-size:13.5px; color:var(--suave); }
   /* Botão de modo claro/escuro, embaixo da assinatura. */
   .botao-tema { margin-top:6px; background:transparent; color:var(--faixa-suave); border:1px solid var(--faixa-borda); border-radius:999px; padding:3px 12px; font-size:14px; cursor:pointer; font-family:inherit; }

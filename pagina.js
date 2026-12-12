@@ -7,7 +7,9 @@
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const nome = (n) => String(n || '').replace(/\s+(SAF|Saf|S\.A\.F\.?|S\/A|FC)$/, '');
+  // Nomes curtos para caber na tabela (o nome oficial da fonte continua nos dados).
+  const NOME_CURTO = { 'Athletico Paranaense': 'Athletico-PR', 'Atlético Mineiro': 'Atlético-MG', 'Red Bull Bragantino': 'RB Bragantino', 'Vasco da Gama': 'Vasco' };
+  const nome = (n) => { const x = String(n || '').replace(/\s+(SAF|Saf|S\.A\.F\.?|S\/A|FC)$/, ''); return NOME_CURTO[x] || x; };
 
   // Armazenamento do navegador pode estar bloqueado: nunca deixar a página quebrar por isso.
   const guardar = {
@@ -78,8 +80,17 @@
         <td class="esconde-celular">${t.aprov}%</td>${comUltimos ? `<td class="ultimos esconde-celular">${ult}</td>` : ''}${chances
           ? chances.colunas.map((col, k) => `<td class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}">${pct((chances.times[t.id] || [])[k])}</td>`).join('') : ''}</tr>`;
     }).join('');
+    // Linha de cima com "Probabilidades por Time" sobre as colunas de chances.
+    // No celular há menos colunas visíveis, então essa linha tem uma versão própria para cada tamanho.
+    let grupo = '';
+    if (chances) {
+      const antesPc = 11 + (comUltimos ? 1 : 0), antesCel = 4;
+      const nPc = chances.colunas.length, nCel = chances.colunas.filter(colunaCelular).length;
+      grupo = `<tr class="grupo-chances"><th colspan="${antesPc}" class="esconde-celular"></th><th colspan="${antesCel}" class="so-celular"></th>
+        <th colspan="${nPc}" class="chance primeira esconde-celular">Probabilidades por Time</th><th colspan="${nCel}" class="chance primeira so-celular">Probabilidades por Time</th></tr>`;
+    }
     return `<table>
-      <thead><tr><th>#</th><th class="time">Time</th><th>P</th><th${ced}>J</th><th${ced}>V</th><th${ced}>E</th><th${ced}>D</th>
+      <thead>${grupo}<tr><th>#</th><th class="time">Time</th><th>P</th><th${ced}>J</th><th${ced}>V</th><th${ced}>E</th><th${ced}>D</th>
         <th class="esconde-celular">GP</th><th class="esconde-celular">GC</th><th>SG</th>
         <th class="esconde-celular">%</th>${comUltimos ? '<th class="esconde-celular">Últimos</th>' : ''}${chances
           ? chances.colunas.map((col, k) => `<th class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}" title="Chance de ${esc(col)}">${esc(ABREV[col] || col)}</th>`).join('') : ''}</tr></thead>
