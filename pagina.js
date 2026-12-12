@@ -57,7 +57,15 @@
     return (comJogos[comJogos.length - 1] || c.fases[0]).id;
   }
 
-  function tabelaHtml(lista, zonas, comUltimos) {
+  // Chances (%) vindas de chances.js: "<1%" e ">99%" para não parecer certeza quando não é.
+  const pct = (x) => (x == null ? '' : x === 0 ? '0%' : x === 100 ? '100%' : x < 1 ? '<1%' : x > 99 ? '>99%' : `${Math.round(x)}%`);
+  // No celular ficam só Título e Rebaixamento.
+  const colunaCelular = (nomeCol) => /título|rebaix/i.test(nomeCol);
+  const ABREV = { Libertadores: 'Liberta.', 'Sul-Americana': 'Sula', Rebaixamento: 'Rebaix.' };
+
+  function tabelaHtml(lista, zonas, comUltimos, chances) {
+    // Com as chances, no celular saem V, E e D para caberem Título e Rebaixamento.
+    const ced = chances ? ' class="esconde-celular"' : '';
     const zonaDe = (pos) => (zonas || []).find((z) => pos >= z.de && pos <= z.ate);
     const linhas = lista.map((t) => {
       const z = zonaDe(t.pos);
@@ -65,14 +73,16 @@
       return `<tr class="${ehDestaque(t.time) ? 'destaque' : ''}">
         <td class="pos" style="border-left-color:${z ? z.cor : 'transparent'}" title="${z ? esc(z.nome) : ''}">${t.pos}</td>
         <td class="time"><img class="escudo" src="${esc(t.escudo)}" alt="">${esc(nome(t.time))}</td>
-        <td class="pts">${t.pts}</td><td>${t.j}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td>
+        <td class="pts">${t.pts}</td><td${ced}>${t.j}</td><td${ced}>${t.v}</td><td${ced}>${t.e}</td><td${ced}>${t.d}</td>
         <td class="esconde-celular">${t.gp}</td><td class="esconde-celular">${t.gc}</td><td>${t.sg}</td>
-        <td class="esconde-celular">${t.aprov}%</td>${comUltimos ? `<td class="ultimos esconde-celular">${ult}</td>` : ''}</tr>`;
+        <td class="esconde-celular">${t.aprov}%</td>${comUltimos ? `<td class="ultimos esconde-celular">${ult}</td>` : ''}${chances
+          ? chances.colunas.map((col, k) => `<td class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}">${pct((chances.times[t.id] || [])[k])}</td>`).join('') : ''}</tr>`;
     }).join('');
     return `<table>
-      <thead><tr><th>#</th><th class="time">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th>
+      <thead><tr><th>#</th><th class="time">Time</th><th>P</th><th${ced}>J</th><th${ced}>V</th><th${ced}>E</th><th${ced}>D</th>
         <th class="esconde-celular">GP</th><th class="esconde-celular">GC</th><th>SG</th>
-        <th class="esconde-celular">%</th>${comUltimos ? '<th class="esconde-celular">Últimos</th>' : ''}</tr></thead>
+        <th class="esconde-celular">%</th>${comUltimos ? '<th class="esconde-celular">Últimos</th>' : ''}${chances
+          ? chances.colunas.map((col, k) => `<th class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}" title="Chance de ${esc(col)}">${esc(ABREV[col] || col)}</th>`).join('') : ''}</tr></thead>
       <tbody>${linhas}</tbody></table>`;
   }
   const legendaHtml = (zonas) => (zonas && zonas.length
@@ -99,82 +109,7 @@
   const campo = (chave, lado, valor, rotulo, desligado) => `<input type="number" min="0" max="99" inputmode="numeric"
     data-chave="${esc(chave)}" data-lado="${lado}" value="${valor ?? ''}" aria-label="${esc(rotulo)}" ${desligado ? 'disabled' : ''}>`;
 
-  // ---------- Simulação: placares efetivos, classificações e vencedores ----------
-  // palpites: { chave: [gols do mandante, gols do visitante] }
-  function simular(c, modoSim, palpites) {
-    const est = { classif: {}, confrontos: {} };
-    const placar = (f, j) => {
-      if (modoSim === 'hoje' && j.encerrado) return [j.mandante.gols, j.visitante.gols, true];
-      const p = palpites[`${f.id}|${j.rodada}-${j.mandante.id}-${j.visitante.id}`] || [];
-      return [p[0] ?? null, p[1] ?? null, false];
-    };
-    // 1) Fases de pontos: classificação de cada grupo.
-    for (const f of c.fases.filter((x) => x.tipo === 'pontos')) {
-      const jogos = f.jogos.map((j) => { const [gm, gv] = placar(f, j); return { mandante: j.mandante, visitante: j.visitante, gm, gv }; });
-      est.classif[f.id] = {};
-      for (const g of f.grupos) {
-        const times = g.times.map((t) => ({ ...t, vermelhos: modoSim === 'hoje' ? t.vermelhos : 0, amarelos: modoSim === 'hoje' ? t.amarelos : 0 }));
-        est.classif[f.id][g.nome] = calcularClassificacao(times, jogos, f.desempate);
-      }
-    }
-    // 2) Mata-mata: resolve lados (posição no grupo, vencedor ou perdedor de outro confronto) e o resultado.
-    const indice = {};
-    c.fases.filter((x) => x.tipo === 'mata-mata').forEach((f) => f.confrontos.forEach((cf) => { indice[cf.id] = { f, cf }; }));
-    const resolver = (lado) => {
-      const usarFonte = lado.fonte && (modoSim === 'zero' || !lado.time);
-      if (!usarFonte) return lado.time || null;
-      const fo = lado.fonte;
-      if (fo.tipo === 'posicao') {
-        const t = ((est.classif[fo.fase] || {})[fo.grupo] || [])[fo.pos - 1];
-        return t ? { id: t.id, nome: t.time, escudo: t.escudo } : null;
-      }
-      const r = fo.confronto && indice[fo.confronto] ? avaliar(indice[fo.confronto].f, indice[fo.confronto].cf) : null;
-      return r ? r[fo.tipo] || null : null;
-    };
-    function avaliar(f, cf) {
-      if (est.confrontos[cf.id] !== undefined) return est.confrontos[cf.id];
-      est.confrontos[cf.id] = null; // evita laço
-      const A = resolver(cf.a), B = resolver(cf.b);
-      const n = cf.pernas || cf.jogos.length || 1;
-      const pernas = [];
-      for (let i = 0; i < n; i++) {
-        const real = cf.jogos[i];
-        const ids = real ? [real.mandante.id, real.visitante.id] : [];
-        const confere = real && A && B && ids.includes(A.id) && ids.includes(B.id);
-        const mandante = confere ? (real.mandante.id === A.id ? A : B) : (i % 2 === 0 ? A : B);
-        const visitante = mandante === A ? B : A;
-        const chave = `${f.id}|${cf.id}|${i}`;
-        if (confere && real.encerrado && modoSim === 'hoje') {
-          pernas.push({ chave, real, mandante, visitante, gm: real.mandante.gols, gv: real.visitante.gols, fixo: true,
-            pen: real.mandante.penaltis != null || real.visitante.penaltis != null ? [real.mandante.penaltis, real.visitante.penaltis] : null });
-        } else {
-          const p = palpites[chave] || [];
-          pernas.push({ chave, real: confere ? real : (A && B ? null : real), mandante, visitante, gm: p[0] ?? null, gv: p[1] ?? null, fixo: false, pen: null });
-        }
-      }
-      const golsDe = (t) => pernas.reduce((s, p) => s + (p.mandante === t ? p.gm : p.gv), 0);
-      const completo = A && B && pernas.every((p) => Number.isInteger(p.gm) && Number.isInteger(p.gv));
-      const r = { A, B, pernas, completo, aggA: completo ? golsDe(A) : null, aggB: completo ? golsDe(B) : null, vencedor: null, perdedor: null, precisaPen: false, penA: null, penB: null };
-      if (completo) {
-        if (r.aggA !== r.aggB) {
-          r.vencedor = r.aggA > r.aggB ? A : B;
-        } else {
-          r.precisaPen = true;
-          const ultima = pernas[pernas.length - 1];
-          let pen = ultima.pen && Number.isInteger(ultima.pen[0]) && Number.isInteger(ultima.pen[1]) ? ultima.pen : null;
-          if (pen) pen = ultima.mandante === A ? pen : [pen[1], pen[0]];
-          else { const p = palpites[`${f.id}|${cf.id}|pen`] || []; pen = [p[0] ?? null, p[1] ?? null]; r.penEditavel = true; }
-          r.penA = pen[0]; r.penB = pen[1];
-          if (Number.isInteger(r.penA) && Number.isInteger(r.penB) && r.penA !== r.penB) r.vencedor = r.penA > r.penB ? A : B;
-        }
-        if (r.vencedor) r.perdedor = r.vencedor === A ? B : A;
-      }
-      est.confrontos[cf.id] = r;
-      return r;
-    }
-    est.avaliar = avaliar;
-    return est;
-  }
+  // A simulação (placares, classificações e mata-mata) fica em simulacao.js.
 
   // ---------- Desenho ----------
   function desenhar() {
@@ -224,14 +159,19 @@
     const palpites = sim ? guardar.ler(chavePalpites(), {}) : {};
     const comGrupos = f.grupos.length > 1 || f.grupos[0].nome;
 
+    const chances = !sim && c.chances && c.chances.fase === f.id ? c.chances : null;
+    // Com as chances a tabela fica mais larga: ela ganha mais espaço que a lista de jogos.
+    document.querySelector('main').classList.toggle('com-chances', !!chances);
+
     function desenharTabelas() {
       const est = simular(c, sim ? modo : 'hoje', palpites);
       $('tabelas').innerHTML = f.grupos.map((g) => {
         const lista = !sim && g.oficial ? g.oficial : est.classif[f.id][g.nome];
         const titulo = comGrupos ? `<h3 class="grupo">${esc(g.nome)}</h3>` : '';
         if (!lista.length) return titulo + '<p class="rotulo">Os times desta fase ainda não foram definidos.</p>';
-        return titulo + tabelaHtml(lista, f.zonas, !sim && lista.some((t) => (t.ultimos || []).length));
-      }).join('') + legendaHtml(f.zonas);
+        return titulo + '<div class="rolagem">' + tabelaHtml(lista, f.zonas, !sim && lista.some((t) => (t.ultimos || []).length), chances) + '</div>';
+      }).join('') + legendaHtml(f.zonas) + (chances
+        ? `<p class="nota-chances">Chances calculadas após a ${chances.rodada}ª rodada, jogando o resto do campeonato ${chances.simulacoes.toLocaleString('pt-BR')} vezes com placares sorteados conforme o desempenho de cada time.</p>` : '');
       if (sim) {
         const jogos = f.jogos;
         const feitos = jogos.filter((j) => (modo === 'hoje' && j.encerrado) || ((palpites[`${f.id}|${j.rodada}-${j.mandante.id}-${j.visitante.id}`] || []).filter(Number.isInteger).length === 2)).length;

@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { PASTA } = require('./comum');
+const { calcularChances, situacao } = require('./chances');
 
 const FONTES = {
   'cbf-brasileirao': (camp, ctx) => require('./fontes/cbf').brasileirao(camp, ctx),
@@ -50,6 +51,28 @@ function jaTemEdicaoNova(camp) {
   } catch { return false; }
 }
 
+// Dados que já estão salvos (para reaproveitar as chances quando nenhuma rodada nova terminou).
+function lerSalvo(camp) {
+  try {
+    const texto = fs.readFileSync(path.join(PASTA, 'dados', `${camp.id}.js`), 'utf8');
+    return JSON.parse(texto.slice(texto.indexOf('= ') + 2).trim().replace(/;$/, ''));
+  } catch { return null; }
+}
+
+// Chances (%): recalcula só quando uma rodada termina; senão, mantém as que já estavam.
+function anexarChances(camp, dados) {
+  if (!camp.chances || dados.status !== 'ok') return;
+  const c = { ...dados, ano: camp.ano };
+  const sit = situacao(c);
+  const antes = (lerSalvo(camp) || {}).chances;
+  const doMesmoAno = antes && String(antes.assinatura || '').startsWith(`${camp.ano}|`);
+  if (!sit) { if (doMesmoAno) dados.chances = antes; return; }
+  if (doMesmoAno && antes.assinatura === sit.assinatura) { dados.chances = antes; return; }
+  const inicio = Date.now();
+  dados.chances = { ...calcularChances(c, camp.chances, sit.assinatura), rodada: sit.rodada };
+  registrar(`${camp.id} ${camp.ano}: chances calculadas após a ${sit.rodada}ª rodada (${((Date.now() - inicio) / 1000).toFixed(1)} s)`);
+}
+
 async function principal() {
   const [soId, soAno] = process.argv.slice(2);
   const lista = config.campeonatos.filter((c) => !soId || c.id === soId);
@@ -80,6 +103,7 @@ async function principal() {
         dados = await fonte(camp, ctx);
         if (dados.status === 'ok') dados.aviso = [dados.aviso, `${aviso} Enquanto isso, mostra a edição ${camp.ano}.`].filter(Boolean).join(' ');
       }
+      anexarChances(camp, dados);
       salvar(camp, dados);
       registrar(`${camp.id} ${camp.ano}: ${resumo(dados)}`);
     } catch (erro) {

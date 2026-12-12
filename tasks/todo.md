@@ -92,3 +92,13 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 - [x] publicar.js: envia ao GitHub depois de cada atualização, só quando algo muda de verdade (testado: só a data mudando não envia)
 - [x] GitHub Pages ligado: https://fabiooliveira-1980.github.io/competicoes-vasco-2027/ (todos os arquivos respondem 200)
 - [ ] Ver no log o primeiro "GitHub: enviado" automático, na próxima mudança real dos dados
+
+## Plano 5: chances (%) na tabela oficial
+- [x] chances.js: simula o resto do campeonato 20 mil vezes (força de cada time pelos gols marcados e sofridos, mando de campo, gols sorteados); desempate da CBF
+- [x] Brasileirão: % de Título (1º), Libertadores (1º–6º), Sul-Americana (7º–12º), Rebaixamento (17º–20º), pelas zonas do config
+- [x] Carioca: % de Título (simula Taça Guanabara + quartas, semi e final, com pênaltis) e % de Rebaixamento (quadrangular)
+- [x] Calcula no atualizar.js e salva no dados/*.js só quando a rodada termina (jogo adiado não trava); a página só lê
+- [x] Tabela oficial: colunas novas com as %; no celular, só Título e Rebaixamento; aviso "Calculado após a Xª rodada"
+- [x] Antes da 1ª rodada não mostra nada
+- [x] Testar com o Brasileirão 2026 "voltando no tempo" (escondendo as últimas rodadas) e conferir se faz sentido
+- [ ] Ver as chances do Carioca com jogos de verdade (a partir da 1ª rodada de 2027, em 13/01) e conferir com as do ge/UFMG

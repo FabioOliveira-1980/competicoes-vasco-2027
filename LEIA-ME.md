@@ -74,6 +74,13 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 - `tema.js` (carregado no topo das duas páginas) liga o modo escuro e o botão "Modo escuro / Modo claro" embaixo da assinatura.
 - Sem escolha, segue o aparelho da pessoa; a escolha fica no navegador. As cores do modo escuro estão no fim do `<style>` de `index.html` e `privacidade.html` (`[data-tema="escuro"]`).
 
+## Chances (%) na tabela oficial
+- `chances.js` joga o resto do campeonato 20 mil vezes, sorteando placares pela força de cada time (gols marcados e sofridos, mando de campo), e conta quantas vezes cada time terminou em cada faixa.
+- Brasileirão: Título, Libertadores (1º–6º), Sul-Americana (7º–12º), Rebaixamento (17º–20º). Carioca: Título (mata-mata e pênaltis simulados) e Rebaixamento (quadrangular). As faixas ficam em `"chances"` no `config.json`.
+- Recalcula sozinho no `atualizar.js` só quando uma rodada termina (jogo adiado não trava); entre uma rodada e outra, mantém os números.
+- Teste "voltando no tempo": `node chances.js brasileirao 30` mostra as chances como se só 30 rodadas tivessem sido jogadas, ao lado da posição final real.
+- O motor do simulador fica em `simulacao.js` (usado pela página e pelas chances).
+
 ## Conferir o cálculo
 `node teste.js` compara o cálculo do simulador com as tabelas oficiais (Brasileirão e Sul-Americana).
 

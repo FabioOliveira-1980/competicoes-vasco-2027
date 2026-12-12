@@ -16,6 +16,15 @@
         "portuguesa": "portuguesa-rj.png",
         "sampaio correa": "sampaio-correa.png",
         "volta redonda": "volta-redonda.png"
+      },
+      "chances": {
+        "titulo": "Final",
+        "quadrangular": {
+          "fase": "Quadrangular do rebaixamento",
+          "zona": "Quadrangular do rebaixamento",
+          "turnos": 1,
+          "rebaixados": 1
+        }
       }
     },
     {
@@ -50,7 +59,31 @@
           "cor": "#d64545"
         }
       ],
-      "anoReserva": 2026
+      "anoReserva": 2026,
+      "chances": {
+        "faixas": [
+          {
+            "nome": "Título",
+            "de": 1,
+            "ate": 1
+          },
+          {
+            "nome": "Libertadores",
+            "de": 1,
+            "ate": 6
+          },
+          {
+            "nome": "Sul-Americana",
+            "de": 7,
+            "ate": 12
+          },
+          {
+            "nome": "Rebaixamento",
+            "de": 17,
+            "ate": 20
+          }
+        ]
+      }
     },
     {
       "id": "sul-americana",

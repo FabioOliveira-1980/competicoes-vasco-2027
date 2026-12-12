@@ -31,7 +31,7 @@
   }
   .abas button.ativa { color:var(--faixa-texto); border-bottom-color:var(--faixa-texto); font-weight:600; }
   main { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px; align-items:start; }
-  @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
   section { background:var(--cartao); border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); padding:16px; }
   h2 { margin:0 0 14px; font-size:21px; }
   table { width:100%; border-collapse:collapse; font-size:16.5px; }
@@ -87,6 +87,16 @@
   .aviso-pequeno { max-width:1200px; margin:12px auto 0; padding:0 16px; text-align:center; color:var(--suave); font-size:15px; }
   .aviso { max-width:700px; margin:60px auto; text-align:center; font-size:21px; }
   @media (max-width:600px) { .esconde-celular { display:none; } }
+  /* Colunas de chances (%). */
+  main.com-chances { max-width:1400px; grid-template-columns:minmax(0,7fr) minmax(0,3fr); }
+  @media (max-width:1100px) { main.com-chances { grid-template-columns:minmax(0,1fr); } }
+  .rolagem { overflow-x:auto; }
+  td.ultimos { white-space:nowrap; }
+  @media (max-width:600px) { table { font-size:15px; } th, td { padding:7px 3px; } td.time { white-space:normal; gap:6px; } img.escudo { width:24px; height:24px; } }
+  th.chance, td.chance { white-space:nowrap; }
+  td.chance { font-variant-numeric:tabular-nums; }
+  th.chance.primeira, td.chance.primeira { border-left:2px solid var(--linha); padding-left:8px; }
+  .nota-chances { margin:10px 0 0; font-size:13.5px; color:var(--suave); }
   /* Botão de modo claro/escuro, embaixo da assinatura. */
   .botao-tema { margin-top:6px; background:transparent; color:var(--faixa-suave); border:1px solid var(--faixa-borda); border-radius:999px; padding:3px 12px; font-size:14px; cursor:pointer; font-family:inherit; }
   .botao-tema:hover { color:var(--faixa-texto); border-color:var(--faixa-suave); }
@@ -126,6 +136,7 @@
 <script src="dados/copa-do-brasil.js"></script>
 <script src="dados/sul-americana.js"></script>
 <script src="classificacao.js"></script>
+<script src="simulacao.js"></script>
 <script src="pagina.js"></script>
 <script src="cookies.js"></script>
 </body>
