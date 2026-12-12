@@ -65,6 +65,11 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 - Configuração no GitHub: Settings → Pages → Fonte "Implantar a partir de uma ramificação", ramo **main**, pasta **/ (raiz)**, domínio personalizado vazio.
 - Para tirar do ar: em Settings → Pages, troque o ramo para "Nenhum" e salve.
 
+## Privacidade e cookies (LGPD)
+- `privacidade.html`: Política de Privacidade (contato: ascomtribunavascaina@gmail.com). Mudou algo no site (por exemplo, anúncios)? Atualize o texto e a data do topo.
+- `cookies.js`: aviso de cookies (Aceitar/Recusar) e rodapé com "Política de Privacidade" e "Preferências de cookies". A escolha fica no navegador do visitante.
+- Anúncios no futuro: o código do Google AdSense vai dentro de `quandoAceitarCookies(function () { ... })`, que só roda para quem clicou em "Aceitar".
+
 ## Conferir o cálculo
 `node teste.js` compara o cálculo do simulador com as tabelas oficiais (Brasileirão e Sul-Americana).
 
