@@ -101,3 +101,8 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 - Coluna "Artilharia" na Tabela oficial (os 10 primeiros, com o **escudo do time**, sem foto do jogador: as fotos têm dono). No computador largo fica à esquerda da classificação; em telas menores, abaixo dela.
 - Fontes (`fontes/artilharia.js`, campo `artilharia` de cada campeonato no `config.json`): **ge** para Brasileirão, Copa do Brasil e Sul-Americana; **FERJ** para o Carioca. Se o ge e a CBF tiverem números diferentes, vale o ge. A **CBF** só entra como reserva na Copa do Brasil, quando o ge não tem a edição mostrada (o ge só guarda a atual).
 - Se a fonte falhar, fica a artilharia que já estava salva.
+
+## Faixa de apoio
+- `apoio.js`: faixa sempre visível abaixo do topo com "Inscreva-se no canal" (YouTube com `?sub_confirmation=1`) e "Apoie o site" (janela do Pix).
+- Pix: chave aleatória e o código "copia e cola" estão no `apoio.js`. O QR Code (`pix-qrcode.svg`) foi gerado a partir desse código (pacote `qrcode` do npm). **Se trocar a chave, gere o QR Code de novo**, senão ele aponta para a chave antiga.
+- Não guarda nada no navegador e não usa cookies.
