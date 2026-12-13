@@ -27,3 +27,4 @@
 - **Nome do time no `alt` da imagem do ge pode vir quebrado** (O'Higgins virou "O"): ao ler HTML de terceiros, confira os 10 itens um a um, não só os primeiros.
 - **O `<title>` do ge não diz a edição certa**: use `"edicao":{..."data_inicio"}` da página para saber o ano.
 - **ge só guarda a edição atual**: para um campeonato que o site ainda mostra do ano anterior (Copa do Brasil 2026 com o ge já em 2027), use a fonte oficial que guarda todos os anos (CBF).
+- **GitHub Pages pode falhar com "Deployment failed, try again later"** mesmo com o status do GitHub normal: é passageiro. Confira se o arquivo novo está no link público antes de dizer que está no ar; se não estiver, um commit vazio (`git commit --allow-empty`) depois de alguns minutos publica de novo.
