@@ -95,12 +95,12 @@
   ol.artilheiros li.destaque { background:var(--destaque); font-weight:600; }
   ol.artilheiros .a-pos { width:30px; color:var(--suave); font-size:14px; flex:none; }
   ol.artilheiros .escudo { width:24px; height:24px; flex:none; }
-  ol.artilheiros .a-nome { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  ol.artilheiros .a-nome { flex:1; min-width:0; overflow-wrap:anywhere; line-height:1.25; }
   ol.artilheiros .a-gols { font-weight:700; font-size:17px; min-width:26px; text-align:right; }
   .a-fonte { margin:8px 0 0; font-size:13px; color:var(--suave); }
-  main.com-artilharia { max-width:1500px; grid-template-columns:250px minmax(0,3fr) minmax(0,2fr); }
-  main.com-artilharia.com-chances { max-width:1700px; grid-template-columns:250px minmax(0,7fr) minmax(0,3fr); }
-  main.mata.com-artilharia { grid-template-columns:250px minmax(0,1fr); }
+  main.com-artilharia { max-width:1500px; grid-template-columns:300px minmax(0,3fr) minmax(0,2fr); }
+  main.com-artilharia.com-chances { max-width:1700px; grid-template-columns:300px minmax(0,7fr) minmax(0,3fr); }
+  main.mata.com-artilharia { grid-template-columns:300px minmax(0,1fr); }
   main.com-artilharia section.artilharia { order:-1; }
   @media (max-width:1250px) {
     main.com-artilharia { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
