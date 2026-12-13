@@ -23,13 +23,13 @@
   .topo { margin-left:calc(var(--logo) + 20px); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 20px; }
   /* Título com o meio na mesma altura do meio do logo. */
   header h1 { position:absolute; left:calc(28px + var(--logo) + 20px); top:calc(var(--margem) + var(--logo) / 2);
-    transform:translateY(-50%); margin:0; font-family:var(--condensada); font-weight:700; font-size:40px; line-height:1.1; text-transform:uppercase; letter-spacing:.5px; }
+    transform:translateY(-50%); margin:0; font-family:var(--condensada); font-weight:700; font-size:clamp(26px, 2.7vw, 40px); line-height:1.1; text-transform:uppercase; letter-spacing:.5px; }
   .topo { justify-content:flex-end; }
   .infos { text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.5; margin-top:6px; }
   .infos .assinatura { color:var(--faixa-texto); font-weight:600; }
   .abas { display:flex; justify-content:center; gap:6px; }
   .abas button { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; }
-  @media (max-width:700px) {
+  @media (max-width:900px) {
     header { --logo:72px; }
     header h1 { position:static; transform:none; font-size:28px; }
     .abas button { font-size:20px; padding:8px 14px 6px; white-space:nowrap; }
