@@ -48,14 +48,15 @@ Para trocar um escudo, substitua o arquivo mantendo o mesmo nome. Time sem escud
 Sem logos das competições (decisão do Fabio).
 
 ## Como atualiza
-Desde 12/12/2026 quem atualiza são os **servidores do GitHub** (GitHub Actions), de 15 em 15 minutos, **com o computador desligado**.
-- A rotina fica em `.github/workflows/atualizar.yml`: roda `atualizar.js` (um campeonato por vez) e `publicar.js` (envia só se algo mudou de verdade). O site mostra a novidade 1 a 2 minutos depois.
-- Para ver como foi: no GitHub, aba **Actions** → "Atualizar dados" → a execução mostra um aviso por campeonato (ERRO em vermelho se a fonte falhar).
-- Para rodar na hora: Actions → "Atualizar dados" → **Run workflow**.
-- O GitHub às vezes atrasa as execuções agendadas (de alguns minutos a meia hora, em horário de muito movimento).
-- Se o repositório ficar **60 dias sem nenhuma mudança**, o GitHub pausa a rotina e manda um e-mail; é só reativar na aba Actions. (Em época de jogos, os próprios dados mudam e isso não acontece.)
-- A tarefa do Windows **"Competicoes Vasco 2027"** ficou **desligada**, para não brigar com o GitHub. Religar só se desligar a rotina do GitHub (aba Actions → "Atualizar dados" → Disable workflow).
-- Antes de enviar mudanças de código pelo computador, rode `git pull --rebase`: o GitHub faz commits de dados sozinho.
+São **dois atualizadores** trabalhando juntos, de 15 em 15 minutos:
+- **O computador** (tarefa do Windows **"Competicoes Vasco 2027"**, pasta `E:\(CLAUDE)\PROJETOS-DIVERSOS\competicoes-vasco-2027`): pontual, mas só com o PC ligado e a conta do Windows aberta.
+- **Os servidores do GitHub** (`.github/workflows/atualizar.yml`, nos minutos 7, 22, 37 e 52): funcionam com o PC desligado, mas o GitHub atrasa ou pula execuções quando está lotado (em 12–13/12/2026 rodou só 2 vezes em 28 horas).
+- Os dois rodam `atualizar.js` e `publicar.js`; o site mostra a novidade 1 a 2 minutos depois. Se os dois enviarem o mesmo arquivo de dados ao mesmo tempo, fica o mais novo (`git pull --rebase -X theirs` no `publicar.js`).
+- "Dados atualizados em", no topo da página, é a hora da **última mudança de verdade** nos dados (placar, jogo, chances). Sem novidade, nada é enviado e a hora não muda.
+- Para ver o GitHub: aba **Actions** → "Atualizar dados" (um aviso por campeonato). Para rodar na hora: **Run workflow**.
+- Se o repositório ficar **60 dias sem nenhuma mudança**, o GitHub pausa a rotina e manda um e-mail; é só reativar na aba Actions.
+- Antes de enviar mudanças de código pelo computador, rode `git pull --rebase`: os atualizadores fazem commits de dados sozinhos.
+- Futuro (com domínio próprio): um "despertador" da Cloudflare pode chamar o GitHub a cada 15 min, e aí o PC deixa de ser necessário.
 
 Para atualizar na hora, abra o PowerShell nesta pasta e rode:
 ```
@@ -93,5 +94,5 @@ Veja a aba **Actions** do repositório (um aviso por campeonato). Rodando pelo c
 Se um campeonato der erro, a página continua mostrando os últimos dados dele que deram certo; os outros seguem normais.
 
 ## Como desligar
-No GitHub: aba Actions → "Atualizar dados" → "..." → **Disable workflow** (para religar, Enable workflow).
-A tarefa antiga do Windows já está desligada; para voltar a atualizar pelo computador, rode no PowerShell `Enable-ScheduledTask -TaskName "Competicoes Vasco 2027"` (e desligue a do GitHub).
+- Computador: no PowerShell, `Disable-ScheduledTask -TaskName "Competicoes Vasco 2027"` (religar: `Enable-ScheduledTask`).
+- GitHub: aba Actions → "Atualizar dados" → "..." → **Disable workflow** (religar: Enable workflow).

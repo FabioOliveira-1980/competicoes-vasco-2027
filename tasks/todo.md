@@ -111,3 +111,10 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 - [x] Testado de ponta a ponta: o GitHub recalculou as chances, enviou (github-actions[bot]) e o site mostrou
 - [x] Tarefa do Windows desligada (não brigar com o GitHub)
 - [ ] Ver nos próximos dias se as execuções agendadas rodam sem atraso grande
+
+## Plano 7: PC e GitHub juntos (13/12/2026)
+- [x] publicar.js: pull --rebase -X theirs (os dois atualizadores não brigam)
+- [x] GitHub nos minutos 7, 22, 37 e 52
+- [x] Texto "Dados atualizados em"
+- [x] Pasta nova E:\(CLAUDE)\PROJETOS-DIVERSOS\competicoes-vasco-2027; tarefa do Windows apontando para ela e religada (teste manual: resultado 0)
+- [ ] Ver no primeiro dia de jogo se PC e GitHub enviaram sem "ERRO GitHub" no log
