@@ -28,7 +28,7 @@
   .infos { text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.5; margin-top:6px; }
   .infos .assinatura { color:var(--faixa-texto); font-weight:600; }
   .abas { display:flex; justify-content:center; gap:6px; }
-  .abas button { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; }
+  .abas button { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; border-radius:2px 2px 0 0; }
   @media (max-width:900px) {
     header { --logo:72px; }
     header h1 { position:static; transform:none; font-size:28px; }
@@ -36,7 +36,9 @@
     .topo { justify-content:flex-start; }
     .infos { text-align:left; font-size:14px; }
   }
-  .abas button.ativa { color:var(--faixa-texto); border-bottom-color:var(--vermelho); }
+  /* Aba escolhida bem marcada: fundo cheio (branco no topo preto, preto no topo branco) e filete vermelho. */
+  .abas button.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
+  .abas button:not(.ativa):hover { color:var(--faixa-texto); }
   main { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px; align-items:start; }
   @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
   section { background:var(--cartao); border:1px solid var(--linha); border-radius:2px; padding:14px 16px 16px; }
@@ -127,7 +129,7 @@
   @media (min-width:901px) and (max-width:1250px) { main.com-artilharia ol.artilheiros { columns:2; column-gap:32px; } }
   @media (max-width:900px) {
     main.com-artilharia { grid-template-columns:minmax(0,1fr); }
-    main.com-artilharia section.artilharia, main.com-artilharia.com-chances section.artilharia { order:0; }
+    main.com-artilharia section.artilharia, main.com-artilharia.com-chances section.artilharia { order:5; } /* celular: rodada antes da artilharia */
   }
   /* Faixa de apoio (apoio.js): sempre visível, discreta. */
   .apoio { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; padding:7px 12px; background:var(--cartao); border-bottom:1px solid var(--linha); font-size:14.5px; }
