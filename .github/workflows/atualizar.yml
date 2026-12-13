@@ -5,7 +5,7 @@ name: Atualizar dados
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'  # fora do começo da hora, quando o GitHub fica mais lotado
   workflow_dispatch:
   push:
     branches: [main]

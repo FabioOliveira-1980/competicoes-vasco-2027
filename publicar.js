@@ -29,8 +29,9 @@ try {
   // Envia também commits que ficaram para trás (ex.: internet caiu na vez anterior).
   const pendentes = git('rev-list', '--count', '@{u}..HEAD').trim();
   if (pendentes !== '0') {
-    // Traz antes o que chegou no GitHub nesse meio-tempo (ex.: uma mudança no código), para o envio não ser recusado.
-    try { git('pull', '--rebase', '--autostash', '--quiet'); } catch (e) { try { git('rebase', '--abort'); } catch {} throw e; }
+    // Traz antes o que chegou no GitHub nesse meio-tempo (código, ou dados enviados pelo outro atualizador: PC ou GitHub).
+    // Se os dois mexeram no mesmo arquivo de dados, fica o daqui, que acabou de ser buscado (-X theirs no rebase = o nosso).
+    try { git('pull', '--rebase', '--autostash', '-X', 'theirs', '--quiet'); } catch (e) { try { git('rebase', '--abort'); } catch {} throw e; }
     git('push', '--quiet');
     registrar(`GitHub: enviado (${mudados.length ? mudados.map((a) => a.replace('.js', '')).join(', ') : 'commits pendentes'})`);
   }

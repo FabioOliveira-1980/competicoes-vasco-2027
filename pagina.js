@@ -126,7 +126,7 @@
   function desenhar() {
     const c = camp();
     $('titulo').textContent = `${c.nome} ${c.ano}`;
-    $('atualizado').textContent = `Dados verificados em ${c.atualizadoEm}`;
+    $('atualizado').textContent = `Dados atualizados em ${c.atualizadoEm}`;
     $('abaOficial').classList.toggle('ativa', aba === 'oficial');
     $('abaSimulador').classList.toggle('ativa', aba === 'simulador');
     if (c.status !== 'ok' || !c.fases || !c.fases.length) {
