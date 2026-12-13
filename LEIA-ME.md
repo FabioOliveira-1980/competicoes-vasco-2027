@@ -99,5 +99,5 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 
 ## Artilharia
 - Coluna "Artilharia" na Tabela oficial (os 10 primeiros, com o **escudo do time**, sem foto do jogador: as fotos têm dono). No computador largo fica à esquerda da classificação; em telas menores, abaixo dela.
-- Fontes (`fontes/artilharia.js`, campo `artilharia` de cada campeonato no `config.json`): **ge** para Brasileirão e Sul-Americana; **CBF** para a Copa do Brasil (o ge só guarda a edição atual); **FERJ** para o Carioca.
+- Fontes (`fontes/artilharia.js`, campo `artilharia` de cada campeonato no `config.json`): **ge** para Brasileirão, Copa do Brasil e Sul-Americana; **FERJ** para o Carioca. Se o ge e a CBF tiverem números diferentes, vale o ge. A **CBF** só entra como reserva na Copa do Brasil, quando o ge não tem a edição mostrada (o ge só guarda a atual).
 - Se a fonte falhar, fica a artilharia que já estava salva.

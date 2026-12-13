@@ -1,7 +1,7 @@
 // Artilharia (os 10 primeiros) de cada campeonato. Mostra o escudo do time, não a foto do jogador (decisão do Fabio).
 // - ge: seção "Artilharia" da página do campeonato (Brasileirão, Sul-Americana, Copa do Brasil).
 //   Só vale se a página do ge for da mesma edição (ano de início) que o site mostra.
-// - CBF: API de artilheiros do site da CBF (Copa do Brasil: o ge só mostra a edição atual; a CBF guarda todos os anos).
+// - CBF (reserva da Copa do Brasil): API de artilheiros do site da CBF. Só usada quando o ge não tem a edição (o ge só mostra a atual).
 //   Só a 1ª página (10 atletas). A foto vem junto, mas não é usada.
 // - FERJ: aba "artilheiros" da competição (Carioca). O código da competição vem do portal.ndjson já guardado.
 const fs = require('fs');
@@ -75,8 +75,13 @@ const FONTES = { ge: doGe, ferj: daFerj, cbf: daCbf };
 async function artilharia(camp, ctx) {
   const cfg = camp.artilharia;
   if (!cfg || !FONTES[cfg.fonte]) return null;
-  const lista = await FONTES[cfg.fonte](camp, ctx);
-  return lista ? { fonte: { ge: 'ge', ferj: 'FERJ', cbf: 'CBF' }[cfg.fonte], lista } : null;
+  // O ge vale sempre que tiver a edição mostrada (decisão do Fabio, mesmo se a CBF disser outro número).
+  // A "reserva" só entra quando a fonte principal não tem essa edição.
+  for (const fonte of [cfg.fonte, cfg.reserva].filter((f) => FONTES[f])) {
+    const lista = await FONTES[fonte](camp, ctx);
+    if (lista) return { fonte: { ge: 'ge', ferj: 'FERJ', cbf: 'CBF' }[fonte], lista };
+  }
+  return null;
 }
 
 module.exports = { artilharia };

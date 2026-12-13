@@ -112,7 +112,9 @@
       "escudosPorNome": false,
       "anoReserva": 2026,
       "artilharia": {
-        "fonte": "cbf",
+        "fonte": "ge",
+        "url": "https://ge.globo.com/futebol/copa-do-brasil/",
+        "reserva": "cbf",
         "campeonato": "24",
         "categoria": "4"
       }
