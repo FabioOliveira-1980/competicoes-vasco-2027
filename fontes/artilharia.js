@@ -1,6 +1,8 @@
 // Artilharia (os 10 primeiros) de cada campeonato. Mostra o escudo do time, não a foto do jogador (decisão do Fabio).
 // - ge: seção "Artilharia" da página do campeonato (Brasileirão, Sul-Americana, Copa do Brasil).
 //   Só vale se a página do ge for da mesma edição (ano de início) que o site mostra.
+// - CBF: API de artilheiros do site da CBF (Copa do Brasil: o ge só mostra a edição atual; a CBF guarda todos os anos).
+//   Só a 1ª página (10 atletas). A foto vem junto, mas não é usada.
 // - FERJ: aba "artilheiros" da competição (Carioca). O código da competição vem do portal.ndjson já guardado.
 const fs = require('fs');
 const path = require('path');
@@ -56,14 +58,25 @@ async function daFerj(camp, ctx) {
   return lista.length ? ranquear(lista) : null;
 }
 
-const FONTES = { ge: doGe, ferj: daFerj };
+async function daCbf(camp, ctx) {
+  const { campeonato, categoria } = camp.artilharia;
+  const r = await baixar(`https://www.cbf.com.br/api/cbf/artilheiros/${campeonato}/${categoria}/${camp.ano}`, true);
+  const lista = (r.atletas || []).map((a) => {
+    const c = a.clube || {};
+    const nome = a.apelido || a.nome || '';
+    return { nome: nome === nome.toUpperCase() ? capitalizar(nome) : nome, time: c.nome || '', escudo: ctx.escudoPorId[String(c.id)] || escudoPorNome(c.nome, ctx.escudosNome, c.url_escudo || ''), gols: parseInt(a.gols, 10) };
+  }).filter((x) => x.nome && Number.isInteger(x.gols));
+  return lista.length ? ranquear(lista) : null;
+}
+
+const FONTES = { ge: doGe, ferj: daFerj, cbf: daCbf };
 
 // Devolve { fonte, lista } ou null (sem artilharia para a edição mostrada).
 async function artilharia(camp, ctx) {
   const cfg = camp.artilharia;
   if (!cfg || !FONTES[cfg.fonte]) return null;
   const lista = await FONTES[cfg.fonte](camp, ctx);
-  return lista ? { fonte: cfg.fonte === 'ge' ? 'ge' : 'FERJ', lista } : null;
+  return lista ? { fonte: { ge: 'ge', ferj: 'FERJ', cbf: 'CBF' }[cfg.fonte], lista } : null;
 }
 
 module.exports = { artilharia };

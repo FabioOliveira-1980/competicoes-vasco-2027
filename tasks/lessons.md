@@ -26,3 +26,4 @@
 - **Projeto mudou de pasta** (13/12/2026) para `E:\(CLAUDE)\PROJETOS-DIVERSOS\competicoes-vasco-2027`. Ao mudar de novo, ajuste a ação da tarefa do Windows e o `.claude/launch.json`; nada mais depende do caminho.
 - **Nome do time no `alt` da imagem do ge pode vir quebrado** (O'Higgins virou "O"): ao ler HTML de terceiros, confira os 10 itens um a um, não só os primeiros.
 - **O `<title>` do ge não diz a edição certa**: use `"edicao":{..."data_inicio"}` da página para saber o ano.
+- **ge só guarda a edição atual**: para um campeonato que o site ainda mostra do ano anterior (Copa do Brasil 2026 com o ge já em 2027), use a fonte oficial que guarda todos os anos (CBF).
