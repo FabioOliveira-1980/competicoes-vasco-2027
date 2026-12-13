@@ -115,7 +115,7 @@ async function principal() {
         const aviso = dados.mensagem;
         camp.ano = camp.anoReserva;
         dados = await fonte(camp, ctx);
-        if (dados.status === 'ok') dados.aviso = [dados.aviso, `${aviso} Enquanto isso, mostra a edição ${camp.ano}.`].filter(Boolean).join(' ');
+        if (dados.status === 'ok') dados.aviso = [dados.aviso, `${aviso} Exibindo ${camp.ano}.`].filter(Boolean).join(' ');
       }
       anexarChances(camp, dados);
       await anexarArtilharia(camp, dados, ctx);

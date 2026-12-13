@@ -106,3 +106,7 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 - `apoio.js`: faixa sempre visível abaixo do topo com "Inscreva-se no canal" (YouTube com `?sub_confirmation=1`) e "Apoie o site" (janela do Pix).
 - Pix: chave aleatória e o código "copia e cola" estão no `apoio.js`. O QR Code (`pix-qrcode.svg`) foi gerado a partir desse código (pacote `qrcode` do npm). **Se trocar a chave, gere o QR Code de novo**, senão ele aponta para a chave antiga.
 - Não guarda nada no navegador e não usa cookies.
+
+## Visual
+- Cores do Vasco (preto, branco e um detalhe vermelho) e uma faixa diagonal discreta no topo. Fonte **Barlow Condensed** (licença livre OFL, arquivos e licença na pasta `estilo/`) nos títulos, abas e placares; o resto usa a fonte do sistema.
+- Cantos quase retos, linhas no lugar de sombras, fases como abas sublinhadas, ícones desenhados (sem emojis), textos curtos.

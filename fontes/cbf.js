@@ -106,7 +106,7 @@ async function copaDoBrasil(camp, ctx) {
     confrontos.sort((a, b) => vasco(b) - vasco(a));
     return { id: `fase${i + 1}`, nome: nomeFase.replace(/\bfase\b/, 'Fase').replace('Semi Finais', 'Semifinais'), tipo: 'mata-mata', confrontos };
   });
-  return { status: 'ok', fases, aviso: 'As fases seguintes dependem de sorteio da CBF: aparecem aqui depois de cada sorteio.' };
+  return { status: 'ok', fases, aviso: 'Próximas fases entram após cada sorteio da CBF.' };
 }
 
 module.exports = { brasileirao, copaDoBrasil, codigoDoCampeonato, montarJogo, BASE };

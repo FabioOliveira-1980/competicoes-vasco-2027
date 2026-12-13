@@ -193,7 +193,7 @@ async function carioca(camp, ctx) {
     delete f.brackets; delete f.pernas;
   }
 
-  return { status: 'ok', fases, aviso: ferj.length ? '' : 'A FERJ ainda não publicou a tabela de jogos; por enquanto só aparecem os jogos que o ge já mostra.' };
+  return { status: 'ok', fases, aviso: ferj.length ? '' : 'Tabela da FERJ ainda não divulgada. Jogos conforme o ge.' };
 }
 
 module.exports = { carioca, jogosDaFerj };

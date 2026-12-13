@@ -9,7 +9,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // Nomes curtos para caber na tabela (o nome oficial da fonte continua nos dados).
   const NOME_CURTO = { 'Athletico Paranaense': 'Athletico-PR', 'Atlético Mineiro': 'Atlético-MG', 'Red Bull Bragantino': 'RB Bragantino', 'Vasco da Gama': 'Vasco' };
-  const nome = (n) => { const x = String(n || '').replace(/\s+(SAF|Saf|S\.A\.F\.?|S\/A|FC)$/, ''); return NOME_CURTO[x] || x; };
+  const nome = (n) => { const x = String(n || '').trim().replace(/\s+(SAF|Saf|S\.A\.F\.?|S\/A|FC)$/, ''); return NOME_CURTO[x] || x; };
 
   // Armazenamento do navegador pode estar bloqueado: nunca deixar a página quebrar por isso.
   const guardar = {
@@ -104,7 +104,7 @@
           <span class="a-pos">${x.pos}º</span>${x.escudo ? `<img class="escudo" src="${esc(x.escudo)}" alt="" title="${esc(x.time)}">` : '<span class="escudo"></span>'}
           <span class="a-nome" title="${esc(x.time)}">${esc(x.nome)}</span><span class="a-gols">${x.gols}</span></li>`).join('')}</ol>
          <p class="a-fonte">Fonte: ${esc(a.fonte)}</p>`
-      : '<p class="rotulo">A artilharia aparece aqui assim que a fonte publicar.</p>';
+      : '<p class="rotulo">Artilharia ainda não divulgada.</p>';
     return `<section class="artilharia"><h2>Artilharia</h2>${itens}</section>`;
   }
   const legendaHtml = (zonas) => (zonas && zonas.length
@@ -136,12 +136,13 @@
   // ---------- Desenho ----------
   function desenhar() {
     const c = camp();
-    $('titulo').textContent = `${c.nome} ${c.ano}`;
+    // Hífen que não quebra linha (no celular, "Sul-Americana" não vira "Sul-" / "Americana").
+    $('titulo').textContent = `${c.nome} ${c.ano}`.replace(/-/g, '\u2011');
     $('atualizado').textContent = `Dados atualizados em ${c.atualizadoEm}`;
     $('abaOficial').classList.toggle('ativa', aba === 'oficial');
     $('abaSimulador').classList.toggle('ativa', aba === 'simulador');
     if (c.status !== 'ok' || !c.fases || !c.fases.length) {
-      $('conteudo').innerHTML = `<p class="aviso">${esc(c.mensagem || 'Ainda sem dados.')}<br><small>Assim que for publicado, aparece aqui sozinho.</small></p>`;
+      $('conteudo').innerHTML = `<p class="aviso">${esc(c.mensagem || 'Ainda sem dados.')}<br><small>Entra aqui assim que for publicado.</small></p>`;
       return;
     }
     let faseId = guardar.ler(`fase-${campId}`, null);
@@ -196,7 +197,7 @@
         if (!lista.length) return titulo + '<p class="rotulo">Os times desta fase ainda não foram definidos.</p>';
         return titulo + '<div class="rolagem">' + tabelaHtml(lista, f.zonas, !sim && lista.some((t) => (t.ultimos || []).length), chances) + '</div>';
       }).join('') + legendaHtml(f.zonas) + (chances
-        ? `<p class="nota-chances">Chances calculadas após a ${chances.rodada}ª rodada, jogando o resto do campeonato ${chances.simulacoes.toLocaleString('pt-BR')} vezes com placares sorteados conforme o desempenho de cada time.</p>` : '');
+        ? `<p class="nota-chances">Probabilidades após a ${chances.rodada}ª rodada, em ${chances.simulacoes.toLocaleString('pt-BR')} simulações do restante do campeonato.</p>` : '');
       if (sim) {
         const jogos = f.jogos;
         const feitos = jogos.filter((j) => (modo === 'hoje' && j.encerrado) || ((palpites[`${f.id}|${j.rodada}-${j.mandante.id}-${j.visitante.id}`] || []).filter(Number.isInteger).length === 2)).length;
@@ -241,6 +242,10 @@
     const sim = aba === 'simulador';
     const palpites = sim ? guardar.ler(chavePalpites(), {}) : {};
 
+    // Na final não tem próxima fase: o vencedor é campeão ("Taça Rio (Final)" -> "campeão da Taça Rio").
+    const nomeFase = f.nome.trim(), taca = /^(.+?)\s*\(final\)$/i.exec(nomeFase);
+    const vitoria = /^final$/i.test(nomeFase) ? 'campeão' : taca ? `campeão da ${taca[1]}` : 'passa';
+
     function desenharCartoes() {
       const est = simular(c, sim ? modo : 'hoje', palpites);
       let comPlacar = 0, total = 0;
@@ -272,7 +277,7 @@
             resumo += `Pênaltis: ${r.penA} × ${r.penB}. `;
           }
         }
-        if (r.vencedor) resumo += ` <b>${esc(nome(r.vencedor.nome))} passa</b>`;
+        if (r.vencedor) resumo += ` <b>${esc(nome(r.vencedor.nome))} ${vitoria}</b>`;
         return `<div class="confronto">${cf.nome ? `<h3>${esc(cf.nome)}</h3>` : ''}${pernas}${resumo ? `<div class="resumo">${resumo}</div>` : ''}</div>`;
       }).join('') || '<p>Os confrontos desta fase ainda não foram definidos.</p>';
       if (sim) $('conta').textContent = `${comPlacar} de ${total} jogos com placar`;

@@ -16,16 +16,20 @@
   const estilo = document.createElement('style');
   estilo.textContent = `
     .rodape { text-align:center; color:var(--suave); font-size:15px; padding:24px 16px 32px; }
+    .rodape .assinatura-rodape { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; color:var(--texto); font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:600; font-size:19px; text-transform:uppercase; letter-spacing:.4px; }
+    .rodape .assinatura-rodape img { width:22px; height:22px; }
+    .rodape .assinatura-rodape a { color:inherit; text-decoration:none; }
+    .rodape .assinatura-rodape a:hover { text-decoration:underline; }
     .rodape a, .rodape button { color:var(--suave); font:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
     .rodape a:hover, .rodape button:hover { color:var(--texto); }
     [data-tema="escuro"] .aviso-cookies { border:1px solid #3a404b; }
     .aviso-cookies { position:fixed; left:16px; right:16px; bottom:16px; z-index:1000; max-width:860px; margin:0 auto;
-      background:#111; color:#eee; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.3);
+      background:#111; color:#eee; border-radius:2px; border-top:3px solid #c8102e;
       padding:16px 20px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; font-family:"Segoe UI",system-ui,sans-serif; font-size:15.5px; line-height:1.5; }
     .aviso-cookies p { margin:0; flex:1 1 380px; }
     .aviso-cookies a { color:#fff; }
     .aviso-cookies .botoes { display:flex; gap:10px; }
-    .aviso-cookies button { font:inherit; font-weight:600; border-radius:8px; padding:9px 20px; cursor:pointer; }
+    .aviso-cookies button { font:inherit; font-weight:600; border-radius:2px; padding:9px 20px; cursor:pointer; }
     .aviso-cookies .aceitar { background:#fff; color:#111; border:1px solid #fff; }
     .aviso-cookies .recusar { background:transparent; color:#fff; border:1px solid #888; }
   `;
@@ -33,7 +37,8 @@
 
   const rodape = document.createElement('footer');
   rodape.className = 'rodape';
-  rodape.innerHTML = '<a href="privacidade.html">Política de Privacidade</a> · <button type="button">Preferências de cookies</button>';
+  rodape.innerHTML = '<div class="assinatura-rodape"><img src="estilo/cruz.svg" alt="">Desenvolvido por Fabio Oliveira · <a href="https://www.youtube.com/@tribunavascaina" target="_blank" rel="noopener">Tribuna Vascaína</a></div>' +
+    '<a href="privacidade.html">Política de Privacidade</a> · <button type="button">Preferências de cookies</button>';
   document.body.appendChild(rodape);
   rodape.querySelector('button').addEventListener('click', mostrarAviso);
 

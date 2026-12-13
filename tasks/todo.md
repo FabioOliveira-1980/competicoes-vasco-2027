@@ -124,3 +124,12 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 - [x] Coluna à esquerda da classificação (computador largo); abaixo dela em telas menores e no celular
 - [x] Escudo do time em vez de foto (decisão do Fabio)
 - [ ] Conferir a artilharia do Carioca 2027 (FERJ) e da Copa do Brasil 2027 (ge) quando começarem
+
+## Plano 9: visual sem cara de IA (13/12/2026)
+- [x] Fonte Barlow Condensed guardada no site (títulos, abas, números)
+- [x] Cores do Vasco (preto, branco, detalhe vermelho) e faixa diagonal discreta no topo
+- [x] Cantos quase retos, linhas no lugar de sombras, fundo branco; fases como abas sublinhadas
+- [x] Sem emojis: ícones desenhados (YouTube, lua/sol)
+- [x] Textos curtos (avisos, nota das chances, faixa de apoio)
+- [x] Conferir computador, celular, modo escuro, simulador, mata-mata, privacidade
+- [ ] Mostrar antes/depois e só enviar com aprovação

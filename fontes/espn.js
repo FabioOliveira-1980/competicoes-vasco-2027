@@ -98,7 +98,7 @@ async function sulAmericana(camp, ctx) {
   }
   fases.forEach((f) => (f.tipo === 'pontos' ? f.jogos : f.confrontos.flatMap((c) => c.jogos)).forEach((j) => { delete j.data_iso; delete j.perna; }));
 
-  return { status: 'ok', fases, aviso: 'Dados da Sul-Americana: ESPN (fonte não oficial). Os confrontos do mata-mata aparecem depois de cada sorteio.' };
+  return { status: 'ok', fases, aviso: 'Fonte: ESPN (não oficial). Mata-mata entra após cada sorteio.' };
 }
 
 module.exports = { sulAmericana };
