@@ -87,6 +87,38 @@
   .aviso-pequeno { max-width:1200px; margin:12px auto 0; padding:0 16px; text-align:center; color:var(--suave); font-size:15px; }
   .aviso { max-width:700px; margin:60px auto; text-align:center; font-size:21px; }
   @media (max-width:600px) { .esconde-celular { display:none; } }
+  /* Artilharia: coluna à esquerda (computador); abaixo da classificação (celular). */
+  .artilharia h2 { margin-bottom:10px; }
+  .artilharia .a-cab { display:flex; justify-content:space-between; color:var(--suave); font-size:14px; font-weight:600; padding:0 4px 6px; border-bottom:2px solid var(--linha); }
+  ol.artilheiros { list-style:none; margin:0; padding:0; }
+  ol.artilheiros li { display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid var(--linha); font-size:15.5px; }
+  ol.artilheiros li.destaque { background:var(--destaque); font-weight:600; }
+  ol.artilheiros .a-pos { width:30px; color:var(--suave); font-size:14px; flex:none; }
+  ol.artilheiros .escudo { width:24px; height:24px; flex:none; }
+  ol.artilheiros .a-nome { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  ol.artilheiros .a-gols { font-weight:700; font-size:17px; min-width:26px; text-align:right; }
+  .a-fonte { margin:8px 0 0; font-size:13px; color:var(--suave); }
+  main.com-artilharia { max-width:1500px; grid-template-columns:250px minmax(0,3fr) minmax(0,2fr); }
+  main.com-artilharia.com-chances { max-width:1700px; grid-template-columns:250px minmax(0,7fr) minmax(0,3fr); }
+  main.mata.com-artilharia { grid-template-columns:250px minmax(0,1fr); }
+  main.com-artilharia section.artilharia { order:-1; }
+  @media (max-width:1250px) {
+    main.com-artilharia { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+    main.mata.com-artilharia { grid-template-columns:minmax(0,1fr); }
+    main.com-artilharia section.artilharia { order:5; grid-column:1 / -1; }
+  }
+  @media (max-width:1500px) {
+    main.com-artilharia.com-chances { grid-template-columns:minmax(0,7fr) minmax(0,3fr); }
+    main.com-artilharia.com-chances section.artilharia { order:5; grid-column:1 / -1; }
+  }
+  @media (max-width:1100px) { main.com-artilharia.com-chances { grid-template-columns:minmax(0,1fr); } }
+  /* Quando ocupa a largura toda (abaixo da tabela), a lista vira duas colunas. */
+  @media (min-width:901px) and (max-width:1500px) { main.com-artilharia.com-chances ol.artilheiros { columns:2; column-gap:32px; } ol.artilheiros li { break-inside:avoid; } }
+  @media (min-width:901px) and (max-width:1250px) { main.com-artilharia ol.artilheiros { columns:2; column-gap:32px; } }
+  @media (max-width:900px) {
+    main.com-artilharia { grid-template-columns:minmax(0,1fr); }
+    main.com-artilharia section.artilharia, main.com-artilharia.com-chances section.artilharia { order:0; }
+  }
   /* Colunas de chances (%). */
   main.com-chances { max-width:1400px; grid-template-columns:minmax(0,7fr) minmax(0,3fr); }
   @media (max-width:1100px) { main.com-chances { grid-template-columns:minmax(0,1fr); } }

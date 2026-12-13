@@ -118,3 +118,9 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 - [x] Texto "Dados atualizados em"
 - [x] Pasta nova E:\(CLAUDE)\PROJETOS-DIVERSOS\competicoes-vasco-2027; tarefa do Windows apontando para ela e religada (teste manual: resultado 0)
 - [ ] Ver no primeiro dia de jogo se PC e GitHub enviaram sem "ERRO GitHub" no log
+
+## Plano 8: Artilharia (13/12/2026)
+- [x] fontes/artilharia.js: ge (Brasileirão, Sul-Americana, Copa do Brasil) e FERJ (Carioca), 10 primeiros, empate na mesma posição
+- [x] Coluna à esquerda da classificação (computador largo); abaixo dela em telas menores e no celular
+- [x] Escudo do time em vez de foto (decisão do Fabio)
+- [ ] Conferir a artilharia do Carioca 2027 (FERJ) e da Copa do Brasil 2027 (ge) quando começarem

@@ -24,3 +24,5 @@
 - **Agendamento do GitHub Actions não é confiável em repositório pequeno e gratuito**: o `*/15` rodou só 2 vezes em 28 horas. Use minutos fora do começo da hora e tenha outro atualizador (PC ou um despertador externo, como a Cloudflare) para dia de jogo.
 - **"Dados verificados em" enganava**: a hora só muda quando os dados mudam de verdade (o `publicar.js` não envia se só a data mudou). O texto virou "Dados atualizados em".
 - **Projeto mudou de pasta** (13/12/2026) para `E:\(CLAUDE)\PROJETOS-DIVERSOS\competicoes-vasco-2027`. Ao mudar de novo, ajuste a ação da tarefa do Windows e o `.claude/launch.json`; nada mais depende do caminho.
+- **Nome do time no `alt` da imagem do ge pode vir quebrado** (O'Higgins virou "O"): ao ler HTML de terceiros, confira os 10 itens um a um, não só os primeiros.
+- **O `<title>` do ge não diz a edição certa**: use `"edicao":{..."data_inicio"}` da página para saber o ano.

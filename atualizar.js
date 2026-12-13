@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { PASTA } = require('./comum');
 const { calcularChances, situacao } = require('./chances');
+const { artilharia } = require('./fontes/artilharia');
 
 const FONTES = {
   'cbf-brasileirao': (camp, ctx) => require('./fontes/cbf').brasileirao(camp, ctx),
@@ -73,6 +74,19 @@ function anexarChances(camp, dados) {
   registrar(`${camp.id} ${camp.ano}: chances calculadas após a ${sit.rodada}ª rodada (${((Date.now() - inicio) / 1000).toFixed(1)} s)`);
 }
 
+// Artilharia: se a fonte falhar, mantém a que já estava salva (da mesma edição).
+async function anexarArtilharia(camp, dados, ctx) {
+  if (!camp.artilharia || dados.status !== 'ok') return;
+  try {
+    const a = await artilharia(camp, ctx);
+    if (a) dados.artilharia = a;
+  } catch (erro) {
+    const antes = lerSalvo(camp);
+    if (antes && antes.ano === camp.ano && antes.artilharia) dados.artilharia = antes.artilharia;
+    registrar(`${camp.id} ${camp.ano}: artilharia não atualizada (${erro.message}); mantida a anterior`);
+  }
+}
+
 async function principal() {
   const [soId, soAno] = process.argv.slice(2);
   const lista = config.campeonatos.filter((c) => !soId || c.id === soId);
@@ -104,6 +118,7 @@ async function principal() {
         if (dados.status === 'ok') dados.aviso = [dados.aviso, `${aviso} Enquanto isso, mostra a edição ${camp.ano}.`].filter(Boolean).join(' ');
       }
       anexarChances(camp, dados);
+      await anexarArtilharia(camp, dados, ctx);
       salvar(camp, dados);
       registrar(`${camp.id} ${camp.ano}: ${resumo(dados)}`);
     } catch (erro) {

@@ -25,6 +25,9 @@
           "turnos": 2,
           "rebaixados": 1
         }
+      },
+      "artilharia": {
+        "fonte": "ferj"
       }
     },
     {
@@ -83,6 +86,10 @@
             "ate": 20
           }
         ]
+      },
+      "artilharia": {
+        "fonte": "ge",
+        "url": "https://ge.globo.com/futebol/brasileirao-serie-a/"
       }
     },
     {
@@ -91,7 +98,11 @@
       "ano": 2027,
       "fonte": "espn-sul-americana",
       "ligaEspn": "conmebol.sudamericana",
-      "anoReserva": 2026
+      "anoReserva": 2026,
+      "artilharia": {
+        "fonte": "ge",
+        "url": "https://ge.globo.com/futebol/copa-sul-americana/"
+      }
     },
     {
       "id": "copa-do-brasil",
@@ -99,7 +110,11 @@
       "ano": 2027,
       "fonte": "cbf-copa",
       "escudosPorNome": false,
-      "anoReserva": 2026
+      "anoReserva": 2026,
+      "artilharia": {
+        "fonte": "ge",
+        "url": "https://ge.globo.com/futebol/copa-do-brasil/"
+      }
     }
   ],
   "escudos": {

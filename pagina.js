@@ -96,6 +96,17 @@
           ? chances.colunas.map((col, k) => `<th class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}" title="Chance de ${esc(col)}">${esc(ABREV[col] || col)}</th>`).join('') : ''}</tr></thead>
       <tbody>${linhas}</tbody></table>`;
   }
+  // Os 10 primeiros da artilharia (dados de fontes/artilharia.js), com o escudo do time.
+  function artilhariaHtml(c) {
+    const a = c.artilharia;
+    const itens = a && a.lista.length
+      ? `<div class="a-cab"><span>Jogador</span><span>Gols</span></div><ol class="artilheiros">${a.lista.map((x) => `<li class="${ehDestaque(x.time) ? 'destaque' : ''}">
+          <span class="a-pos">${x.pos}º</span>${x.escudo ? `<img class="escudo" src="${esc(x.escudo)}" alt="" title="${esc(x.time)}">` : '<span class="escudo"></span>'}
+          <span class="a-nome" title="${esc(x.time)}">${esc(x.nome)}</span><span class="a-gols">${x.gols}</span></li>`).join('')}</ol>
+         <p class="a-fonte">Fonte: ${esc(a.fonte)}</p>`
+      : '<p class="rotulo">A artilharia aparece aqui assim que a fonte publicar.</p>';
+    return `<section class="artilharia"><h2>Artilharia</h2>${itens}</section>`;
+  }
   const legendaHtml = (zonas) => (zonas && zonas.length
     ? `<div class="legenda">${zonas.map((z) => `<span><i style="background:${z.cor}"></i>${esc(z.nome)} (${z.de}º–${z.ate}º)</span>`).join('')}</div>` : '');
 
@@ -149,10 +160,13 @@
       </div>` : '';
 
     const aviso = c.aviso ? `<p class="aviso-pequeno">${esc(c.aviso)}</p>` : '';
+    // Artilharia: só na Tabela oficial. No computador fica à esquerda; no celular, logo abaixo da classificação.
+    const artil = aba === 'oficial' ? artilhariaHtml(c) : '';
+    const comArtil = artil ? ' com-artilharia' : '';
     $('conteudo').innerHTML = pilulas + aviso + (f.tipo === 'pontos'
-      ? `<main><section><h2>${aba === 'oficial' ? 'Classificação' : 'Classificação simulada'}</h2>${controles}<div id="tabelas"></div></section>
-           <section><div class="nav"><button id="ant" aria-label="Rodada anterior">‹</button><h2 id="nomeRodada" style="margin:0"></h2><button id="prox" aria-label="Próxima rodada">›</button></div><div id="jogos"></div></section></main>`
-      : `<main class="mata"><section><h2>${esc(f.nome)}</h2>${controles}<div id="confrontos" class="confrontos"></div></section></main>`);
+      ? `<main class="${comArtil}"><section><h2>${aba === 'oficial' ? 'Classificação' : 'Classificação simulada'}</h2>${controles}<div id="tabelas"></div></section>
+           ${artil}<section><div class="nav"><button id="ant" aria-label="Rodada anterior">‹</button><h2 id="nomeRodada" style="margin:0"></h2><button id="prox" aria-label="Próxima rodada">›</button></div><div id="jogos"></div></section></main>`
+      : `<main class="mata${comArtil}"><section><h2>${esc(f.nome)}</h2>${controles}<div id="confrontos" class="confrontos"></div></section>${artil}</main>`);
 
     document.querySelectorAll('[data-fase]').forEach((b) => { b.onclick = () => { guardar.salvar(`fase-${campId}`, b.dataset.fase); desenhar(); }; });
     document.querySelectorAll('[data-modo]').forEach((b) => { b.onclick = () => { modo = b.dataset.modo; guardar.salvar('modo-simulador', modo); desenhar(); }; });
