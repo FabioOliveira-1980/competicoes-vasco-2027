@@ -16,8 +16,8 @@
   const estilo = document.createElement('style');
   estilo.textContent = `
     .rodape { text-align:center; color:var(--suave); font-size:15px; padding:24px 16px 32px; }
-    .rodape .assinatura-rodape { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; color:var(--texto); font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:600; font-size:19px; text-transform:uppercase; letter-spacing:.4px; }
-    .rodape .assinatura-rodape img { width:22px; height:22px; }
+    .rodape .assinatura-rodape { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:6px; color:var(--suave); font-weight:500; font-size:12.5px; }
+    .rodape .assinatura-rodape img { width:12px; height:12px; }
     .rodape .assinatura-rodape a { color:inherit; text-decoration:none; }
     .rodape .assinatura-rodape a:hover { text-decoration:underline; }
     .rodape a, .rodape button { color:var(--suave); font:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }

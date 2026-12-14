@@ -30,6 +30,16 @@ async function lerFerj() {
 
 const semTags = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
 
+// Estádio como a FERJ escreve ("MOCA BONITA", "--DEFINIR") -> "Moca Bonita" / vazio.
+function localFerj(s) {
+  const t = String(s || '').trim();
+  if (!t || /definir/i.test(t)) return '';
+  const nome = t.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (x, a, b) => a + b.toUpperCase()).replace(/ De /g, ' de ');
+  return ESTADIOS[nome] || nome;
+}
+// A FERJ escreve alguns estádios sem acento.
+const ESTADIOS = { 'Maracana': 'Maracanã', 'Moca Bonita': 'Moça Bonita', 'Sao Januario': 'São Januário', 'Nílton Santos': 'Nilton Santos (Engenhão)' };
+
 function jogosDaFerj(texto, ano) {
   const linhas = texto.split('\n').filter(Boolean);
   const cab = JSON.parse(linhas[0]);
@@ -120,27 +130,38 @@ async function carioca(camp, ctx) {
     }
   }
 
-  // Jogos da FERJ (todos) + jogos da rodada atual do ge (completa o que a FERJ ainda não tiver).
+  // Jogos da FERJ (todos) + jogos da rodada atual do ge.
+  // O ge completa o que a FERJ não tiver: jogos que faltam e, nos que os dois têm, data, hora e estádio
+  // (a FERJ publica a tabela antes de marcar as datas: "Data a definir" e estádio "--DEFINIR").
+  const doGe = [];
+  for (const bloco of ge.getMatchListData.body.matches || []) {
+    for (const it of bloco.items || []) {
+      const mt = it.match || it;
+      const m = time(mt.firstContestant), v = time(mt.secondContestant);
+      if (!m || !v) continue;
+      const gm = num(mt.scoreboard && mt.scoreboard.home), gv = num(mt.scoreboard && mt.scoreboard.away);
+      doGe.push({ id: `ge${mt.id}`, rodada: mt.round, data: dataBr(mt.startDate), hora: mt.startHour ? String(mt.startHour).slice(0, 5) : '',
+        local: (mt.location && mt.location.popularName) || '', mandante: { ...m, gols: gm }, visitante: { ...v, gols: gv },
+        encerrado: mt.moment === 'PAST' && gm !== null && gv !== null });
+    }
+  }
+  const mesmoJogo = (a, b) => a.mandante.id === b.mandante.id && a.visitante.id === b.visitante.id && a.rodada === b.rodada;
   const ferj = jogosDaFerj(await lerFerj(), camp.ano);
   const jogos = [];
   for (const j of ferj) {
     const m = peloNomeFerj(j.m.nome), v = peloNomeFerj(j.v.nome);
     if (!m || !v) continue;
     const rod = (j.rotulo.match(/^(\d+)ª Rodada/i) || [])[1];
-    jogos.push({ id: `ferj${j.codigo}`, rodada: rod ? num(rod) : null, rotulo: j.rotulo, data: j.data, hora: j.hora, local: j.local,
-      mandante: { ...m, gols: j.gm }, visitante: { ...v, gols: j.gv }, encerrado: j.gm !== null && j.gv !== null });
-  }
-  for (const bloco of ge.getMatchListData.body.matches || []) {
-    for (const it of bloco.items || []) {
-      const mt = it.match || it;
-      const m = time(mt.firstContestant), v = time(mt.secondContestant);
-      if (!m || !v || jogos.some((j) => j.mandante.id === m.id && j.visitante.id === v.id && j.rodada === mt.round)) continue;
-      const gm = num(mt.scoreboard && mt.scoreboard.home), gv = num(mt.scoreboard && mt.scoreboard.away);
-      jogos.push({ id: `ge${mt.id}`, rodada: mt.round, data: dataBr(mt.startDate), hora: mt.startHour ? String(mt.startHour).slice(0, 5) : '',
-        local: (mt.location && mt.location.popularName) || '', mandante: { ...m, gols: gm }, visitante: { ...v, gols: gv },
-        encerrado: mt.moment === 'PAST' && gm !== null && gv !== null });
+    const jogo = { id: `ferj${j.codigo}`, rodada: rod ? num(rod) : null, rotulo: j.rotulo, data: j.data, hora: j.hora, local: localFerj(j.local),
+      mandante: { ...m, gols: j.gm }, visitante: { ...v, gols: j.gv }, encerrado: j.gm !== null && j.gv !== null };
+    const g = doGe.find((x) => mesmoJogo(x, jogo));
+    if (g) {
+      if (!jogo.data) { jogo.data = g.data; jogo.hora = jogo.hora || g.hora; }
+      if (g.local) jogo.local = g.local; // o ge escreve o nome do estádio do jeito comum ("São Januário")
     }
+    jogos.push(jogo);
   }
+  for (const g of doGe) if (!jogos.some((j) => mesmoJogo(j, g))) jogos.push(g);
 
   // Distribui os jogos pelas fases.
   const usados = new Set();
