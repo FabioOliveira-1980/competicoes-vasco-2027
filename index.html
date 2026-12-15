@@ -27,6 +27,10 @@
   .topo { justify-content:flex-end; }
   .infos { text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.5; margin-top:6px; }
   .infos .assinatura { color:var(--faixa-texto); font-weight:500; font-size:12px; }
+  /* Bandeiras do RJ, do Brasil e de Portugal: canto de baixo à direita da faixa, junto da linha vermelha. */
+  .bandeiras { position:absolute; right:28px; bottom:10px; display:flex; gap:6px; }
+  .bandeiras img { height:18px; width:auto; display:block; box-shadow:0 0 0 1px rgba(127,127,127,.45); }
+  @media (max-width:900px) { .bandeiras { position:static; justify-content:flex-end; margin:4px 0 6px; } .bandeiras img { height:15px; } }
   .abas { display:flex; justify-content:center; gap:6px; }
   .abas button { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; border-radius:2px 2px 0 0; }
   @media (max-width:900px) {
@@ -196,6 +200,11 @@
       <div class="assinatura">Desenvolvido por Fabio Oliveira</div>
       <button class="botao-tema" id="botaoTema" type="button"></button>
     </div>
+  </div>
+  <div class="bandeiras" aria-label="Site carioca, feito no Brasil, de um canal do Vasco">
+    <img src="estilo/bandeira-rj.svg" alt="Bandeira do Rio de Janeiro" title="Rio de Janeiro">
+    <img src="estilo/bandeira-brasil.svg" alt="Bandeira do Brasil" title="Brasil">
+    <img src="estilo/bandeira-portugal.svg" alt="Bandeira de Portugal" title="Portugal">
   </div>
   <nav class="abas">
     <button id="abaOficial">Tabela oficial</button>
