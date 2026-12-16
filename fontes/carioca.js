@@ -45,9 +45,12 @@ function jogosDaFerj(texto, ano) {
   const cab = JSON.parse(linhas[0]);
   const comp = (cab.competicoes || []).find((c) => c.ano === ano && /S[ÉE]RIE A - PROFISSIONAL/i.test(c.campeonato));
   if (!comp) return [];
-  return linhas.slice(1).map((l) => JSON.parse(l)).filter((j) => j.competicao === comp.codigo).map((j) => {
+  const linhasDoCamp = linhas.slice(1).map((l) => JSON.parse(l)).filter((j) => j.competicao === comp.codigo);
+  const jogos = linhasDoCamp.map((j) => {
     const h = j.html || '';
-    const times = [...h.matchAll(/<strong><img src="\/img\/logo\/elio\/(\d+)\.jpg"[^>]*><span class="team-name"><span>([^<]+)<\/span>/g)];
+    // Escudo + nome de cada time. A FERJ já mudou o endereço do escudo ("/img/logo/elio/N.jpg" -> "logo/N.png"):
+    // por isso aceita qualquer caminho que termine no número do clube.
+    const times = [...h.matchAll(/<img\b[^>]*\bsrc="[^"]*?(\d+)\.(?:jpg|png|webp)"[^>]*>\s*<span class="team-name"><span>([^<]+)<\/span>/g)];
     const placar = (h.match(/data-score-value>([^<]*)</) || [])[1] || '';
     const gols = placar.match(/(\d+)\s*×\s*(\d+)/);
     const hora = (h.match(/às (\d{1,2}:\d{2})/) || [])[1] || '';
@@ -59,6 +62,10 @@ function jogosDaFerj(texto, ano) {
       gm: gols && j.finalizado ? num(gols[1]) : null, gv: gols && j.finalizado ? num(gols[2]) : null,
     };
   }).filter(Boolean);
+  // Se a FERJ tem jogos e nenhum foi lido, o formato da página mudou: dá erro (o site mantém os dados anteriores)
+  // em vez de trocar a tabela da FERJ pela do ge sem avisar.
+  if (linhasDoCamp.length && !jogos.length) throw new Error('FERJ: formato dos jogos mudou, nenhum jogo lido');
+  return jogos;
 }
 
 // ---------- ge ----------
