@@ -1,30 +1,42 @@
 // Fonte: Campeonato Carioca.
 // - ge.globo (página do Carioca): fases, grupos, classificação e chave do mata-mata. Só mostra a edição atual.
-// - FERJ (portal.ndjson): lista de todos os jogos e placares da temporada.
+// - FERJ (arquivos portal-*.json): lista de todos os jogos e placares da temporada.
 const fs = require('fs');
 const path = require('path');
 const { PASTA, baixar, num, normalizar, escudoPorNome, dataBr } = require('../comum');
 
 const URL_GE = 'https://ge.globo.com/rj/futebol/campeonato-carioca/';
-const URL_FERJ = 'https://ferj360.azurewebsites.net/futebolcarioca/cache/portal.ndjson';
+const URL_FERJ = 'https://ferj360.azurewebsites.net/futebolcarioca/cache/';
 const CACHE_FERJ = path.join(PASTA, 'dados', 'cache-ferj.ndjson');
 
 // ---------- FERJ ----------
-// O arquivo tem ~6 MB: só baixa de novo quando mudou (ETag); senão usa a cópia guardada.
+// Desde 15/12/2026 a FERJ publica arquivos pequenos em vez do portal.ndjson (que parou de ser atualizado):
+//   portal-indice.json           -> lista das competições (código, ano, nome)
+//   portal-{ano}-{codigo}.json   -> jogos da competição (sem o HTML), cada um com o número do "bloco"
+//   portal-{ano}-{codigo}-p{bloco}.json -> { "<código do jogo>": "<cartão HTML do jogo>" }
+// Aqui baixa só as competições da Série A profissional e monta o mesmo formato de antes
+// (1ª linha = índice, depois um jogo por linha com o HTML), guardado em dados/cache-ferj.ndjson,
+// que a artilharia também lê para achar o código da competição.
+async function baixarFerj(arquivo) {
+  const resp = await fetch(`${URL_FERJ}${arquivo}`, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(60000) });
+  if (!resp.ok) throw new Error(`FERJ: HTTP ${resp.status} em ${arquivo}`);
+  return resp.json();
+}
+
 async function lerFerj() {
-  let etag = null;
-  try { etag = fs.readFileSync(CACHE_FERJ + '.etag', 'utf8'); } catch {}
-  const temCache = fs.existsSync(CACHE_FERJ);
-  const resp = await fetch(URL_FERJ, {
-    headers: { 'User-Agent': 'Mozilla/5.0', ...(temCache && etag ? { 'If-None-Match': etag } : {}) },
-    signal: AbortSignal.timeout(90000),
-  });
-  if (resp.status === 304 && temCache) return fs.readFileSync(CACHE_FERJ, 'utf8');
-  if (!resp.ok) throw new Error(`FERJ: HTTP ${resp.status}`);
-  const texto = await resp.text();
+  const indice = await baixarFerj('portal-indice.json');
+  const linhas = [JSON.stringify(indice)];
+  for (const comp of (indice.competicoes || []).filter((c) => /S[ÉE]RIE A - PROFISSIONAL/i.test(c.campeonato))) {
+    const { jogos = [] } = await baixarFerj(`portal-${comp.ano}-${comp.codigo}.json`);
+    const cartoes = {};
+    for (const bloco of [...new Set(jogos.map((j) => j.bloco))]) {
+      Object.assign(cartoes, await baixarFerj(`portal-${comp.ano}-${comp.codigo}-p${bloco}.json`));
+    }
+    for (const j of jogos) linhas.push(JSON.stringify({ ...j, html: cartoes[j.codigo] || '' }));
+  }
+  const texto = linhas.join('\n') + '\n';
   fs.mkdirSync(path.dirname(CACHE_FERJ), { recursive: true });
   fs.writeFileSync(CACHE_FERJ, texto);
-  if (resp.headers.get('etag')) fs.writeFileSync(CACHE_FERJ + '.etag', resp.headers.get('etag'));
   return texto;
 }
 

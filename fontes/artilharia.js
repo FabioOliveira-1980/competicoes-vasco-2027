@@ -3,7 +3,7 @@
 //   Só vale se a página do ge for da mesma edição (ano de início) que o site mostra.
 // - CBF (reserva da Copa do Brasil): API de artilheiros do site da CBF. Só usada quando o ge não tem a edição (o ge só mostra a atual).
 //   Só a 1ª página (10 atletas). A foto vem junto, mas não é usada.
-// - FERJ: aba "artilheiros" da competição (Carioca). O código da competição vem do portal.ndjson já guardado.
+// - FERJ: aba "artilheiros" da competição (Carioca). O código da competição vem do índice da FERJ guardado em dados/cache-ferj.ndjson.
 const fs = require('fs');
 const path = require('path');
 const { PASTA, baixar, escudoPorNome } = require('../comum');
@@ -50,11 +50,13 @@ async function daFerj(camp, ctx) {
   const comp = (cab.competicoes || []).find((c) => c.ano === camp.ano && /S[ÉE]RIE A - PROFISSIONAL/i.test(c.campeonato));
   if (!comp) return null;
   const html = await baixar(`https://ferj360.azurewebsites.net/futebolcarioca/cartoes.php?competicao=${comp.codigo}&ano=${camp.ano}&aba=artilheiros`, false);
-  const lista = [...html.matchAll(/<tr><td class="position">\d+<\/td><th><a[^>]*>([^<]*)<small>[\s\S]*?<\/th><td>([^<]*)<\/td><td><strong class="goals">(\d+)<\/strong>/g)]
+  // Aceita espaços e atributos entre as tags: a FERJ mudou o HTML desta página em 15/12/2026.
+  const lista = [...html.matchAll(/<td class="position">\d+<\/td>\s*<th[^>]*>\s*<a[^>]*>([^<]*)<small>[\s\S]*?<\/th>\s*<td[^>]*>([^<]*)<\/td>[\s\S]*?<strong class="goals">(\d+)<\/strong>/g)]
     .map((m) => {
       const time = semTags(m[2]).replace(/\s+S\.?A\.?F\.?$/i, '');
       return { nome: capitalizar(semTags(m[1])), time, escudo: escudoPorNome(time, ctx.escudosNome, ''), gols: parseInt(m[3], 10) };
     });
+  if (!lista.length && /class="position"/.test(html)) throw new Error('FERJ: formato da artilharia mudou, nenhum artilheiro lido');
   return lista.length ? ranquear(lista) : null;
 }
 
