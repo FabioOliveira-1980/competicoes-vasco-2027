@@ -21,6 +21,7 @@
     .rodape .assinatura-rodape a { color:inherit; text-decoration:none; }
     .rodape .assinatura-rodape a:hover { text-decoration:underline; }
     .rodape a, .rodape button { color:var(--suave); font:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+    .rodape .nao-oficial { max-width:640px; margin:10px auto 0; font-size:13px; line-height:1.5; }
     .rodape a:hover, .rodape button:hover { color:var(--texto); }
     [data-tema="escuro"] .aviso-cookies { border:1px solid #3a404b; }
     .aviso-cookies { position:fixed; left:16px; right:16px; bottom:16px; z-index:1000; max-width:860px; margin:0 auto;
@@ -38,7 +39,8 @@
   const rodape = document.createElement('footer');
   rodape.className = 'rodape';
   rodape.innerHTML = '<div class="assinatura-rodape"><img src="estilo/cruz.svg" alt="">Desenvolvido por Fabio Oliveira · <a href="https://www.youtube.com/@tribunavascaina" target="_blank" rel="noopener">Tribuna Vascaína</a></div>' +
-    '<a href="privacidade.html">Política de Privacidade</a> · <button type="button">Preferências de cookies</button>';
+    '<a href="quem-somos.html">Quem somos</a> · <a href="privacidade.html">Política de Privacidade</a> · <button type="button">Preferências de cookies</button>' +
+    '<p class="nao-oficial">Site independente, feito por torcedor. Não é oficial nem tem ligação com o Vasco da Gama, a CBF, a FERJ ou a CONMEBOL. Os escudos pertencem aos clubes e servem só para identificar os times.</p>';
   document.body.appendChild(rodape);
   rodape.querySelector('button').addEventListener('click', mostrarAviso);
 
