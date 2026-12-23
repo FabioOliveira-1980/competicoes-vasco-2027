@@ -117,3 +117,5 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 
 ## Tabela básica do Brasileirão (datas-base)
 `fontes/tabela-basica-brasileirao-2027.json` tem os 380 confrontos e as datas-base do PDF da CBF (18/12/2026). Ela só preenche o que falta: jogo ou data que já estiver na API da CBF vale mais. Se a CBF publicar um PDF novo, troque os confrontos nesse arquivo. As chances (%) só são calculadas com os 380 jogos na lista e com a rodada completa (jogo adiado não trava).
+
+`fontes/tabela-carioca-2027.json` tem data, hora e estádio dos 36 jogos da Taça Guanabara, passados à mão do PDF da FERJ (23/12/2026, só imagem). Vale apenas enquanto o jogo estiver sem data no sistema da FERJ. Se a FERJ trocar o PDF antes disso, corrija o jogo nesse arquivo. No estádio, a FERJ vale mais que o ge.

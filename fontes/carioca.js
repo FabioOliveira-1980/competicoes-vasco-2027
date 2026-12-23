@@ -50,7 +50,24 @@ function localFerj(s) {
   return ESTADIOS[nome] || nome;
 }
 // A FERJ escreve alguns estádios sem acento.
-const ESTADIOS = { 'Maracana': 'Maracanã', 'Moca Bonita': 'Moça Bonita', 'Sao Januario': 'São Januário', 'Nílton Santos': 'Nilton Santos (Engenhão)' };
+const ESTADIOS = { 'Maracana': 'Maracanã', 'Moca Bonita': 'Moça Bonita', 'Sao Januario': 'São Januário', 'Nílton Santos': 'Nilton Santos (Engenhão)',
+  'Arena Amazonia': 'Arena da Amazônia (AM)', 'Mangueirão -Pa': 'Mangueirão (PA)', 'Kleber Andrade': 'Kleber Andrade (ES)',
+  'Laranjão': 'Jânio Moraes (Laranjão)', 'Conselheiro Galvão': 'Aniceto Moscoso' };
+
+// Tabela dirigida da FERJ (PDF em imagem, passado à mão para fontes/tabela-carioca-{ano}.json).
+// Vale só enquanto o jogo estiver sem data no sistema da FERJ; depois disso manda o sistema.
+function completarComTabelaFerj(jogos, ano) {
+  const arq = path.join(__dirname, `tabela-carioca-${ano}.json`);
+  if (!fs.existsSync(arq)) return jogos;
+  const curto = (n) => normalizar(String(n).replace(/-RJ$/i, ''));
+  const tabela = new Map(JSON.parse(fs.readFileSync(arq, 'utf8')).jogos.map(([rodada, jogo, data, hora, local]) =>
+    [`${rodada}|${jogo.split(' x ').map(curto).join('|')}`, { data, hora, local }]));
+  for (const j of jogos) {
+    const t = !j.data && tabela.get(`${j.rodada}|${curto(j.mandante.nome)}|${curto(j.visitante.nome)}`);
+    if (t) Object.assign(j, t);
+  }
+  return jogos;
+}
 
 function jogosDaFerj(texto, ano) {
   const linhas = texto.split('\n').filter(Boolean);
@@ -173,10 +190,11 @@ async function carioca(camp, ctx) {
     const rod = (j.rotulo.match(/^(\d+)ª Rodada/i) || [])[1];
     const jogo = { id: `ferj${j.codigo}`, rodada: rod ? num(rod) : null, rotulo: j.rotulo, data: j.data, hora: j.hora, local: localFerj(j.local),
       mandante: { ...m, gols: j.gm }, visitante: { ...v, gols: j.gv }, encerrado: j.gm !== null && j.gv !== null };
+    completarComTabelaFerj([jogo], camp.ano);
     const g = doGe.find((x) => mesmoJogo(x, jogo));
     if (g) {
       if (!jogo.data) { jogo.data = g.data; jogo.hora = jogo.hora || g.hora; }
-      if (g.local) jogo.local = g.local; // o ge escreve o nome do estádio do jeito comum ("São Januário")
+      if (!jogo.local) jogo.local = g.local; // a FERJ manda no estádio: o ge demora a trocar quando o jogo muda de lugar
     }
     jogos.push(jogo);
   }
@@ -236,4 +254,4 @@ async function carioca(camp, ctx) {
   return { status: 'ok', fases, aviso: ferj.length ? '' : 'Tabela da FERJ ainda não divulgada. Jogos conforme o ge.' };
 }
 
-module.exports = { carioca, jogosDaFerj };
+module.exports = { carioca, jogosDaFerj, completarComTabelaFerj };

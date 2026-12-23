@@ -127,5 +127,16 @@ teste('tabela básica 2027: 38 rodadas de 10 jogos, 380 confrontos, e a API vale
   assert.strictEqual(api.dataBase, undefined);
 });
 
+teste('Carioca 2027: tabela da FERJ (PDF) completa só jogo sem data', () => {
+  const { completarComTabelaFerj } = require('./fontes/carioca');
+  const { jogos } = require('./fontes/tabela-carioca-2027.json');
+  assert.strictEqual(new Set(jogos.map((j) => j[1])).size, 36);
+  for (let r = 1; r <= 6; r++) assert.strictEqual(new Set(jogos.filter((j) => j[0] === r).flatMap((j) => j[1].split(' x '))).size, 12);
+  const jogo = (data, local) => ({ rodada: 1, data, hora: '', local, mandante: { nome: 'Vasco' }, visitante: { nome: 'Madureira' } });
+  const [sem, com] = completarComTabelaFerj([jogo('', 'São Januário'), jogo('15/01/2027', 'Maracanã')], 2027);
+  assert.deepStrictEqual([sem.data, sem.hora, sem.local], ['13/01/2027', '21:30', 'Arena da Amazônia (AM)']);
+  assert.deepStrictEqual([com.data, com.local], ['15/01/2027', 'Maracanã']);
+});
+
 console.log(falhas ? `\n${falhas} teste(s) falharam` : '\nTodos os testes passaram');
 process.exitCode = falhas ? 1 : 0;
