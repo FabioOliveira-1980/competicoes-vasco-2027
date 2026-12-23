@@ -11,7 +11,8 @@
   // Cédula verde com cifrão (ícone de valor).
   const DINHEIRO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="1.5" fill="#1f9d55"/><rect x="2.8" y="6.8" width="18.4" height="10.4" rx=".8" fill="none" stroke="#bfe8cf" stroke-width=".9"/><text x="12" y="16.1" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">$</text></svg>';
   faixa.innerHTML = `<a class="apoio-botao canal" href="${CANAL}" target="_blank" rel="noopener">${YOUTUBE}Inscreva-se no canal</a>
-    <button class="apoio-botao pix" type="button">${DINHEIRO}Apoie o site</button>`;
+    <button class="apoio-botao pix" type="button">${DINHEIRO}Apoie o site</button>
+    <a class="apoio-botao canal quem-somos" href="quem-somos.html">Quem somos</a>`;
   const cabecalho = document.querySelector('header');
   cabecalho.after(faixa);
 

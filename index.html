@@ -141,9 +141,12 @@
   .apoio { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; padding:7px 12px; background:var(--cartao); border-bottom:1px solid var(--linha); font-size:14.5px; }
   .apoio-botao { display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:2px; font-family:var(--condensada); font-weight:600; font-size:17px; text-transform:uppercase; letter-spacing:.3px; text-decoration:none; cursor:pointer; border:1px solid transparent; }
   .apoio-botao svg { width:20px; height:20px; flex:none; }
-  .apoio-botao.canal { background:transparent; color:var(--texto); border-color:#cfcfcf; }
+  .apoio-botao.canal { background:transparent; color:var(--texto); border-color:var(--forte); } /* moldura preta; branca no modo escuro */
   .apoio-botao.pix { background:var(--forte); color:var(--cartao); }
   .apoio-botao:hover { border-color:var(--forte); }
+  /* Quem somos: à direita da faixa, embaixo das bandeiras (mesma margem delas). */
+  .apoio { position:relative; }
+  .quem-somos { position:absolute; right:28px; top:50%; transform:translateY(-50%); white-space:nowrap; }
   .pix-fundo { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:1000; }
   .pix-fundo[hidden] { display:none; }
   .pix-janela { position:relative; background:var(--cartao); color:var(--texto); border-top:4px solid var(--forte); border-radius:2px; padding:22px 22px 16px; max-width:380px; width:100%; text-align:center; max-height:calc(100vh - 32px); overflow:auto; }
@@ -159,7 +162,8 @@
   .pix-acoes button { padding:9px; border-radius:2px; border:1px solid #cfcfcf; background:var(--cartao); color:var(--texto); font-family:var(--condensada); font-weight:600; font-size:18px; text-transform:uppercase; cursor:pointer; }
   .pix-acoes button:first-child { background:var(--forte); border-color:var(--forte); color:var(--cartao); }
   .pix-aviso { min-height:1.2em; color:#1f9d55; font-weight:600; }
-  @media (max-width:600px) { .apoio { padding:6px 8px; } .apoio-botao { font-size:15px; padding:3px 9px; } .apoio-botao svg { width:17px; height:17px; } }
+  @media (max-width:600px) { .apoio { padding:6px 8px; } .apoio-botao { font-size:15px; padding:3px 9px; } .apoio-botao svg { width:17px; height:17px; } .quem-somos { position:static; transform:none; } }
+  @media (max-width:450px) { .apoio { gap:5px; padding:6px 4px; } .apoio-botao { font-size:14px; padding:3px 6px; gap:4px; letter-spacing:0; } }
   /* Colunas de chances (%). */
   main.com-chances { max-width:1400px; grid-template-columns:minmax(0,7fr) minmax(0,3fr); }
   @media (max-width:1100px) { main.com-chances { grid-template-columns:minmax(0,1fr); } }
@@ -184,7 +188,7 @@
   :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0e0e0e; --cartao:#181818; --texto:#ececec; --suave:#9a9a9a; --linha:#2b2b2b; --forte:#ececec; --destaque:#2a2a2a; --faixa:#fff; --faixa-diagonal:#d2d2d2; --faixa-texto:#141414; --faixa-suave:#5f5f5f; --faixa-borda:#c9c9c9; }
   [data-tema="escuro"] .nav button, [data-tema="escuro"] .controles .grupo button, [data-tema="escuro"] .controles .limpar { background:var(--cartao); color:var(--texto); border-color:#3a3a3a; }
   [data-tema="escuro"] .controles .grupo button.ativo { background:#ececec; color:#111; }
-  [data-tema="escuro"] .fases { border-bottom-color:#3a3a3a; } [data-tema="escuro"] .apoio-botao.canal, [data-tema="escuro"] .pix-acoes button { border-color:#3a3a3a; }
+  [data-tema="escuro"] .fases { border-bottom-color:#3a3a3a; } [data-tema="escuro"] .pix-acoes button { border-color:#3a3a3a; }
   [data-tema="escuro"] .controles .limpar { color:#f08a8a; border-color:#7a3a3a; }
   [data-tema="escuro"] .jogo .gols input, [data-tema="escuro"] .confronto .penaltis input { background:#0e0e0e; color:var(--texto); border-color:#3a3a3a; }
   [data-tema="escuro"] .confronto .resumo b { color:#4cc38a; }
