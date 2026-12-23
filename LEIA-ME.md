@@ -110,3 +110,7 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 ## Visual
 - Cores do Vasco (preto, branco e um detalhe vermelho) e uma faixa diagonal discreta no topo. Fonte **Barlow Condensed** (licença livre OFL, arquivos e licença na pasta `estilo/`) nos títulos, abas e placares; o resto usa a fonte do sistema.
 - Cantos quase retos, linhas no lugar de sombras, fases como abas sublinhadas, ícones desenhados (sem emojis), textos curtos.
+
+## Segurança
+- `index.html` e `privacidade.html` têm uma trava (CSP): só rodam scripts do próprio site.
+- `confere-pix.js` roda no GitHub junto com a atualização e avisa por e-mail se a chave Pix ou o QR Code do site mudarem. Trocou a chave de propósito? Mude também nele.

@@ -58,3 +58,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node publicar.js
           tail -3 logs/atualizacao.log || true
+
+      # Fica por último: se a chave Pix do site for trocada, a execução falha e o GitHub manda e-mail.
+      - name: Conferir a chave Pix
+        if: always()
+        run: node confere-pix.js
