@@ -18,8 +18,8 @@ Na aba **Simulador**, digite os placares e tudo é recalculado na hora.
 - A atualização automática não mexe nos palpites.
 
 Desempate usado no simulador:
+- Sul-Americana (manual de 2027): pontos, confronto direto entre os empatados (2 ou mais), saldo, gols pró, ordem alfabética (a ESPN não traz os cartões).
 - Brasileirão e Carioca: pontos, vitórias, saldo, gols pró, confronto direto, cartões, ordem alfabética (no lugar do sorteio).
-- Sul-Americana: pontos, saldo, gols pró, gols como visitante, ordem alfabética.
 
 ## De onde vêm os dados
 | Campeonato | Fonte |

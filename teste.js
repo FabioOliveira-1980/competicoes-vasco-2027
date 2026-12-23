@@ -76,6 +76,17 @@ teste('Sul-Americana: grupos batem com a tabela oficial (desempate da CONMEBOL)'
   }
 });
 
+teste('Sul-Americana 2027: confronto direto vem antes do saldo, com 2 ou mais times empatados', () => {
+  const T = ['A', 'B', 'C', 'D'].map((id) => ({ id, time: id }));
+  const ordem = (txt) => calcularClassificacao(T, txt.split(' ').map((s) => { const [, m, gm, gv, v] = /(\w)(\d)-(\d)(\w)/.exec(s); return { mandante: { id: m }, visitante: { id: v }, gm: +gm, gv: +gv }; }), 'conmebol').map((x) => x.id).join('');
+  // A e B com 3 pontos: B ganhou de A e fica na frente, mesmo com saldo geral muito pior (-1 contra +4).
+  assert.strictEqual(ordem('B1-0A A5-0D C2-0B D0-0C'), 'CBAD');
+  // A, B e C com 6 pontos (um ganhou do outro, em círculo): decide o saldo entre os três (A +2, C 0, B -2), não o saldo geral, em que B é o melhor.
+  assert.strictEqual(ordem('A3-0B B2-1C C3-2A A1-0D B9-0D C1-0D'), 'ACBD');
+  // Os quatro iguais no confronto entre eles: vai para a ordem alfabética.
+  assert.strictEqual(ordem('A0-0B C0-0D'), 'ABCD');
+});
+
 // Campeonato de mentira: 4 times, turno e returno (12 jogos, 6 rodadas).
 function mini() {
   const rod = [['1-2', '3-4'], ['1-3', '2-4'], ['1-4', '2-3'], ['2-1', '4-3'], ['3-1', '4-2'], ['4-1', '3-2']];
