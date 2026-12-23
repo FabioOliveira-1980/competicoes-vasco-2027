@@ -30,7 +30,8 @@ function escudoPorNome(nome, mapa, urlFonte) {
 // Data "DD/MM/AAAA" (com ou sem espaço) ou "AAAA-MM-DD" vira "DD/MM/AAAA"; "a definir" vira "".
 function dataBr(s) {
   const t = String(s || '').trim();
-  if (!t || /a definir/i.test(t)) return '';
+  // A CBF manda 01/01/1900 enquanto o jogo não tem data marcada.
+  if (!t || /a definir/i.test(t) || /\b1900\b/.test(t)) return '';
   const iso = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
   return iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : t;
 }
