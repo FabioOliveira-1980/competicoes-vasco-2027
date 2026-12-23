@@ -78,6 +78,14 @@
   .jogo .gols input:focus { outline:2px solid var(--forte); border-color:transparent; }
   .jogo .real { font-size:13px; color:var(--suave); display:block; font-weight:400; }
   .jogo.destaque { background:var(--destaque); }
+  /* Jogo em espaço estreito (celular ou coluna apertada): escudo em cima do nome, para o nome não ser cortado no meio. */
+  .jogo { container-type:inline-size; }
+  @container (max-width:400px) {
+    .jogo .placar { gap:6px; font-size:15px; align-items:start; }
+    .jogo .placar .m, .jogo .placar .v { flex-direction:column; align-items:center; justify-content:flex-start; gap:4px; text-align:center; line-height:1.25; overflow-wrap:break-word; }
+    .jogo .placar .m { flex-direction:column-reverse; justify-content:flex-end; }
+    .jogo .gols input { width:38px; height:34px; }
+  }
   .controles { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; font-size:15px; }
   .controles .grupo { display:inline-flex; border:1px solid #cfcfcf; border-radius:2px; overflow:hidden; }
   .controles .grupo button { border:0; background:#fff; padding:8px 14px; cursor:pointer; font-family:inherit; font-size:15px; }
