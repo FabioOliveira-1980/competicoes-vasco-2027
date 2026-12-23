@@ -35,6 +35,7 @@
   @media (max-width:900px) { .bandeiras { position:static; justify-content:flex-end; margin:4px 0 6px; } .bandeiras img { height:15px; } }
   .abas { display:flex; justify-content:center; gap:6px; }
   .abas button, .abas a { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; border-radius:2px 2px 0 0; }
+  @media (max-width:1120px) { .abas { gap:2px; } .abas button, .abas a { font-size:20px; padding:8px 8px 6px; } }
   @media (max-width:900px) {
     header { --logo:72px; }
     header h1 { position:static; transform:none; font-size:28px; }
@@ -45,7 +46,7 @@
   /* Aba escolhida bem marcada: fundo cheio (branco no topo preto, preto no topo branco) e filete vermelho. */
   .abas button.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
   .abas a { text-decoration:none; }
-  @media (max-width:450px) { .abas { gap:0; } .abas button, .abas a { font-size:clamp(14px, 4.4vw, 17px); padding:8px clamp(4px, 1.6vw, 8px) 6px; letter-spacing:0; } }
+  @media (max-width:680px) { .abas { display:grid; grid-template-columns:1fr 1fr; gap:0; } .abas button, .abas a { font-size:17px; padding:8px 4px 6px; letter-spacing:0; text-align:center; margin-bottom:0; } }
   .abas button:not(.ativa):hover, .abas a:hover { color:var(--faixa-texto); }
   main { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px; align-items:start; }
   @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
@@ -98,6 +99,9 @@
   header h1 { display:flex; align-items:center; gap:4px; }
   header h1 .seta { background:transparent; border:0; color:#8a8a8a; font-size:40px; line-height:1; padding:0 8px 4px; cursor:pointer; font-family:inherit; }
   header h1 .seta:hover { color:var(--faixa-texto); }
+  /* Celular: menos margem no topo, para o título e as setas caberem na tela. */
+  @media (max-width:450px) { header { padding-left:14px; padding-right:14px; } header .logo { left:14px; } header h1 .seta { padding:0 5px 4px; } }
+  @media (max-width:380px) { header { --logo:60px; } header h1 { font-size:24px; } }
   .fases { max-width:1200px; margin:14px auto 0; padding:0 16px; display:flex; flex-wrap:wrap; gap:0 4px; justify-content:center; border-bottom:1px solid #cfcfcf; }
   .fases button { border:0; border-bottom:3px solid transparent; background:transparent; color:var(--suave); padding:6px 12px 5px; margin-bottom:-1px; font-family:var(--condensada); font-weight:600; font-size:19px; text-transform:uppercase; letter-spacing:.3px; cursor:pointer; }
   .fases button:hover { color:var(--texto); }
@@ -228,7 +232,7 @@
     <button id="abaOficial">Tabela oficial</button>
     <button id="abaSimulador">Simulador</button>
     <a href="jogos-do-vasco.html">Jogos do Vasco</a>
-    <a href="guias.html">Guias</a>
+    <a href="guias.html">Guia dos campeonatos</a>
   </nav>
 </header>
 <div id="conteudo"></div>
