@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco x Madureira, 1ª rodada do Carioca · Competições Vasco 2027</title>
+<style>
+  @font-face { font-family:"Barlow Condensed"; src:url(estilo/barlow-condensed-700.woff2) format("woff2"); font-weight:700; font-display:swap; }
+  :root { --fundo:#efefef; --cartao:#fff; --texto:#141414; --suave:#6b6b6b; --linha:#e1e1e1; --forte:#141414; --vermelho:#c8102e; --faixa:#111; --faixa-diagonal:#3a3a3a; --faixa-texto:#fff; --faixa-suave:#bdbdbd; --faixa-borda:#4a4a4a; --condensada:"Barlow Condensed","Arial Narrow",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.6; }
+  header { background:linear-gradient(118deg, var(--faixa) 0 50%, var(--faixa-diagonal) 50% 63%, var(--faixa) 63%); color:var(--faixa-texto); border-bottom:3px solid var(--vermelho); padding:16px 28px; display:flex; align-items:center; gap:20px; }
+  header img { width:72px; height:72px; object-fit:contain; }
+  header h1 { margin:0; font-family:var(--condensada); font-weight:700; font-size:34px; line-height:1.1; text-transform:uppercase; }
+  header a { color:var(--faixa-suave); font-size:16px; text-decoration:none; }
+  header a:hover { color:var(--faixa-texto); }
+  main { max-width:820px; margin:24px auto; padding:0 16px; }
+  section { background:var(--cartao); border:1px solid var(--linha); border-radius:2px; padding:20px 26px; font-size:17px; }
+  h2 { font-family:var(--condensada); font-weight:700; font-size:24px; text-transform:uppercase; margin:28px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--forte); }
+  h2:first-of-type { margin-top:8px; }
+  a { color:var(--vermelho); }
+  @media (max-width:600px) { header { padding:12px 16px; } header img { width:52px; height:52px; } header h1 { font-size:26px; } section { padding:16px; } }
+  .botao-tema { margin-left:auto; display:inline-flex; align-items:center; gap:6px; background:transparent; color:var(--faixa-suave); border:0; padding:2px 0; font-size:14px; cursor:pointer; font-family:inherit; }
+  .botao-tema svg { width:15px; height:15px; }
+  .botao-tema:hover { color:var(--faixa-texto); text-decoration:underline; }
+  :root { color-scheme:light; }
+  :root[data-tema="escuro"] { color-scheme:dark; --fundo:#0e0e0e; --cartao:#181818; --texto:#ececec; --suave:#9a9a9a; --linha:#2b2b2b; --forte:#ececec; --faixa:#fff; --faixa-diagonal:#d2d2d2; --faixa-texto:#141414; --faixa-suave:#5f5f5f; --faixa-borda:#c9c9c9; }
+  [data-tema="escuro"] section a { color:#ff6b7f; }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin:8px 0; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--linha); }
+  th { color:var(--suave); font-size:14px; }
+  small { color:var(--suave); }
+  .vasco { background:var(--fundo); font-weight:600; }
+  .info { text-align:center; color:var(--suave); font-size:15.5px; margin:4px 0; }
+  .duelo { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin:14px 0; }
+  .duelo .time { display:flex; flex-direction:column; align-items:center; gap:8px; font-family:var(--condensada); font-weight:700; font-size:26px; text-align:center; }
+  .duelo .time img { width:76px; height:76px; object-fit:contain; }
+  .duelo .placar { font-family:var(--condensada); font-weight:700; font-size:44px; }
+  .fala { border-left:4px solid var(--vermelho); margin:12px 0; padding:4px 14px; }
+  .fala b { display:block; }
+</style>
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Vasco x Madureira</h1>
+    <a href="jogos-do-vasco.html">‹ Jogos do Vasco</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="carioca" data-rodada="1" data-adversario="Madureira">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>É a estreia do Vasco no Carioca. Na Taça Guanabara são dois grupos de seis times, e cada time enfrenta só os adversários <b>do outro grupo</b>. O Vasco está no Grupo A e joga contra os seis do Grupo B, começando pelo Madureira.</p>
+  <p>Os <b>quatro primeiros</b> de cada grupo vão às quartas de final. Os dois últimos disputam o quadrangular do rebaixamento. Com só seis rodadas, cada ponto perdido faz falta, ainda mais em casa: o Vasco tem três jogos como mandante e três como visitante.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Para ficar de olho</h2>
+  <p>O regulamento do Carioca (artigo 43) pune o clube que não usar a equipe principal a partir da 3ª rodada, a não ser que a FERJ aceite a justificativa. Nas duas primeiras, os times podem usar formações alternativas. A 3ª rodada é justamente o clássico entre Vasco e Botafogo.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="index.html">Simule os próximos jogos do Vasco na tabela ›</a></p>
+</section>
+</main>
+<script src="dados/carioca.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

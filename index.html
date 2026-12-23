@@ -34,17 +34,19 @@
   .bandeiras img { height:18px; width:auto; display:block; box-shadow:0 0 0 1px rgba(127,127,127,.45); }
   @media (max-width:900px) { .bandeiras { position:static; justify-content:flex-end; margin:4px 0 6px; } .bandeiras img { height:15px; } }
   .abas { display:flex; justify-content:center; gap:6px; }
-  .abas button { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; border-radius:2px 2px 0 0; }
+  .abas button, .abas a { background:transparent; color:var(--faixa-suave); border:0; border-bottom:4px solid transparent; padding:8px 22px 6px; font-family:var(--condensada); font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.5px; cursor:pointer; margin-bottom:-3px; border-radius:2px 2px 0 0; }
   @media (max-width:900px) {
     header { --logo:72px; }
     header h1 { position:static; transform:none; font-size:28px; }
-    .abas button { font-size:20px; padding:8px 14px 6px; white-space:nowrap; }
+    .abas button, .abas a { font-size:20px; padding:8px 14px 6px; white-space:nowrap; }
     .topo { justify-content:flex-start; }
     .infos { text-align:left; font-size:14px; }
   }
   /* Aba escolhida bem marcada: fundo cheio (branco no topo preto, preto no topo branco) e filete vermelho. */
   .abas button.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
-  .abas button:not(.ativa):hover { color:var(--faixa-texto); }
+  .abas a { text-decoration:none; }
+  @media (max-width:450px) { .abas { gap:0; } .abas button, .abas a { font-size:17px; padding:8px 8px 6px; letter-spacing:0; } }
+  .abas button:not(.ativa):hover, .abas a:hover { color:var(--faixa-texto); }
   main { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:20px; align-items:start; }
   @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
   section { background:var(--cartao); border:1px solid var(--linha); border-radius:2px; padding:14px 16px 16px; }
@@ -78,6 +80,7 @@
   .jogo .gols input:focus { outline:2px solid var(--forte); border-color:transparent; }
   .jogo .real { font-size:13px; color:var(--suave); display:block; font-weight:400; }
   .jogo.destaque { background:var(--destaque); }
+  .ver-ficha { display:block; width:max-content; margin:8px auto 0; color:var(--texto); font-size:14px; font-weight:600; }
   /* Jogo em espaço estreito (celular ou coluna apertada): escudo em cima do nome, para o nome não ser cortado no meio. */
   .jogo { container-type:inline-size; }
   @container (max-width:400px) {
@@ -224,6 +227,7 @@
   <nav class="abas">
     <button id="abaOficial">Tabela oficial</button>
     <button id="abaSimulador">Simulador</button>
+    <a href="jogos-do-vasco.html">Jogos do Vasco</a>
   </nav>
 </header>
 <div id="conteudo"></div>
@@ -233,6 +237,7 @@
 <script src="dados/sul-americana.js"></script>
 <script src="classificacao.js"></script>
 <script src="simulacao.js"></script>
+<script src="fichas.js"></script>
 <script src="pagina.js"></script>
 <script src="apoio.js"></script>
 <script src="cookies.js"></script>

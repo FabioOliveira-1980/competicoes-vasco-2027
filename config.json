@@ -45,13 +45,13 @@
         },
         {
           "de": 5,
-          "ate": 6,
+          "ate": 5,
           "nome": "Pré-Libertadores",
           "cor": "#7cc576"
         },
         {
-          "de": 7,
-          "ate": 12,
+          "de": 6,
+          "ate": 11,
           "nome": "Sul-Americana",
           "cor": "#2f6fdb"
         },
@@ -73,12 +73,12 @@
           {
             "nome": "Libertadores",
             "de": 1,
-            "ate": 6
+            "ate": 5
           },
           {
             "nome": "Sul-Americana",
-            "de": 7,
-            "ate": 12
+            "de": 6,
+            "ate": 11
           },
           {
             "nome": "Rebaixamento",

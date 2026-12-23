@@ -7,9 +7,7 @@
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  // Nomes curtos para caber na tabela (o nome oficial da fonte continua nos dados).
-  const NOME_CURTO = { 'Athletico Paranaense': 'Athletico-PR', 'Atlético Mineiro': 'Atlético-MG', 'Red Bull Bragantino': 'RB Bragantino', 'Vasco da Gama': 'Vasco' };
-  const nome = (n) => { const x = String(n || '').trim().replace(/\s+(SAF|Saf|S\.A\.F\.?|S\/A|FC)$/, ''); return NOME_CURTO[x] || x; };
+  const nome = window.nomeTime; // nomes curtos: fichas.js
 
   // Armazenamento do navegador pode estar bloqueado: nunca deixar a página quebrar por isso.
   const guardar = {
@@ -107,15 +105,18 @@
       : '<p class="rotulo">Artilharia ainda não divulgada.</p>';
     return `<section class="artilharia"><h2>Artilharia</h2>${itens}</section>`;
   }
+  // Regulamento do Brasileirão 2027, artigos 6º e 7º.
+  const NOTA_VAGAS = '<p class="nota-chances">As vagas podem aumentar conforme os campeões da Copa do Brasil, da Libertadores e da Sul-Americana.</p>';
   const legendaHtml = (zonas) => (zonas && zonas.length
-    ? `<div class="legenda">${zonas.map((z) => `<span><i style="background:${z.cor}"></i>${esc(z.nome)} (${z.de}º–${z.ate}º)</span>`).join('')}</div>` : '');
+    ? `<div class="legenda">${zonas.map((z) => `<span><i style="background:${z.cor}"></i>${esc(z.nome)} (${z.de}º${z.ate > z.de ? `–${z.ate}º` : ''})</span>`).join('')}</div>` : '');
 
   const timeHtml = (t, rotulo) => (t
     ? `${esc(nome(t.nome || t.time))}`
     : `<span class="rotulo">${esc(rotulo || 'A definir')}</span>`);
   const escudoHtml = (t) => (t && t.escudo ? `<img class="escudo" src="${esc(t.escudo)}" alt="">` : '<img class="escudo" alt="" style="visibility:hidden">');
 
-  function jogoHtml(j, mandante, visitante, meio, rotulos = []) {
+  function jogoHtml(j, mandante, visitante, meio, rotulos = [], etapa = j && j.rodada) {
+    const ficha = window.fichaDoJogo(campId, etapa, j);
     const quando = j && j.data ? `${j.data} ${j.hora || ''}` : (j && j.rodada ? '' : '');
     const info = [quando.trim() || (j && j.data === '' ? 'Data a definir' : ''), j && j.local].filter(Boolean).join(' · ');
     const dest = ehDestaque(mandante && (mandante.nome || mandante.time)) || ehDestaque(visitante && (visitante.nome || visitante.time));
@@ -125,7 +126,7 @@
         <div class="m">${timeHtml(mandante, rotulos[0])}${escudoHtml(mandante)}</div>
         <div class="gols">${meio}</div>
         <div class="v">${escudoHtml(visitante)}${timeHtml(visitante, rotulos[1])}</div>
-      </div></div>`;
+      </div>${ficha ? `<a class="ver-ficha" href="${esc(ficha)}">Ver ficha do jogo ›</a>` : ''}</div>`;
   }
 
   const campo = (chave, lado, valor, rotulo, desligado) => `<input type="number" min="0" max="99" inputmode="numeric"
@@ -196,7 +197,7 @@
         const titulo = comGrupos ? `<h3 class="grupo">${esc(g.nome)}</h3>` : '';
         if (!lista.length) return titulo + '<p class="rotulo">Os times desta fase ainda não foram definidos.</p>';
         return titulo + '<div class="rolagem">' + tabelaHtml(lista, f.zonas, !sim && lista.some((t) => (t.ultimos || []).length), chances) + '</div>';
-      }).join('') + legendaHtml(f.zonas) + (chances
+      }).join('') + legendaHtml(f.zonas) + (campId === 'brasileirao' ? NOTA_VAGAS : '') + (chances
         ? `<p class="nota-chances">Probabilidades após a ${chances.rodada}ª rodada, em ${chances.simulacoes.toLocaleString('pt-BR')} simulações do restante do campeonato.</p>` : '');
       if (sim) {
         const jogos = f.jogos;
@@ -259,12 +260,12 @@
           if (!sim || p.fixo) {
             if (Number.isInteger(p.gm) && Number.isInteger(p.gv)) comPlacar++;
             const meio = Number.isInteger(p.gm) ? `${p.gm} × ${p.gv}` : '×';
-            return jogoHtml(j, p.mandante, p.visitante, meio + (sim ? '<span class="real">jogo encerrado</span>' : ''), rotulos);
+            return jogoHtml(j, p.mandante, p.visitante, meio + (sim ? '<span class="real">jogo encerrado</span>' : ''), rotulos, f.nome);
           }
           if (Number.isInteger(p.gm) && Number.isInteger(p.gv)) comPlacar++;
           const sem = !r.A || !r.B;
           return jogoHtml(j, p.mandante, p.visitante,
-            `${campo(p.chave, 0, p.gm, 'Gols do mandante', sem)} × ${campo(p.chave, 1, p.gv, 'Gols do visitante', sem)}`, rotulos);
+            `${campo(p.chave, 0, p.gm, 'Gols do mandante', sem)} × ${campo(p.chave, 1, p.gv, 'Gols do visitante', sem)}`, rotulos, f.nome);
         }).join('');
 
         let resumo = '';
