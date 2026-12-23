@@ -139,4 +139,4 @@ Ferramenta: Node.js (já instalado, v26). Sem bibliotecas extras.
 - [x] Regra "proteger main" no GitHub: não apaga o branch nem reescreve o histórico
 - [x] Trava de conteúdo (CSP) no index.html e privacidade.html. Se um dia entrar anúncio do Google, ela precisa ser ajustada
 - [x] confere-pix.js: confere a chave e o QR Code do site publicado; roda no fim do atualizar.yml e falha (e-mail) se mudar
-- [ ] Publicar com aprovação do Fabio e conferir a primeira execução no GitHub
+- [x] Publicado e primeira execução no GitHub conferida (22/12, 22:14)
