@@ -1,4 +1,6 @@
 // Fonte: site da CBF (Brasileirão e Copa do Brasil).
+const fs = require('fs');
+const path = require('path');
 const { baixar, num, escudoPorNome, dataBr } = require('../comum');
 
 const BASE = 'https://www.cbf.com.br';
@@ -38,6 +40,30 @@ function montarJogo(j, ctx, extra = {}) {
 }
 
 // ---------- Brasileirão (pontos corridos) ----------
+// Tabela básica (PDF da CBF): confrontos e datas-base das rodadas que ainda não estão na API.
+// O que vem da API sempre vale mais: daqui entram só os jogos que faltam e a data-base dos que estão sem data.
+function completarComTabelaBasica(jogos, times, ano) {
+  const arq = path.join(__dirname, `tabela-basica-brasileirao-${ano}.json`);
+  if (!fs.existsSync(arq)) return jogos;
+  const par = (m, v) => `${m}-${v}`;
+  const daApi = new Map(jogos.map((j) => [par(j.mandante.id, j.visitante.id), j]));
+  const ocupado = new Set(jogos.flatMap((j) => [`${j.rodada}|${j.mandante.id}`, `${j.rodada}|${j.visitante.id}`]));
+  const porId = new Map(times.map((t) => [t.id, { id: t.id, nome: t.time, escudo: t.escudo, gols: null, penaltis: null }]));
+  const faltam = [];
+  for (const r of JSON.parse(fs.readFileSync(arq, 'utf8')).rodadas) {
+    r.jogos.forEach((b, i) => {
+      const base = { dataBase: r.dataBase, inicioBase: r.inicio };
+      const j = daApi.get(par(b.mandante, b.visitante));
+      if (j) { if (!j.data && j.rodada === r.rodada) Object.assign(j, base); return; }
+      const m = porId.get(b.mandante), v = porId.get(b.visitante);
+      // Time que já tem jogo na API nessa rodada (ex.: mando invertido): vale o da API.
+      if (!m || !v || ocupado.has(`${r.rodada}|${m.id}`) || ocupado.has(`${r.rodada}|${v.id}`)) return;
+      faltam.push({ id: `base${(r.rodada - 1) * 10 + i + 1}`, rodada: r.rodada, data: '', hora: '', local: '', mandante: { ...m }, visitante: { ...v }, encerrado: false, ...base });
+    });
+  }
+  return [...jogos, ...faltam];
+}
+
 async function brasileirao(camp, ctx) {
   const id = await codigoDoCampeonato(`campeonato-brasileiro/serie-${camp.serie || 'a'}`, camp.ano);
   if (!id) return { status: 'aguardando', mensagem: `A CBF ainda não publicou o ${camp.nome} ${camp.ano}.` };
@@ -63,13 +89,14 @@ async function brasileirao(camp, ctx) {
 
   const jogos = Object.values(detalhada).flatMap((f) => (f && f.jogos) || []).map((j) => montarJogo(j, ctx));
   if (!jogos.length) throw new Error('Formato da lista de jogos mudou');
+  const todos = completarComTabelaBasica(jogos, oficial, camp.ano);
 
   return {
     status: 'ok',
     fases: [{
       id: 'pontos', nome: 'Pontos corridos', tipo: 'pontos', zonas: camp.zonas || [],
       grupos: [{ nome: '', oficial, times: oficial.map(({ id, time, escudo, vermelhos, amarelos }) => ({ id, time, escudo, vermelhos, amarelos })) }],
-      jogos,
+      jogos: todos,
     }],
   };
 }
@@ -109,4 +136,4 @@ async function copaDoBrasil(camp, ctx) {
   return { status: 'ok', fases, aviso: 'Próximas fases entram após cada sorteio da CBF.' };
 }
 
-module.exports = { brasileirao, copaDoBrasil, codigoDoCampeonato, montarJogo, BASE };
+module.exports = { completarComTabelaBasica, brasileirao, copaDoBrasil, codigoDoCampeonato, montarJogo, BASE };

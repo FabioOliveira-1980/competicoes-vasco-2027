@@ -7,7 +7,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
   const nome = window.nomeTime;
   const temPlacar = (j) => Number.isInteger(j.mandante.gols) && Number.isInteger(j.visitante.gols);
-  const dia = (j) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(j.data || ''); return m ? `${m[3]}${m[2]}${m[1]}${j.hora || ''}` : ''; };
+  const dia = (j) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(j.data || j.inicioBase || ''); return m ? `${m[3]}${m[2]}${m[1]}${j.hora || ''}` : ''; };
 
   const todos = camps.filter((c) => c.ano === ano).flatMap((c, ordem) => c.fases.flatMap((f, fase) => {
     const pontos = f.tipo === 'pontos';
@@ -21,7 +21,7 @@
 
   const time = (t, lado) => `<span class="time ${lado}"><img src="${esc(t.escudo)}" alt=""><span>${esc(nome(t.nome))}</span></span>`;
   function linha({ j, c, etapa, ficha }) {
-    const quando = [j.data, j.hora].filter(Boolean).join(' · ') || 'Data a definir';
+    const quando = [j.data, j.hora].filter(Boolean).join(' · ') || (j.dataBase ? `Data-base: ${j.dataBase}` : 'Data a definir');
     const pen = Number.isInteger(j.mandante.penaltis) && Number.isInteger(j.visitante.penaltis) ? `<small>pênaltis ${j.mandante.penaltis} × ${j.visitante.penaltis}</small>` : '';
     return `<li><p class="info"><b>${esc(c.nome)}</b> · ${esc(etapa)}<br>${esc(quando)} · ${esc(j.local || 'Estádio a definir')}</p>
       <div class="duelo">${time(j.mandante, 'm')}<span class="placar">${temPlacar(j) ? `${j.mandante.gols} × ${j.visitante.gols}` : '×'}${pen}</span>${time(j.visitante, 'v')}</div>
@@ -33,7 +33,8 @@
     const porData = (a, b) => dia(a.j).localeCompare(dia(b.j));
     const feitos = lista.filter((x) => temPlacar(x.j)).sort((a, b) => porData(b, a));
     const faltam = lista.filter((x) => !temPlacar(x.j));
-    const marcados = faltam.filter((x) => dia(x.j)).sort(porData);
+    const marcados = faltam.filter((x) => x.j.data).sort(porData);
+    const comBase = faltam.filter((x) => !x.j.data && dia(x.j)).sort(porData);
     const semData = faltam.filter((x) => !dia(x.j)).sort((a, b) => a.ordem - b.ordem || a.fase - b.fase || (a.j.rodada || 0) - (b.j.rodada || 0));
 
     $('filtro').innerHTML = [['todos', 'Todos'], ...camps.map((c) => [c.id, c.nome.replace('Campeonato ', '').replace(' Série A', '')])]
@@ -48,7 +49,7 @@
       .map(([r, n]) => `<div><b>${n}</b>${r}</div>`).join('');
 
     const bloco = (titulo, itens) => (itens.length ? `<h2>${titulo}</h2><ul class="jogos">${itens.map(linha).join('')}</ul>` : '');
-    $('lista').innerHTML = bloco('Próximos jogos', marcados) + bloco('Ainda sem data', semData) + bloco('Já disputados', feitos)
+    $('lista').innerHTML = bloco('Próximos jogos', marcados) + bloco('Ainda sem data', semData) + bloco('Com data-base (a CBF ainda vai confirmar)', comBase) + bloco('Já disputados', feitos)
       || '<p class="vazio">Os jogos do Vasco neste campeonato ainda não foram definidos. Entram aqui assim que saírem.</p>';
   }
   $('filtro').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { filtro = b.dataset.id; desenhar(); } });

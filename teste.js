@@ -76,5 +76,45 @@ teste('Sul-Americana: grupos batem com a tabela oficial (desempate da CONMEBOL)'
   }
 });
 
+// Campeonato de mentira: 4 times, turno e returno (12 jogos, 6 rodadas).
+function mini() {
+  const rod = [['1-2', '3-4'], ['1-3', '2-4'], ['1-4', '2-3'], ['2-1', '4-3'], ['3-1', '4-2'], ['4-1', '3-2']];
+  const jogos = rod.flatMap((r, i) => r.map((p) => { const [a, b] = p.split('-'); return { rodada: i + 1, data: '', encerrado: false, mandante: { id: a, gols: null }, visitante: { id: b, gols: null } }; }));
+  return { ano: 2027, fases: [{ id: 'p', tipo: 'pontos', grupos: [{ times: ['1', '2', '3', '4'].map((id) => ({ id })) }], jogos }] };
+}
+const jogar = (j, data) => { j.data = data; j.encerrado = true; j.mandante.gols = 1; j.visitante.gols = 0; };
+teste('chances: só com a rodada completa; jogo adiado não trava', () => {
+  const { situacao } = require('./chances');
+  const c = mini(), [a, b] = c.fases[0].jogos;
+  assert.strictEqual(situacao(c, 20270130), null);
+  jogar(a, '30/01/2027'); b.data = '31/01/2027';
+  assert.strictEqual(situacao(c, 20270130), null, 'meia rodada');
+  b.data = '10/03/2027';
+  assert.strictEqual(situacao(c, 20270130).rodada, 1, 'adiado');
+  assert.strictEqual(situacao(c, 20270310).rodada, 1, 'no dia do jogo adiado');
+  jogar(b, '31/01/2027');
+  assert.strictEqual(situacao(c, 20270131).rodada, 1, 'completa');
+});
+teste('chances: não calcula se faltam jogos do turno e returno', () => {
+  const { situacao } = require('./chances');
+  const c = mini(); c.fases[0].jogos = c.fases[0].jogos.slice(0, 4);
+  c.fases[0].jogos.slice(0, 2).forEach((j) => jogar(j, '30/01/2027'));
+  assert.strictEqual(situacao(c, 20270131), null);
+});
+teste('tabela básica 2027: 38 rodadas de 10 jogos, 380 confrontos, e a API vale mais', () => {
+  const { completarComTabelaBasica } = require('./fontes/cbf');
+  const { rodadas } = require('./fontes/tabela-basica-brasileirao-2027.json');
+  assert.strictEqual(rodadas.length, 38);
+  for (const r of rodadas) assert.strictEqual(new Set(r.jogos.flatMap((j) => [j.mandante, j.visitante])).size, 20, `rodada ${r.rodada}`);
+  assert.strictEqual(new Set(rodadas.flatMap((r) => r.jogos.map((j) => `${j.mandante}-${j.visitante}`))).size, 380);
+  const times = [...new Set(rodadas[0].jogos.flatMap((j) => [j.mandante, j.visitante]))].map((id) => ({ id, time: id, escudo: '' }));
+  const p = rodadas[2].jogos[0];
+  const api = { id: 'api', rodada: 3, data: '10/02/2027', mandante: { id: p.mandante }, visitante: { id: p.visitante } };
+  const todos = completarComTabelaBasica([api], times, 2027);
+  assert.strictEqual(todos.length, 380);
+  assert.strictEqual(todos.filter((j) => j.mandante.id === p.mandante && j.visitante.id === p.visitante).length, 1);
+  assert.strictEqual(api.dataBase, undefined);
+});
+
 console.log(falhas ? `\n${falhas} teste(s) falharam` : '\nTodos os testes passaram');
 process.exitCode = falhas ? 1 : 0;

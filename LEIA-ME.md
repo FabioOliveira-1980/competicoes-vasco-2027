@@ -114,3 +114,6 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 ## Segurança
 - `index.html` e `privacidade.html` têm uma trava (CSP): só rodam scripts do próprio site.
 - `confere-pix.js` roda no GitHub junto com a atualização e avisa por e-mail se a chave Pix ou o QR Code do site mudarem. Trocou a chave de propósito? Mude também nele.
+
+## Tabela básica do Brasileirão (datas-base)
+`fontes/tabela-basica-brasileirao-2027.json` tem os 380 confrontos e as datas-base do PDF da CBF (18/12/2026). Ela só preenche o que falta: jogo ou data que já estiver na API da CBF vale mais. Se a CBF publicar um PDF novo, troque os confrontos nesse arquivo. As chances (%) só são calculadas com os 380 jogos na lista e com a rodada completa (jogo adiado não trava).

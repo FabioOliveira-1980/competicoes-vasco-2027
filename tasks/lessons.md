@@ -39,3 +39,5 @@
 - **Nome de time cortado no meio ("Flamen/go")**: na lista de jogos o nome dividia a linha com escudo e placar. Em espaço estreito (menos de 400px, @container em .jogo) o escudo fica em cima do nome. Ao mexer na lista de jogos, meça se alguma palavra quebra no meio, em 360, 375, 768, 905, 1110, 1280 e 1920, nos 4 campeonatos e nas duas abas; não afirme que uma largura está boa sem medir.
 
 - **config.json vale na hora:** a tarefa automática (a cada 15 min) usa o config.json do PC e publica os dados gerados. Mudança de faixas ou de ano que ainda espera o "pode enviar" deve ser testada numa cópia da pasta, nunca direto no config.json.
+
+- **Texto extraído de PDF não é o que se vê na página:** antes de dizer que um documento oficial tem erro, olhar a página como imagem. (Disse que a CBF errou a rodada de Vila Nova x Novorizontino; o PDF visível está certo, 33ª.)

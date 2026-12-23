@@ -10,7 +10,7 @@
   const jogo = doVasco.find((j) => j.rodada === Number(ficha.rodada) && [j.mandante.nome, j.visitante.nome].includes(ficha.adversario));
   if (!jogo) return;
   const temPlacar = (j) => Number.isInteger(j.mandante.gols) && Number.isInteger(j.visitante.gols);
-  const quando = (j) => [j.data, j.hora].filter(Boolean).join(' · ') || 'Data a definir';
+  const quando = (j) => [j.data, j.hora].filter(Boolean).join(' · ') || (j.dataBase ? `Data-base: ${j.dataBase}` : 'Data a definir');
   const time = (t) => `<div class="time"><img src="${esc(t.escudo)}" alt="">${esc(t.nome)}</div>`;
 
   $('jogo').innerHTML = `<p class="info">${esc(c.nome)} ${c.ano} · ${esc(f.nome)} · ${jogo.rodada}ª rodada</p>

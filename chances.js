@@ -68,19 +68,25 @@ function diaDoJogo(j) {
   return m ? Number(m[3] + m[2] + m[1]) : null; // sem data = ainda não marcado
 }
 
-// Até que rodada o campeonato está fechado? Jogo adiado (com data futura ou sem data) não trava a rodada;
-// jogo de hoje ou de dias passados sem placar trava (rodada em andamento).
-// Devolve null se ainda não há rodada fechada.
+const diasDoJogo = (j) => { const d = diaDoJogo(j); return d == null ? null : Date.UTC(Math.floor(d / 1e4), (Math.floor(d / 100) % 100) - 1, d % 100) / 864e5; };
+
+// Última rodada completa. Rodada completa = pelo menos metade dos jogos com placar e nenhum outro por jogar
+// até 5 dias depois. Jogo adiado (para mais tarde, ou sem data) não trava a rodada.
+// Devolve null se ainda não há rodada completa, ou se faltam jogos do turno e returno na fonte.
 function situacao(c, hoje = hojeBrasilia()) {
   const pontos = c.fases.find((f) => f.tipo === 'pontos');
   if (!pontos) return null;
+  const n = pontos.grupos[0].times.length;
+  if (pontos.grupos.length === 1 && pontos.jogos.length < n * (n - 1)) return null;
   const trava = (j) => !temPlacar(j) && diaDoJogo(j) != null && diaDoJogo(j) <= hoje;
-  const rodadas = [...new Set(pontos.jogos.map((j) => j.rodada).filter(Boolean))].sort((a, b) => a - b);
   let fechada = 0;
-  for (const r of rodadas) {
-    const jogos = pontos.jogos.filter((j) => j.rodada === r);
-    if (jogos.some(trava)) break;
-    if (jogos.some(temPlacar)) fechada = r;
+  for (const r of new Set(pontos.jogos.map((j) => j.rodada).filter(Boolean))) {
+    const jogos = pontos.jogos.filter((j) => j.rodada === r), feitos = jogos.filter(temPlacar);
+    if (feitos.length * 2 < jogos.length) continue;
+    const dias = feitos.map(diasDoJogo).filter((d) => d != null).sort((x, y) => x - y);
+    const limite = dias.length ? dias[Math.floor(dias.length / 2)] + 5 : Infinity;
+    if (jogos.some((j) => !temPlacar(j) && diasDoJogo(j) != null && diasDoJogo(j) <= limite)) continue;
+    fechada = Math.max(fechada, r);
   }
   const mata = c.fases.filter((f) => f.tipo === 'mata-mata').flatMap((f) => f.confrontos.flatMap((cf) => cf.jogos));
   if (mata.some(trava)) return null; // mata-mata em andamento: espera terminar

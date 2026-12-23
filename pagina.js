@@ -62,6 +62,8 @@
   // No celular ficam só Título e Rebaixamento.
   const colunaCelular = (nomeCol) => /título|rebaix/i.test(nomeCol);
   const ABREV = { Libertadores: 'Liberta.', 'Sul-Americana': 'Sula', Rebaixamento: 'Rebaix.' };
+  // As vagas são para a edição do ano seguinte: "Liberta. 2028".
+  const anoDaVaga = (col) => (/libertadores|sul-americana/i.test(col) ? ` ${camp().ano + 1}` : '');
 
   function tabelaHtml(lista, zonas, comUltimos, chances) {
     // Com as chances, no celular saem V, E e D para caberem Título e Rebaixamento.
@@ -91,7 +93,7 @@
       <thead>${grupo}<tr><th>#</th><th class="time">Time</th><th>P</th><th${ced}>J</th><th${ced}>V</th><th${ced}>E</th><th${ced}>D</th>
         <th class="esconde-celular">GP</th><th class="esconde-celular">GC</th><th>SG</th>
         <th class="esconde-celular">%</th>${comUltimos ? '<th class="esconde-celular">Últimos</th>' : ''}${chances
-          ? chances.colunas.map((col, k) => `<th class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}" title="Chance de ${esc(col)}">${esc(ABREV[col] || col)}</th>`).join('') : ''}</tr></thead>
+          ? chances.colunas.map((col, k) => `<th class="chance${k === 0 ? ' primeira' : ''}${colunaCelular(col) ? '' : ' esconde-celular'}" title="Chance de ${esc(col + anoDaVaga(col))}">${esc((ABREV[col] || col) + anoDaVaga(col))}</th>`).join('') : ''}</tr></thead>
       <tbody>${linhas}</tbody></table>`;
   }
   // Os 10 primeiros da artilharia (dados de fontes/artilharia.js), com o escudo do time.
@@ -117,7 +119,7 @@
 
   function jogoHtml(j, mandante, visitante, meio, rotulos = [], etapa = j && j.rodada) {
     const ficha = window.fichaDoJogo(campId, etapa, j);
-    const quando = j && j.data ? `${j.data} ${j.hora || ''}` : (j && j.rodada ? '' : '');
+    const quando = j && j.data ? `${j.data} ${j.hora || ''}` : j && j.dataBase ? `Data-base: ${j.dataBase}` : '';
     const info = [quando.trim() || (j && j.data === '' ? 'Data a definir' : ''), j && j.local].filter(Boolean).join(' · ');
     const dest = ehDestaque(mandante && (mandante.nome || mandante.time)) || ehDestaque(visitante && (visitante.nome || visitante.time));
     return `<div class="jogo ${dest ? 'destaque' : ''}">
