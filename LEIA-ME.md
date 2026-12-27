@@ -66,6 +66,8 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 
 **Sub-20** (`sub-20.html`): mesma `pagina.js`, sem simulador; mostra só os campeonatos carregados nela (hoje, `dados/copinha.js`). O estilo das duas páginas fica em `estilo/pagina.css`. A Copinha vem do ge (`fontes/copinha.js`), que só mostra uma rodada por vez: os 192 jogos da 1ª fase estão em `fontes/tabela-copinha-2027.json` e os placares antigos são guardados do próprio `dados/copinha.js`.
 
+As regras e as datas do mata-mata da Copinha estão em `REGULAMENTO`, na `pagina.js`, copiadas do regulamento da FPF; só aparecem no ano indicado ali.
+
 **Feminino** (`feminino.html`) e as outras abas do **Sub-20**: `competicoes.js` tem os times, as datas e a situação do Vasco em cada competição sem tabela, editados à mão. Quando a CBF ou a FERJ publicar uma tabela, a competição sai dali e passa a usar `pagina.js`, como a Copinha.
 
 **Colaboradores** (`colaboradores.html`): os nomes ficam em `colaboradores.js`, uma linha por pessoa, só com autorização e sem valores.

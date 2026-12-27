@@ -234,3 +234,9 @@ main[hidden] { display:none; }
 .times-a1 + h2 { margin-top:22px; }
 .times-a1 span.escudo { flex:none; width:28px; }
 .times-a1 img.escudo { flex:none; }
+/* Regras e datas do regulamento (Copinha). */
+.titulo-regras { margin-top:26px; } .a-fonte a { color:inherit; }
+.data-fase { margin:0 0 14px; font-size:16px; }
+.datas-fases { list-style:none; margin:2px 0 0; padding:0; }
+.datas-fases li { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
+.datas-fases li span:last-child { text-align:right; }

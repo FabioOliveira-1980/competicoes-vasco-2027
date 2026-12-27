@@ -135,6 +135,31 @@
   const campo = (chave, lado, valor, rotulo, desligado) => `<input type="number" min="0" max="99" inputmode="numeric"
     data-chave="${esc(chave)}" data-lado="${lado}" value="${valor ?? ''}" aria-label="${esc(rotulo)}" ${desligado ? 'disabled' : ''}>`;
 
+  // Datas do mata-mata e regras, tiradas do regulamento da competição. Só aparecem no ano indicado.
+  const REGULAMENTO = {
+    copinha: {
+      ano: 2027,
+      link: 'https://futebolpaulista.com.br/Repositorio/Noticia/33717/33717_15122026194011_1.pdf',
+      datas: { 'Segunda fase': '12 e 13/01', 'Terceira fase': '14 e 15/01', 'Oitavas de final': '16 e 17/01',
+        'Quartas de final': '18 e 19/01', Semifinal: '21 e 22/01', Final: '25/01, no Pacaembu' },
+      nota: 'Jogo único. Se empatar, a vaga sai nos pênaltis.',
+      notaFinal: 'Jogo único. Se empatar, o título sai nos pênaltis.',
+      regras: [
+        ['Quem passa', 'Os dois primeiros de cada grupo'],
+        ['Próximo adversário do Vasco', 'Se passar em 1º, o 2º do Grupo 22. Se passar em 2º, o 1º do Grupo 22.'],
+        ['Desempate no grupo', 'Vitórias, saldo de gols, gols marcados, menos vermelhos, menos amarelos, confronto direto (só entre dois times) e sorteio'],
+        ['Mata-mata', 'Jogo único, com pênaltis em caso de empate'],
+      ],
+    },
+  };
+  const regulamento = (c) => { const r = REGULAMENTO[c.id]; return r && r.ano === c.ano ? r : null; };
+  const regrasHtml = (r) => `<h2 class="titulo-regras">Regras e datas</h2>
+    <dl class="datas-fem">${r.regras.map(([t, v]) => `<dt>${esc(t)}</dt><dd>${esc(v)}</dd>`).join('')}
+      <dt>Datas do mata-mata</dt><dd><ul class="datas-fases">${Object.entries(r.datas).map(([f, d]) => `<li><span>${esc(f)}</span><span>${esc(d)}</span></li>`).join('')}</ul></dd></dl>
+    <p class="a-fonte">Fonte: <a href="${esc(r.link)}" target="_blank" rel="noopener">regulamento da FPF</a></p>`;
+  const dataFaseHtml = (r, nomeFase) => (r && r.datas[nomeFase]
+    ? `<p class="data-fase"><b>${esc(r.datas[nomeFase])}</b> · ${esc(nomeFase === 'Final' ? r.notaFinal : r.nota)}</p>` : '');
+
   // A simulação (placares, classificações e mata-mata) fica em simulacao.js.
 
   // ---------- Desenho ----------
@@ -167,11 +192,12 @@
     const aviso = c.aviso ? `<p class="aviso-pequeno">${esc(c.aviso)}</p>` : '';
     // Artilharia: só na Tabela oficial. No computador fica à esquerda; no celular, logo abaixo da classificação.
     const artil = aba === 'oficial' ? artilhariaHtml(c) : '';
+    const reg = regulamento(c);
     const comArtil = artil ? ' com-artilharia' : '';
     $('conteudo').innerHTML = pilulas + aviso + (f.tipo === 'pontos'
       ? `<main class="${comArtil}"><section><h2>${aba === 'oficial' ? 'Classificação' : 'Classificação simulada'}</h2>${controles}<div id="tabelas"></div></section>
-           ${artil}<section><div class="nav"><button id="ant" aria-label="Rodada anterior">‹</button><h2 id="nomeRodada" style="margin:0"></h2><button id="prox" aria-label="Próxima rodada">›</button></div><div id="jogos"></div></section></main>`
-      : `<main class="mata${comArtil}"><section><h2>${esc(f.nome)}</h2>${controles}<div id="confrontos" class="confrontos"></div></section>${artil}</main>`);
+           ${artil}<section><div class="nav"><button id="ant" aria-label="Rodada anterior">‹</button><h2 id="nomeRodada" style="margin:0"></h2><button id="prox" aria-label="Próxima rodada">›</button></div><div id="jogos"></div>${reg ? regrasHtml(reg) : ''}</section></main>`
+      : `<main class="mata${comArtil}"><section><h2>${esc(f.nome)}</h2>${dataFaseHtml(reg, f.nome)}${controles}<div id="confrontos" class="confrontos"></div></section>${artil}</main>`);
 
     document.querySelectorAll('[data-fase]').forEach((b) => { b.onclick = () => { guardar.salvar(`fase-${campId}`, b.dataset.fase); desenhar(); }; });
     document.querySelectorAll('[data-modo]').forEach((b) => { b.onclick = () => { modo = b.dataset.modo; guardar.salvar('modo-simulador', modo); desenhar(); }; });
