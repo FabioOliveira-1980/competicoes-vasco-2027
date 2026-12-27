@@ -209,3 +209,25 @@ tr.grupo-chances th { border-bottom:0; }
 header h1.com-voltar { display:grid; grid-template-columns:auto auto auto; justify-content:start; }
 header h1 .voltar { grid-column:1 / -1; justify-self:start; font-family:"Segoe UI",system-ui,sans-serif; font-weight:400; font-size:16px; line-height:1.4; letter-spacing:0; text-transform:none; text-decoration:none; color:var(--faixa-suave); }
 header h1 .voltar:hover { color:var(--faixa-texto); }
+/* Página do Feminino: times do A1 e datas, até a CBF publicar a tabela. */
+.abas a.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
+main.feminino { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+.times-a1 { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; column-gap:20px; }
+.times-a1 li { display:flex; align-items:center; gap:10px; min-height:46px; padding:6px 8px; border-bottom:1px solid var(--linha); font-size:16.5px; }
+.times-a1 li.destaque { background:var(--destaque); font-weight:600; }
+.times-a1 small { color:var(--suave); font-size:13.5px; font-weight:400; }
+.times-a1 em { margin-left:auto; font-style:normal; font-weight:400; font-size:13.5px; color:var(--suave); white-space:nowrap; }
+.datas-fem { margin:0; }
+.datas-fem dt { font-weight:600; font-size:16.5px; }
+.datas-fem dd { margin:0 0 10px; padding-bottom:10px; border-bottom:1px solid var(--linha); font-size:16px; }
+.datas-fem small { display:block; color:var(--suave); font-size:14px; }
+.feminino .obs { margin:12px 0 0; font-size:14.5px; line-height:1.5; color:var(--suave); }
+@media (max-width:900px) { main.feminino { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:560px) { .times-a1 { grid-template-columns:1fr; } }
+/* Menu com seis itens (Sub-20 e Feminino): cabe entre o logo e as bandeiras. */
+@media (max-width:1500px) { .abas button, .abas a { font-size:20px; padding:8px 9px 6px; } }
+@media (max-width:1120px) { .bandeiras { position:static; justify-content:flex-end; margin:4px 0 6px; } }
+@media (min-width:901px) and (max-width:1120px) { .abas { margin-left:calc(var(--logo) + 10px); } .abas button, .abas a { font-size:19px; padding:8px 5px 6px; white-space:nowrap; } }
+@media (min-width:761px) and (max-width:900px) { .abas button, .abas a { font-size:19px; padding:8px 6px 6px; } }
+@media (max-width:760px) { .abas button, .abas a { font-size:17px; padding:8px 4px 6px; } }
+.datas-fem + h2 { margin-top:22px; }

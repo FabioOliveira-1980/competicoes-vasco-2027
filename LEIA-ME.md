@@ -66,6 +66,8 @@ Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `
 
 **Sub-20** (`sub-20.html`): mesma `pagina.js`, sem simulador; mostra só os campeonatos carregados nela (hoje, `dados/copinha.js`). O estilo das duas páginas fica em `estilo/pagina.css`. A Copinha vem do ge (`fontes/copinha.js`), que só mostra uma rodada por vez: os 192 jogos da 1ª fase estão em `fontes/tabela-copinha-2027.json` e os placares antigos são guardados do próprio `dados/copinha.js`.
 
+**Feminino** (`feminino.html`): por enquanto é texto fixo (times do A1 e datas da CBF). Quando a CBF publicar a tabela do A1, passa a usar `pagina.js` como o Sub-20.
+
 **Colaboradores** (`colaboradores.html`): os nomes ficam em `colaboradores.js`, uma linha por pessoa, só com autorização e sem valores.
 
 ## Link público (GitHub Pages)
