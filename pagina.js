@@ -25,7 +25,8 @@
   let campId = ORDEM[0];
   try { campId = sessionStorage.getItem('campeonato') || ORDEM[0]; } catch {}
   if (!CAMPS[campId]) campId = ORDEM[0];
-  let aba = guardar.ler('aba', 'oficial');
+  const comSimulador = !!$('abaSimulador'); // a página do sub-20 só tem a tabela
+  let aba = comSimulador ? guardar.ler('aba', 'oficial') : 'oficial';
   let modo = guardar.ler('modo-simulador', 'hoje');
 
   // ---------- Topo: setas, abas, recarga ----------
@@ -37,8 +38,8 @@
   };
   $('campAnt').onclick = () => trocarCamp(-1);
   $('campProx').onclick = () => trocarCamp(1);
-  $('abaOficial').onclick = () => { aba = 'oficial'; guardar.salvar('aba', aba); desenhar(); };
-  $('abaSimulador').onclick = () => { aba = 'simulador'; guardar.salvar('aba', aba); desenhar(); };
+  $('abaOficial').onclick = () => { aba = 'oficial'; if (comSimulador) guardar.salvar('aba', aba); desenhar(); };
+  if (comSimulador) $('abaSimulador').onclick = () => { aba = 'simulador'; guardar.salvar('aba', aba); desenhar(); };
   // A cada 5 min recarrega para pegar dados novos; no simulador não, para não atrapalhar a digitação.
   setInterval(() => { if (aba === 'oficial') location.reload(); }, 5 * 60 * 1000);
 
@@ -143,7 +144,7 @@
     $('titulo').textContent = `${c.nome} ${c.ano}`.replace(/-/g, '\u2011');
     $('atualizado').textContent = `Dados atualizados em ${c.atualizadoEm}`;
     $('abaOficial').classList.toggle('ativa', aba === 'oficial');
-    $('abaSimulador').classList.toggle('ativa', aba === 'simulador');
+    if (comSimulador) $('abaSimulador').classList.toggle('ativa', aba === 'simulador');
     if (c.status !== 'ok' || !c.fases || !c.fases.length) {
       $('conteudo').innerHTML = `<p class="aviso">${esc(c.mensagem || 'Ainda sem dados.')}<br><small>Entra aqui assim que for publicado.</small></p>`;
       return;
@@ -192,9 +193,23 @@
     // Com as chances a tabela fica mais larga: ela ganha mais espaço que a lista de jogos.
     document.querySelector('main').classList.toggle('com-chances', !!chances);
 
+    // Muitos grupos (Copinha): abre no grupo do Vasco, com um seletor para ver os outros.
+    const chaveGrupo = `grupo-${campId}`;
+    const meu = f.grupos.find((g) => g.times.some((t) => ehDestaque(t.time)));
+    const escolheGrupo = !sim && f.grupos.length > 4 && meu;
+    let grupo = escolheGrupo ? guardar.ler(chaveGrupo, meu.nome) : 'todos';
+    if (grupo !== 'todos' && !f.grupos.some((g) => g.nome === grupo)) grupo = meu.nome;
+    if (escolheGrupo) {
+      $('tabelas').insertAdjacentHTML('beforebegin', `<label class="escolhe-grupo">Ver <select id="grupo">
+        ${f.grupos.map((g) => `<option value="${esc(g.nome)}">${esc(g.nome)}${g === meu ? ' (Vasco)' : ''}</option>`).join('')}<option value="todos">Todos os grupos</option></select></label>`);
+      $('grupo').value = grupo;
+      $('grupo').onchange = (ev) => { grupo = ev.target.value; guardar.salvar(chaveGrupo, grupo); desenharTabelas(); desenharRodada(); };
+    }
+    const noGrupo = (nomeGrupo) => grupo === 'todos' || grupo === nomeGrupo;
+
     function desenharTabelas() {
       const est = simular(c, sim ? modo : 'hoje', palpites);
-      $('tabelas').innerHTML = f.grupos.map((g) => {
+      $('tabelas').innerHTML = f.grupos.filter((g) => noGrupo(g.nome)).map((g) => {
         const lista = !sim && g.oficial ? g.oficial : est.classif[f.id][g.nome];
         const titulo = comGrupos ? `<h3 class="grupo">${esc(g.nome)}</h3>` : '';
         if (!lista.length) return titulo + '<p class="rotulo">Os times desta fase ainda não foram definidos.</p>';
@@ -223,7 +238,7 @@
       $('nomeRodada').textContent = !rodadas.length ? 'Sem jogos' : rodadas[i] === 0 ? 'Jogos ainda sem data' : `${rodadas[i]}ª rodada`;
       $('ant').disabled = i <= 0;
       $('prox').disabled = i >= rodadas.length - 1;
-      const jogos = f.jogos.filter((j) => j.rodada === rodadas[i]);
+      const jogos = f.jogos.filter((j) => j.rodada === rodadas[i] && noGrupo(j.grupo));
       $('jogos').innerHTML = jogos.map((j) => {
         const placarReal = j.encerrado ? `${j.mandante.gols} × ${j.visitante.gols}` : '×';
         if (!sim) return jogoHtml(j, j.mandante, j.visitante, placarReal);

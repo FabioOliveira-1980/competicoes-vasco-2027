@@ -62,7 +62,11 @@ Para atualizar na hora, abra o PowerShell nesta pasta e rode:
 ```
 node atualizar.js
 ```
-Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `copa-do-brasil`, `sul-americana`).
+Só um campeonato: `node atualizar.js carioca` (ids: `brasileirao`, `carioca`, `copa-do-brasil`, `sul-americana`, `copinha`).
+
+**Sub-20** (`sub-20.html`): mesma `pagina.js`, sem simulador; mostra só os campeonatos carregados nela (hoje, `dados/copinha.js`). O estilo das duas páginas fica em `estilo/pagina.css`. A Copinha vem do ge (`fontes/copinha.js`), que só mostra uma rodada por vez: os 192 jogos da 1ª fase estão em `fontes/tabela-copinha-2027.json` e os placares antigos são guardados do próprio `dados/copinha.js`.
+
+**Colaboradores** (`colaboradores.html`): os nomes ficam em `colaboradores.js`, uma linha por pessoa, só com autorização e sem valores.
 
 ## Link público (GitHub Pages)
 **https://fabiooliveira-1980.github.io/competicoes-vasco-2027/** abre em qualquer lugar, para qualquer pessoa.

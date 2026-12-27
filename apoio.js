@@ -12,7 +12,7 @@
   const DINHEIRO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="1.5" fill="#1f9d55"/><rect x="2.8" y="6.8" width="18.4" height="10.4" rx=".8" fill="none" stroke="#bfe8cf" stroke-width=".9"/><text x="12" y="16.1" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">$</text></svg>';
   faixa.innerHTML = `<a class="apoio-botao canal" href="${CANAL}" target="_blank" rel="noopener">${YOUTUBE}Inscreva-se no canal</a>
     <button class="apoio-botao pix" type="button">${DINHEIRO}Apoie o site</button>
-    <a class="apoio-botao canal quem-somos" href="quem-somos.html">Quem somos</a>`;
+    <span class="faixa-links"><a class="apoio-botao canal" href="quem-somos.html">Quem somos</a><a class="apoio-botao canal" href="colaboradores.html">Colaboradores</a></span>`;
   const cabecalho = document.querySelector('header');
   cabecalho.after(faixa);
 
@@ -29,6 +29,7 @@
       <div class="pix-acoes">
         <button type="button" data-copiar="${CHAVE}">Copiar chave Pix</button>
       </div>
+      <p class="pix-dica">Quer seu nome na página <a href="colaboradores.html">Colaboradores</a>? Escreva na mensagem do Pix como quer aparecer.</p>
       <p class="pix-aviso" aria-live="polite"></p>
     </div>`;
   document.body.appendChild(janela);

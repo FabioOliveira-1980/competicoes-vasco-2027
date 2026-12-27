@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco Sub-20 · Competições Vasco 2027</title>
+
+<link rel="stylesheet" href="estilo/pagina.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img class="logo" src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div class="topo">
+    <h1 class="com-voltar"><button class="seta" id="campAnt" aria-label="Campeonato anterior">‹</button><span id="titulo"></span><button class="seta" id="campProx" aria-label="Próximo campeonato">›</button><a class="voltar" href="index.html">‹ Voltar para as tabelas</a></h1>
+    <div class="infos">
+      <div id="atualizado"></div>
+      <div class="assinatura">Desenvolvido por Fabio Oliveira</div>
+      <button class="botao-tema" id="botaoTema" type="button"></button>
+    </div>
+  </div>
+  <div class="bandeiras" aria-label="Site carioca, feito no Brasil, de um canal do Vasco">
+    <img src="estilo/bandeira-rj.svg" alt="Bandeira do Rio de Janeiro" title="Rio de Janeiro">
+    <img src="estilo/bandeira-brasil.svg" alt="Bandeira do Brasil" title="Brasil">
+    <img src="estilo/bandeira-portugal.svg" alt="Bandeira de Portugal" title="Portugal">
+    <img src="estilo/bandeira-israel.svg" alt="Bandeira de Israel" title="Israel">
+  </div>
+  <nav class="abas">
+    <button id="abaOficial">Sub-20</button>
+    <a href="jogos-do-vasco.html">Jogos do Vasco</a>
+    <a href="guias.html">Guia dos campeonatos</a>
+  </nav>
+</header>
+<div id="conteudo"></div>
+<script src="dados/copinha.js"></script>
+<script src="classificacao.js"></script>
+<script src="simulacao.js"></script>
+<script src="fichas.js"></script>
+<script src="pagina.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

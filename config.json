@@ -118,6 +118,17 @@
         "campeonato": "24",
         "categoria": "4"
       }
+    },
+    {
+      "id": "copinha",
+      "nome": "Copinha Sub-20",
+      "ano": 2027,
+      "fonte": "ge-copinha",
+      "escudosPorNome": false,
+      "artilharia": {
+        "fonte": "ge",
+        "url": "https://ge.globo.com/futebol/copa-sp-de-futebol-junior/"
+      }
     }
   ],
   "escudos": {

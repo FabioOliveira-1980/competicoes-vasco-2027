@@ -12,6 +12,7 @@ const FONTES = {
   'cbf-brasileirao': (camp, ctx) => require('./fontes/cbf').brasileirao(camp, ctx),
   'ge-ferj-carioca': (camp, ctx) => require('./fontes/carioca').carioca(camp, ctx),
   'cbf-copa': (camp, ctx) => require('./fontes/cbf').copaDoBrasil(camp, ctx),
+  'ge-copinha': (camp, ctx) => require('./fontes/copinha').copinha(camp, ctx),
   'espn-sul-americana': (camp, ctx) => require('./fontes/espn').sulAmericana(camp, ctx),
 };
 

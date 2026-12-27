@@ -138,5 +138,31 @@ teste('Carioca 2027: tabela da FERJ (PDF) completa só jogo sem data', () => {
   assert.deepStrictEqual([com.data, com.local], ['15/01/2027', 'Maracanã']);
 });
 
+teste('Copinha: guarda placares das rodadas antigas, corrige ano errado do ge e lê o mata-mata', () => {
+  const { montar } = require('./fontes/copinha');
+  const tabela = require('./fontes/tabela-copinha-2027.json');
+  assert.strictEqual(tabela.jogos.length, 192);
+  for (let g = 1; g <= 32; g++) for (let r = 1; r <= 3; r++) assert.strictEqual(new Set(tabela.jogos.filter((j) => j[0] === g && j[1] === r).flatMap((j) => j[2].split(' x '))).size, 4);
+  const t = { vas: { id: 1, popularName: 'Vasco' }, cam: { id: 2, popularName: 'Camaçariense' }, bar: { id: 3, popularName: 'Barra-SC' }, uni: { id: 4, popularName: 'União Mogi' }, out: { id: 5, popularName: 'Outro' } };
+  const jogo = (id, a, b, round, home, away, startDate, penalty = null) => ({ match: { id, firstContestant: a, secondContestant: b, round, startDate, moment: home === null ? 'FUTURE' : 'PAST', scoreboard: { home, away, penalty } } });
+  const pagina = (eventos, lados = [{ label: '1º Grupo 21' }, { label: '2º Grupo 22' }], jogosChave = []) => ({
+    getStandingData: { body: { standings: { championshipEdition: { name: 'Copinha 2027' }, multisportStandings: [
+      { phase: { id: 1, name: 'Fase de grupos' }, standing: [{ name: 'Grupo 21', ratings: [t.vas, t.cam, t.bar, t.uni].map((x, i) => ({ order: i, contestant: { contestantData: x } })) }] },
+      { phase: { id: 2, name: 'Segunda fase' }, standing: [{ brackets: [{ id: 9, name: 'Segunda fase 1', order: 1, contestants: lados, events: jogosChave }] }] }] } } },
+    getMatchListData: { body: { matches: [{ items: [{ events: eventos }] }] } } });
+  const camp = { id: 'copinha', ano: 2027 }, ctx = { escudosNome: {} };
+  const acha = (d, a, b) => d.fases[0].jogos.find((j) => j.mandante.nome === a && j.visitante.nome === b);
+  const r1 = montar(pagina([jogo(10, t.vas, t.cam, 1, 3, 0, '2026-01-03')]), tabela, [], camp, ctx);
+  assert.strictEqual(r1.fases[0].jogos.length, 6);
+  assert.deepStrictEqual([acha(r1, 'Vasco', 'Camaçariense').data, acha(r1, 'Vasco', 'Camaçariense').mandante.gols], ['03/01/2027', 3]);
+  const r2 = montar(pagina([jogo(11, t.bar, t.vas, 2, 1, 1, '2027-01-06')]), tabela, r1.fases[0].jogos, camp, ctx);
+  assert.strictEqual(r2.fases[0].jogos.length, 6);
+  assert.deepStrictEqual([acha(r2, 'Vasco', 'Camaçariense').mandante.gols, acha(r2, 'Barra-SC', 'Vasco').encerrado, acha(r2, 'União Mogi', 'Vasco').encerrado], [3, true, false]);
+  const r3 = montar(pagina([], [{ contestantData: t.vas }, { contestantData: t.out }], [jogo(12, t.vas, t.out, null, 1, 1, '2027-01-12', { home: 5, away: 4 })]), tabela, r2.fases[0].jogos, camp, ctx);
+  const [mata] = r3.fases[1].confrontos[0].jogos;
+  assert.deepStrictEqual([mata.mandante.gols, mata.mandante.penaltis, mata.visitante.penaltis, r3.fases[0].jogos.filter((j) => j.encerrado).length], [1, 5, 4, 2]);
+  assert.strictEqual(montar(pagina([]), tabela, [], { ...camp, ano: 2028 }, ctx).status, 'aguardando');
+});
+
 console.log(falhas ? `\n${falhas} teste(s) falharam` : '\nTodos os testes passaram');
 process.exitCode = falhas ? 1 : 0;

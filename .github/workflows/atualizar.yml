@@ -44,7 +44,7 @@ jobs:
 
       - name: Buscar os dados
         run: |
-          for c in carioca brasileirao sul-americana copa-do-brasil; do
+          for c in carioca brasileirao sul-americana copa-do-brasil copinha; do
             if saida=$(node atualizar.js "$c" 2>&1); then
               echo "::notice title=$c::$(echo "$saida" | tail -1)"
             else
