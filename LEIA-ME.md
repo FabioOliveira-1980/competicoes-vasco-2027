@@ -115,6 +115,7 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 
 ## Visual
 - Cores do Vasco (preto, branco e um detalhe vermelho) e uma faixa diagonal discreta no topo. Fonte **Barlow Condensed** (licença livre OFL, arquivos e licença na pasta `estilo/`) nos títulos, abas e placares; o resto usa a fonte do sistema.
+- Compartilhamento (WhatsApp e redes): a imagem é `compartilhar.jpg`, feita a partir do molde `tasks/imagem-compartilhar.html` (captura em 1200 x 630). Título e descrição ficam nas linhas `og:` do começo de cada página. Ao trocar de domínio, trocar o endereço da imagem em `og:image` em todas as páginas; ao virar o ano, refazer a imagem.
 - Cantos quase retos, linhas no lugar de sombras, fases como abas sublinhadas, ícones desenhados (sem emojis), textos curtos.
 
 ## Segurança
