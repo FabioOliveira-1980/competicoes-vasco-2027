@@ -210,7 +210,6 @@ header h1.com-voltar { display:grid; grid-template-columns:auto auto auto; justi
 header h1 .voltar { grid-column:1 / -1; justify-self:start; font-family:"Segoe UI",system-ui,sans-serif; font-weight:400; font-size:16px; line-height:1.4; letter-spacing:0; text-transform:none; text-decoration:none; color:var(--faixa-suave); }
 header h1 .voltar:hover { color:var(--faixa-texto); }
 /* Página do Feminino: times do A1 e datas, até a CBF publicar a tabela. */
-.abas a.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); font-weight:700; }
 main.feminino { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
 .times-a1 { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; column-gap:20px; }
 .times-a1 li { display:flex; align-items:center; gap:10px; min-height:46px; padding:6px 8px; border-bottom:1px solid var(--linha); font-size:16.5px; }
@@ -231,3 +230,7 @@ main.feminino { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
 @media (min-width:761px) and (max-width:900px) { .abas button, .abas a { font-size:19px; padding:8px 6px 6px; } }
 @media (max-width:760px) { .abas button, .abas a { font-size:17px; padding:8px 4px 6px; } }
 .datas-fem + h2 { margin-top:22px; }
+main[hidden] { display:none; }
+.times-a1 + h2 { margin-top:22px; }
+.times-a1 span.escudo { flex:none; width:28px; }
+.times-a1 img.escudo { flex:none; }

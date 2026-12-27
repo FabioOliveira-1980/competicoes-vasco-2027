@@ -10,11 +10,11 @@
 <link rel="stylesheet" href="estilo/pagina.css">
 <script src="tema.js"></script>
 </head>
-<body>
+<body data-pagina="feminino">
 <header>
   <img class="logo" src="tribuna-vascaina.png" alt="Tribuna Vascaína">
   <div class="topo">
-    <h1 class="com-voltar"><span>Futebol Feminino 2027</span><a class="voltar" href="index.html">‹ Voltar para as tabelas</a></h1>
+    <h1 class="com-voltar"><span id="titulo">Futebol Feminino 2027</span><a class="voltar" href="index.html">‹ Voltar para as tabelas</a></h1>
     <div class="infos">
       <div class="assinatura">Desenvolvido por Fabio Oliveira</div>
       <button class="botao-tema" id="botaoTema" type="button"></button>
@@ -27,52 +27,10 @@
     <img src="estilo/bandeira-israel.svg" alt="Bandeira de Israel" title="Israel">
   </div>
   <nav class="abas">
-    <a class="ativa" href="feminino.html" aria-current="page">Brasileirão A1</a>
   </nav>
 </header>
-<main class="feminino">
-  <section>
-    <h2>Os 20 times do A1</h2>
-    <ul class="times-a1">
-      <li><img class="escudo" src="https://conteudo.cbf.com.br/clubes/59897/escudo.jpg" alt=""><span>América <small>MG</small></span></li>
-      <li><img class="escudo" src="escudos/atletico-mg.png" alt=""><span>Atlético Mineiro <small>MG</small></span></li>
-      <li><img class="escudo" src="https://conteudo.cbf.com.br/clubes/59737/escudo.jpg" alt=""><span>Atlético Piauiense <small>PI</small></span><em>Subiu da A2</em></li>
-      <li><img class="escudo" src="escudos/bahia.png" alt=""><span>Bahia <small>BA</small></span></li>
-      <li><img class="escudo" src="escudos/corinthians.png" alt=""><span>Corinthians <small>SP</small></span></li>
-      <li><img class="escudo" src="escudos/cruzeiro.png" alt=""><span>Cruzeiro <small>MG</small></span></li>
-      <li><img class="escudo" src="https://conteudo.cbf.com.br/clubes/20038/escudo.jpg" alt=""><span>Ferroviária <small>SP</small></span></li>
-      <li><img class="escudo" src="escudos/flamengo.png" alt=""><span>Flamengo <small>RJ</small></span></li>
-      <li><img class="escudo" src="escudos/fluminense.png" alt=""><span>Fluminense <small>RJ</small></span></li>
-      <li><img class="escudo" src="escudos/gremio.png" alt=""><span>Grêmio <small>RS</small></span></li>
-      <li><img class="escudo" src="escudos/internacional.png" alt=""><span>Internacional <small>RS</small></span></li>
-      <li><img class="escudo" src="escudos/juventude.png" alt=""><span>Juventude <small>RS</small></span></li>
-      <li><img class="escudo" src="https://conteudo.cbf.com.br/clubes/40164/escudo.jpg" alt=""><span>Minas Brasília <small>DF</small></span><em>Subiu da A2</em></li>
-      <li><img class="escudo" src="https://conteudo.cbf.com.br/clubes/60368/escudo.jpg" alt=""><span>Minas do Sul <small>MG</small></span><em>Subiu da A2</em></li>
-      <li><img class="escudo" src="https://conteudo.cbf.com.br/clubes/20064/escudo.jpg" alt=""><span>Mixto <small>MT</small></span></li>
-      <li><img class="escudo" src="escudos/palmeiras.png" alt=""><span>Palmeiras <small>SP</small></span></li>
-      <li><img class="escudo" src="escudos/bragantino.png" alt=""><span>Red Bull Bragantino <small>SP</small></span></li>
-      <li><img class="escudo" src="escudos/santos.png" alt=""><span>Santos <small>SP</small></span></li>
-      <li><img class="escudo" src="escudos/sao-paulo.png" alt=""><span>São Paulo <small>SP</small></span></li>
-      <li class="destaque"><img class="escudo" src="escudos/vasco.png" alt=""><span>Vasco <small>RJ</small></span><em>Subiu da A2</em></li>
-    </ul>
-    <p class="obs">Ficaram os 16 primeiros de 2026 e subiram quatro da A2. O Vasco subiu como campeão: na final, venceu o Minas do Sul por 3 a 1 fora e perdeu por 2 a 1 em São Januário (4 a 3 na soma).</p>
-    <p class="obs">O Minas do Sul é o antigo Itabirito, que mudou de nome.</p>
-  </section>
-  <section>
-    <h2>Competições do Vasco</h2>
-    <dl class="datas-fem">
-      <dt>Brasileirão A1</dt><dd>14/02 a 03/10<small>Vaga garantida com o acesso de 2026</small></dd>
-      <dt>Copa do Brasil</dt><dd>07/04 a 14/11<small>Em 2026, todos os clubes do A1 tinham vaga. O regulamento de 2027 ainda não saiu</small></dd>
-      <dt>Campeonato Carioca</dt><dd>Entre 04/08 e 22/12<small>Período que a CBF reservou aos estaduais. O Vasco jogou em 2026, e a FERJ ainda não divulgou a edição de 2027</small></dd>
-    </dl>
-    <h2>Outras datas</h2>
-    <dl class="datas-fem">
-      <dt>Copa do Mundo, no Brasil</dt><dd>24/06 a 25/07<small>As competições nacionais param</small></dd>
-      <dt>Brasileiro Sub-20</dt><dd>26/08 a 18/11<small>Lista de clubes ainda não divulgada</small></dd>
-    </dl>
-    <p class="obs">Datas do calendário da CBF de 16/12/2026. A classificação, os jogos e a artilharia do A1 entram aqui quando a CBF publicar a tabela.</p>
-  </section>
-</main>
+<div id="conteudo"></div>
+<script src="competicoes.js"></script>
 <script src="apoio.js"></script>
 <script src="cookies.js"></script>
 </body>
