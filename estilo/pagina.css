@@ -259,8 +259,9 @@ main[hidden] { display:none; }
 .abas .aba-feminino { color:#ff7ab8; } .abas .aba-feminino:hover { color:#ffa9d1; }
 [data-tema="escuro"] .abas .aba-feminino { color:#c2185b; } [data-tema="escuro"] .abas .aba-feminino:hover { color:#8e1043; }
 .rosa { width:.88em; height:1.1em; margin-left:.2em; vertical-align:-.16em; color:#e3142f; } .rosa .petalas { stroke:#6d0014; } [data-tema="escuro"] .rosa .petalas { stroke:#ffc9cf; }
-/* Frase no topo da página do Feminino: ao lado do título; em telas menores, embaixo dele. */
+/* Frase no topo da página do Feminino: em uma linha no computador (ao lado do título, ou embaixo dele se não couber); no celular, quebra. */
 .frase { margin:0; font-size:17px; line-height:1.35; font-style:italic; color:var(--faixa-texto); } .frase cite { display:block; margin-top:2px; font-size:14px; font-style:normal; color:var(--faixa-suave); }
-@media (min-width:1366px) { .frase { position:absolute; left:max(50% - 110px, 640px); right:250px; top:18px; max-width:580px; } }
-@media (max-width:1365px) { .frase { flex-basis:100%; order:3; font-size:16px; } }
-@media (min-width:901px) and (max-width:1365px) { .frase { margin-top:46px; } }
+@media (min-width:1640px) { .frase { position:absolute; left:max(640px, min(50% - 110px, 100% - 990px)); top:38px; } }
+@media (max-width:1639px) { .frase { flex-basis:100%; order:3; font-size:16px; } }
+@media (min-width:901px) and (max-width:1639px) { .frase { margin-top:46px; } }
+@media (min-width:961px) { .frase { white-space:nowrap; } }
