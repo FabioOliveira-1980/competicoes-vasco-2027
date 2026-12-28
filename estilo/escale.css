@@ -72,5 +72,5 @@
 @media (max-width:389px) { .vaga { width:19.4%; } .vaga .foto { width:54%; } .vaga span { font-size:12px; padding:1px 3px 2px; } }
 @media (max-width:339px) { .vaga span { font-size:11px; padding:1px 1px 2px; } }
 .acoes [hidden] { display:none; }
-#creditos { margin:10px 0 0; font-size:14px; color:var(--suave); overflow-wrap:anywhere; } #creditos a { color:inherit; }
+#creditos { margin:10px 0 0; font-size:14px; color:var(--suave); }
 header .botao-tema { white-space:nowrap; flex:none; }
