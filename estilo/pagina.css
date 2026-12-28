@@ -229,7 +229,7 @@ main.feminino { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
 @media (min-width:901px) and (max-width:1120px) { .abas { margin-left:calc(var(--logo) + 10px); } .abas button, .abas a { font-size:19px; padding:8px 5px 6px; white-space:nowrap; } }
 @media (min-width:761px) and (max-width:900px) { .abas button, .abas a { font-size:19px; padding:8px 6px 6px; } }
 @media (min-width:761px) and (max-width:1020px) { .abas { gap:0; } .abas button, .abas a { font-size:17px; padding:8px 5px 6px; letter-spacing:0; } }
-@media (min-width:1121px) and (max-width:1220px) { .abas { gap:0; } .abas button, .abas a { font-size:19px; padding:8px 6px 6px; letter-spacing:0; } }
+@media (min-width:1121px) and (max-width:1250px) { .abas { gap:0; } .abas button, .abas a { font-size:19px; padding:8px 6px 6px; letter-spacing:0; } }
 @media (min-width:1501px) and (max-width:1640px) { .abas button, .abas a { font-size:22px; padding:8px 14px 6px; } }
 @media (max-width:760px) { .abas button, .abas a { font-size:17px; padding:8px 4px 6px; } }
 .datas-fem + h2 { margin-top:22px; }
@@ -255,3 +255,12 @@ main[hidden] { display:none; }
 /* Afasta as abas do "Voltar para as tabelas" em telas médias. */
 @media (min-width:1401px) and (max-width:1900px) { .abas:has(.do-time) { margin-left:172px; } }
 @media (min-width:1501px) and (max-width:1900px) { .abas:has(.do-time) > * { font-size:22px; padding:8px 14px 6px; } }
+/* Feminino em rosa no menu: claro no topo preto, escuro no topo branco do modo escuro. */
+.abas .aba-feminino { color:#ff7ab8; } .abas .aba-feminino:hover { color:#ffa9d1; }
+[data-tema="escuro"] .abas .aba-feminino { color:#c2185b; } [data-tema="escuro"] .abas .aba-feminino:hover { color:#8e1043; }
+.rosa { width:.88em; height:1.1em; margin-left:.2em; vertical-align:-.16em; color:#e3142f; } .rosa .petalas { stroke:#6d0014; } [data-tema="escuro"] .rosa .petalas { stroke:#ffc9cf; }
+/* Frase no topo da página do Feminino: ao lado do título; em telas menores, embaixo dele. */
+.frase { margin:0; font-size:17px; line-height:1.35; font-style:italic; color:var(--faixa-texto); } .frase cite { display:block; margin-top:2px; font-size:14px; font-style:normal; color:var(--faixa-suave); }
+@media (min-width:1366px) { .frase { position:absolute; left:max(50% - 110px, 640px); right:250px; top:18px; max-width:580px; } }
+@media (max-width:1365px) { .frase { flex-basis:100%; order:3; font-size:16px; } }
+@media (min-width:901px) and (max-width:1365px) { .frase { margin-top:46px; } }

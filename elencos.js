@@ -1,10 +1,11 @@
 // Elencos do campinho (escale.html). Lista feita à mão: chegou ou saiu alguém, mude aqui.
 // Quem entra e quem sai: decisão do Fabio, pelas pastas de jogadores/profissional. "mostrar: false" esconde o time. "volta": página do time, que tem o link para o campinho dele.
+// "capitao": aparece com o C no campo e na imagem. Sem a linha, ninguém aparece.
 // Fotos: 220x220, soltas em jogadores/. Sem foto, aparecem as iniciais.
 // Setores: gol, lat, zag, mei (volantes e meias), ata (pontas e centroavantes).
 window.ELENCOS = [
   {
-    id: 'profissional', nome: 'Profissional', mostrar: true, conferido: '27/12/2026',
+    id: 'profissional', nome: 'Profissional', capitao: 'Thiago Mendes', mostrar: true, conferido: '27/12/2026',
     gol: ['Léo Jardim', 'Pablo', 'Phillipe Gabriel'],
     lat: ['Paulo Henrique', 'Puma Rodríguez', 'João Vitor', 'Lucas Piton', 'Cuiabano', 'Paulinho'],
     zag: ['Robert Renan', 'Saldivia', 'Lucas Freitas', 'Gabriel Pereira', 'Breno Sales'],

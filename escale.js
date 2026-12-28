@@ -44,7 +44,7 @@
   let tudo = {};
   try { tudo = JSON.parse(localStorage.getItem('escalacao')) || {}; } catch {}
   const salvar = () => { try { localStorage.setItem('escalacao', JSON.stringify(tudo)); } catch {} };
-  const vazia = () => ({ tatica: '4-3-3', nomes: Array(11).fill(null), capitao: null, livre: {} });
+  const vazia = () => ({ tatica: '4-3-3', nomes: Array(11).fill(null), livre: {} });
   function atual() {
     const e = tudo[time.id];
     if (!e || !TATICAS[e.tatica] || !Array.isArray(e.nomes) || e.nomes.length !== 11) tudo[time.id] = vazia();
@@ -101,7 +101,7 @@
     $('vagas').innerHTML = pos.map((p, i) => {
       const nome = e.nomes[i];
       return `<button type="button" class="vaga${nome ? ' cheia' : ''}" data-vaga="${i}" style="left:${naTela(p).left};top:${naTela(p).top}"
-        aria-label="${esc(NOMES[p.pos] + ': ' + (nome || g('escolher jogador', 'escolher jogadora')))}">${circulo(nome)}${nome && nome === e.capitao ? `<i title="${g('Capitão', 'Capitã')}">C</i>` : ''}
+        aria-label="${esc(NOMES[p.pos] + ': ' + (nome || g('escolher jogador', 'escolher jogadora')))}">${circulo(nome)}${nome && nome === time.capitao ? '<i class="faixa" title="Capitão">C</i>' : ''}${nome ? '<i class="fora" title="Tirar do time">×</i>' : ''}
         <span>${esc(nome || p.pos)}</span></button>`;
     }).join('');
     const n = e.nomes.filter(Boolean).length;
@@ -124,7 +124,6 @@
     $('escolhaTitulo').textContent = NOMES[pos.pos];
     $('doDono').hidden = !dono;
     $('nomeDono').textContent = dono || '';
-    $('capitao').textContent = dono && dono === e.capitao ? 'Tirar a faixa' : g('Dar a faixa de capitão', 'Dar a faixa de capitã');
     $('nomeLivre').value = '';
     $('lista').innerHTML = ordem.map((s) => `<h3>${SETORES[s]}</h3><div>${time[s].map((n) => {
       const emCampo = e.nomes.includes(n);
@@ -138,11 +137,10 @@
     vaga = onde;
     const e = atual(), antes = e.nomes.indexOf(nome);
     if (antes >= 0) e.nomes[antes] = e.nomes[vaga];
-    else if (e.capitao && e.capitao === e.nomes[vaga]) e.capitao = null;
     e.nomes[vaga] = nome;
     fechar();
   }
-  function tirar(i) { const e = atual(); if (e.capitao === e.nomes[i]) e.capitao = null; e.nomes[i] = null; vaga = i; fechar(); }
+  function tirar(i) { atual().nomes[i] = null; vaga = i; fechar(); }
   function fechar() { salvar(); janela.close(); desenhar(); const b = document.querySelector(`[data-vaga="${vaga}"]`); if (b) b.focus({ preventScroll: true }); }
 
   // ---------- Imagem para compartilhar (1080 x 1350) ----------
@@ -180,7 +178,7 @@
       c.restore();
       if (!fotos[i]) texto(iniciais(nome), x, y + 19, 54, '#fff');
       c.beginPath(); c.arc(x, y, R, 0, 7); c.strokeStyle = '#fff'; c.lineWidth = 5; c.stroke();
-      if (nome === e.capitao) { c.fillStyle = '#c8102e'; c.fillRect(x + 30, y - 60, 36, 36); texto('C', x + 48, y - 31, 32, '#fff'); }
+      if (nome === time.capitao) { c.fillStyle = '#fff'; c.fillRect(x - 66, y - 60, 36, 36); texto('C', x - 48, y - 31, 32, '#111'); }
       let t = 36; fonte(t); while (c.measureText(nome).width > 180 && t > 22) fonte(--t);
       const lw = Math.min(c.measureText(nome).width, 180) + 16;
       c.fillStyle = 'rgba(0,0,0,.72)'; c.fillRect(x - lw / 2, y + 60, lw, 42);
@@ -286,9 +284,10 @@
   document.addEventListener('pointercancel', soltar);
   // O clique que vem logo depois de um arrasto não conta como toque.
   const foiArrasto = () => { const a = arrastou; arrastou = false; return a; };
-  // Pelo teclado: as setas movem o jogador do campo.
+  // Pelo teclado: as setas movem o jogador do campo e Delete tira do time.
   $('vagas').onkeydown = (ev) => {
     const b = ev.target.closest('[data-vaga]'), s = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, -0.02], ArrowDown: [0, 0.02] }[ev.key];
+    if (b && ev.key === 'Delete' && atual().nomes[b.dataset.vaga]) { tirar(Number(b.dataset.vaga)); return; }
     if (!b || !s) return;
     ev.preventDefault();
     const i = Number(b.dataset.vaga), p = pontos(atual())[i], d = doDedo(...s);
@@ -302,6 +301,7 @@
     const b = ev.target.closest('[data-vaga]');
     if (foiArrasto() || !b) return;
     const i = Number(b.dataset.vaga), nome = escolhido;
+    if (ev.target.closest('.fora')) { tirar(i); return; }
     escolhido = null;
     if (nome) colocar(nome, i); else abrirEscolha(i);
   };
@@ -315,7 +315,6 @@
   TELA_LARGA.addEventListener('change', desenhar);
   $('lista').onclick = (ev) => { const b = ev.target.closest('[data-nome]'); if (b) colocar(b.dataset.nome); };
   $('formNome').onsubmit = (ev) => { ev.preventDefault(); const n = $('nomeLivre').value.trim().replace(/\s+/g, ' '); if (n) colocar(n); };
-  $('capitao').onclick = () => { const e = atual(), n = e.nomes[vaga]; e.capitao = e.capitao === n ? null : n; fechar(); };
   $('tirar').onclick = () => tirar(vaga);
   $('fecharEscolha').onclick = () => janela.close();
   janela.addEventListener('click', (ev) => { if (ev.target === janela) janela.close(); });

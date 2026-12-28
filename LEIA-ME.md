@@ -122,8 +122,8 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 - Cantos quase retos, linhas no lugar de sombras, fases como abas sublinhadas, ícones desenhados (sem emojis), textos curtos.
 
 ## Escale o Vasco (campinho)
-- `escale.html`, `escale.js` e `estilo/escale.css`: escolher a tática, arrastar as fotos para o campo (ou tocar na foto e na posição), dar a faixa e baixar ou compartilhar a imagem. Campo deitado com as fotos na lateral no computador (de 761 a 1200 px, fotos embaixo); em pé no celular e na imagem. A escalação fica no navegador (`escalacao`).
-- **Elenco:** `elencos.js`, feito à mão. O link do menu abre o Profissional; o do Sub-20 (`escale.html#sub-20`) e o do Feminino (`escale.html#feminino`) ficam na página de cada um.
+- `escale.html`, `escale.js` e `estilo/escale.css`: escolher a tática, arrastar as fotos para o campo (ou tocar na foto e na posição), tirar no X vermelho e baixar ou compartilhar a imagem. Campo deitado com as fotos na lateral no computador (de 761 a 1200 px, fotos embaixo); em pé no celular e na imagem. A escalação fica no navegador (`escalacao`).
+- **Elenco:** `elencos.js`, feito à mão. O capitão é fixo, na linha `capitao` do time. O link do menu abre o Profissional; o do Sub-20 (`escale.html#sub-20`) e o do Feminino (`escale.html#feminino`) ficam na página de cada um.
 - **Fotos:** recorte de 220 x 220 do rosto, solto em `jogadores/`, e a linha do jogador em `fotos`. As subpastas (`profissional`, `sub-20`, `feminino`) guardam os originais e não vão para o GitHub. O pedido de retirada fica em `quem-somos.html`. Se o dono pedir, apague o arquivo e a linha: voltam as iniciais. Reserva de fotos livres: `tasks/fotos-livres.md`.
 
 ## Segurança
