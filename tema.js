@@ -18,9 +18,51 @@
     b.setAttribute('aria-label', escuro ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
   }
 
+  // Bloco da direita do topo (data, assinatura, modo escuro e bandeiras) nas páginas internas, igual ao da principal.
+  // Na principal, no Sub-20 e no Feminino ele já está no HTML; nas outras, o botão fica solto no <header> e o bloco é montado aqui.
+  const ESTILO = `
+    header .bloco-topo { margin-left:auto; flex:none; text-align:right; color:var(--faixa-suave); font-size:16px; line-height:1.4; }
+    header .bloco-topo .assinatura { color:var(--faixa-texto); font-weight:500; font-size:12px; }
+    header .bloco-topo .botao-tema { margin:2px 0 0; white-space:nowrap; }
+    header .bandeiras { display:flex; justify-content:flex-end; gap:6px; margin-top:6px; }
+    header .bandeiras img { width:auto; height:18px; display:block; box-shadow:0 0 0 1px rgba(127,127,127,.45); }
+    header > div:not(.bloco-topo) { min-width:0; }
+    @media (max-width:700px) {
+      header { flex-wrap:wrap; row-gap:8px; }
+      header > div:not(.bloco-topo) { flex:1 1 0; }
+      header .bloco-topo { flex:1 0 100%; grid-column:1 / -1; margin:0; text-align:left; font-size:14px; display:grid; grid-template-columns:1fr auto; align-items:end; }
+      header .bloco-topo .data-topo { grid-column:1 / -1; }
+      header .bloco-topo .assinatura { grid-column:1; } header .bloco-topo .botao-tema { grid-column:1; justify-self:start; }
+      header .bloco-topo .bandeiras { grid-column:2; margin:0 0 4px; } header .bandeiras img { height:15px; }
+    }`;
+  function montarBloco(b) {
+    const estilo = document.createElement('style');
+    estilo.textContent = ESTILO;
+    document.head.appendChild(estilo);
+    const bloco = document.createElement('div');
+    bloco.className = 'bloco-topo';
+    bloco.innerHTML = '<div class="data-topo" hidden></div><div class="assinatura">Desenvolvido por Fabio Oliveira</div>';
+    b.replaceWith(bloco);
+    bloco.appendChild(b);
+    bloco.insertAdjacentHTML('beforeend', '<div class="bandeiras" aria-label="Site carioca, feito no Brasil, de um canal do Vasco">' +
+      [['rj', 'do Rio de Janeiro', 'Rio de Janeiro'], ['brasil', 'do Brasil', 'Brasil'], ['portugal', 'de Portugal', 'Portugal'], ['israel', 'de Israel', 'Israel']]
+        .map(([a, alt, n]) => `<img src="estilo/bandeira-${a}.svg" alt="Bandeira ${alt}" title="${n}">`).join('') + '</div>');
+    window.dataNoTopo();
+  }
+  // Página com dados automáticos: a data mais nova entre os campeonatos carregados. Página feita à mão: o texto de <header data-info="...">.
+  window.dataNoTopo = function () {
+    const alvo = document.querySelector('.data-topo');
+    if (!alvo) return;
+    const ordem = (s) => s.replace(/^(\d{2})\/(\d{2})\/(\d{4})/, '$3$2$1');
+    const datas = Object.values(window.CAMPEONATOS || {}).map((c) => c.atualizadoEm).filter(Boolean).sort((x, y) => ordem(x).localeCompare(ordem(y)));
+    alvo.textContent = document.querySelector('header').dataset.info || (datas.length ? 'Dados atualizados em ' + datas.pop() : '');
+    alvo.hidden = !alvo.textContent;
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     const b = document.getElementById('botaoTema');
     if (!b) return;
+    if (b.parentElement.tagName === 'HEADER') montarBloco(b);
     rotulo(b);
     b.addEventListener('click', function () {
       const novo = document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro';

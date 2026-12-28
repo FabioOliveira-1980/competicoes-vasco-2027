@@ -70,7 +70,9 @@ As regras e as datas do mata-mata da Copinha estão em `REGULAMENTO`, na `pagina
 
 **Feminino** (`feminino.html`) e as outras abas do **Sub-20**: `competicoes.js` tem os times, as datas e a situação do Vasco em cada competição sem tabela, editados à mão. Quando a CBF ou a FERJ publicar uma tabela, a competição sai dali e passa a usar `pagina.js`, como a Copinha.
 
-**Outros esportes** (`outros-esportes.html`): modalidades além do futebol, texto editado à mão (mude também o "Conferido em"); o botão fica à esquerda na faixa branca (`apoio.js`).
+**Topo das páginas internas**: a data, a assinatura e as bandeiras são montadas pelo `tema.js` em toda página que tem o `botaoTema` solto no `<header>`.
+
+**Outros esportes** (`outros-esportes.html`): modalidades além do futebol, uma aba por esporte na faixa preta (`outros-esportes.js`), texto editado à mão no HTML (mude também a data da última atualização, em `data-info` do `<header>`); o botão fica à esquerda na faixa branca (`apoio.js`).
 
 **Colaboradores** (`colaboradores.html`): os nomes ficam em `colaboradores.js`, uma linha por pessoa, só com autorização e sem valores.
 

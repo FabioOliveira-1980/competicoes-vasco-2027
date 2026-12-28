@@ -137,6 +137,7 @@
         <span>${semana[0].toUpperCase() + semana.slice(1)}, ${p.j.data.slice(0, 5)}, ${esc(p.j.hora)} · ${esc(p.j.local || 'Estádio a definir')}</span></p>`;
     } else $('proximo').innerHTML = '<p><small>Próximo jogo</small><span>Ainda sem data confirmada</span></p>';
     $('proximo').hidden = false;
+    window.dataNoTopo();
   }
 
   // ---------- Escolha do jogador ----------

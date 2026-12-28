@@ -38,10 +38,6 @@
   a { color:var(--vermelho); }
   @media (max-width:600px) { header { padding:12px 16px; } header img { width:52px; height:52px; } header h1 { font-size:26px; } section { padding:16px; } }
   @media (max-width:360px) { header { gap:10px; } header h1 { font-size:21px; } }
-  .nomes { list-style:none; margin:0 0 20px; padding:0; }
-  .nomes li { padding:10px 0; border-bottom:1px solid var(--linha); }
-  .nomes b { display:block; font-size:18px; }
-  .nomes span { color:var(--suave); font-size:16px; }
   .botao-tema { margin-left:auto; display:inline-flex; align-items:center; gap:6px; background:transparent; color:var(--faixa-suave); border:0; padding:2px 0; font-size:14px; cursor:pointer; font-family:inherit; }
   .botao-tema svg { width:15px; height:15px; }
   .botao-tema:hover { color:var(--faixa-texto); text-decoration:underline; }
@@ -52,22 +48,35 @@
   th, td { text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--linha); }
   th { width:34%; font-weight:600; }
   .nota { margin-top:26px; font-size:14.5px; color:var(--suave); }
+  /* Abas dos esportes na faixa preta (outros-esportes.js). Sem o script, todos aparecem um embaixo do outro. */
+  header { display:grid; grid-template-columns:auto 1fr auto; padding-bottom:0; row-gap:12px; }
+  .abas { grid-column:1 / -1; display:flex; justify-content:center; gap:6px; }
+  .abas a { padding:8px 20px 6px; font-family:var(--condensada); font-weight:700; font-size:22px; line-height:1.3; text-transform:uppercase; letter-spacing:.5px; text-align:center; white-space:nowrap; border-bottom:4px solid transparent; border-radius:2px 2px 0 0; margin-bottom:-3px; }
+  .abas a.ativa { background:var(--faixa-texto); color:var(--faixa); border-bottom-color:var(--vermelho); }
+  .esporte[hidden] { display:none; } .esporte h2 { margin-top:8px; } .esporte:not([hidden]) ~ .esporte { margin-top:28px; }
+  @media (max-width:900px) { .abas { gap:0; } .abas a { font-size:19px; padding:8px 10px 6px; letter-spacing:0; } }
+  @media (max-width:700px) { .abas { display:grid; grid-template-columns:1fr 1fr; } .abas a { font-size:17px; padding:8px 4px 6px; } .abas a:nth-last-child(n+3) { margin-bottom:0; } }
 </style>
 <script src="tema.js"></script>
 </head>
 <body>
-<header>
+<header data-info="Dados atualizados em 27/12/2026">
   <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
   <div>
     <h1>Outros esportes</h1>
     <a href="index.html">‹ Voltar para as tabelas</a>
   </div>
   <button class="botao-tema" id="botaoTema" type="button"></button>
+  <nav class="abas" aria-label="Esportes">
+    <a href="#futsal">Futsal</a>
+    <a href="#beach-soccer">Beach soccer</a>
+    <a href="#remo">Remo</a>
+    <a href="#mais">Mais modalidades</a>
+  </nav>
 </header>
 <main>
 <section>
-<p>O Vasco não é só futebol. Aqui está o que o clube ganhou em 2026 nas outras modalidades e o que já tem data em 2027.</p>
-
+<div class="esporte" id="esporte-futsal">
 <h2>Futsal</h2>
 <p>O Vasco está de volta à elite da Liga Nacional de Futsal (LNF), que ele venceu em 2000. A vaga veio na LNF Silver, a segunda divisão, criada em 2026. O time passou pelo São Lourenço na semifinal, na prorrogação, e ficou com o título contra o Chopinzinho.</p>
 <table>
@@ -76,7 +85,9 @@
 <tr><th>Títulos em 2026</th><td>LNF Silver, Estadual e World Futsal Championships Pro</td></tr>
 </table>
 <p>Os jogos do Vasco entram aqui quando a LNF divulgar a tabela.</p>
+</div>
 
+<div class="esporte" id="esporte-beach-soccer">
 <h2>Beach soccer</h2>
 <p>Foram duas finais de Libertadores no mesmo ano, porque a edição de 2025 só foi jogada em maio de 2026. O Vasco ganhou a primeira, por 8 a 2 sobre o Sampaio Corrêa, e chegou a cinco títulos. Em dezembro perdeu a segunda para o Sportivo Luqueño, do Paraguai.</p>
 <table>
@@ -84,35 +95,33 @@
 <tr><th>Feminino em 2026</th><td>Campeão da Copa do Brasil e vice da Supercopa</td></tr>
 <tr><th>Em 2027</th><td>Sem data confirmada</td></tr>
 </table>
+</div>
 
-<h2>Futebol PC</h2>
-<p>É o futebol de sete para atletas com paralisia cerebral. O Vasco foi campeão brasileiro pela nona vez, com 5 a 0 no Cetefe na final. Oito jogadores e o técnico da Seleção que ficou em terceiro na Copa do Mundo são do clube.</p>
-<table>
-<tr><th>Em 2026</th><td>Campeão brasileiro (Sesc Paracopa)</td></tr>
-<tr><th>Em 2027</th><td>Sem data confirmada</td></tr>
-</table>
-
+<div class="esporte" id="esporte-remo">
 <h2>Remo</h2>
 <table>
 <tr><th>Em 2026</th><td>3º lugar no Campeonato Estadual</td></tr>
 <tr><th>Em 2027</th><td>Sem data confirmada</td></tr>
 </table>
+</div>
 
-<h2>Basquete</h2>
-<p>O Vasco não joga o NBB 2026/27. O time terminou a temporada passada em último, recebeu convite para continuar e o clube decidiu não participar. Não há competição do time adulto confirmada para 2027.</p>
-
-<h2>Outras modalidades</h2>
+<div class="esporte" id="esporte-mais">
+<h2>Mais modalidades</h2>
 <table>
+<tr><th>Futebol PC</th><td>Campeão brasileiro pela nona vez, com 5 a 0 no Cetefe na final. É o futebol de sete para atletas com paralisia cerebral</td></tr>
+<tr><th>Basquete</th><td>Fora do NBB 2026/27: o time terminou a temporada passada em último, recebeu convite para continuar e o clube decidiu não participar. Sem competição do time adulto confirmada para 2027</td></tr>
 <tr><th>Futebol 7</th><td>Campeão do Pan-Americano de Clubes e 3º no Brasileiro</td></tr>
 <tr><th>Natação paralímpica</th><td>3º lugar no Campeonato Brasileiro, com 48 medalhas</td></tr>
 <tr><th>Futebol americano</th><td>O Vasco Almirantes foi campeão da Copa Minas e vice da Superliga no Sudeste</td></tr>
 <tr><th>Vôlei feminino</th><td>Times de base no Campeonato Estadual</td></tr>
 </table>
 <p>Também houve Vasco em 2026 na natação, no futevôlei, no judô, no atletismo máster, no futmesa e nos e-sports.</p>
+</div>
 
-<p class="nota">Conferido em 27/12/2026. Fontes: LNF, Instagram dos times e NetVasco. Achou um erro ou faltou alguma modalidade? Escreva para <a href="mailto:ascomtribunavascaina@gmail.com">ascomtribunavascaina@gmail.com</a>.</p>
+<p class="nota">Fontes: LNF, Instagram dos times e NetVasco. Achou um erro ou faltou alguma modalidade? Escreva para <a href="mailto:ascomtribunavascaina@gmail.com">ascomtribunavascaina@gmail.com</a>.</p>
 </section>
 </main>
+<script src="outros-esportes.js"></script>
 <script src="cookies.js"></script>
 </body>
 </html>
