@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco x Botafogo, 3ª rodada do Carioca · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Vasco x Botafogo, pela 3ª rodada do Carioca 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Vasco x Botafogo, 3ª rodada do Carioca">
+<meta property="og:description" content="Data, horário, estádio e informações de Vasco x Botafogo, pela 3ª rodada do Carioca 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Vasco x Botafogo</h1>
+    <a href="jogos-do-vasco.html">‹ Jogos do Vasco</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="carioca" data-rodada="3" data-adversario="Botafogo">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>É o primeiro clássico do Vasco no ano, na metade da Taça Guanabara. O Botafogo está no Grupo B, então os dois não disputam a mesma vaga. Os pontos contam na tabela de cada grupo.</p>
+  <p>O jogo é numa quarta-feira, e no sábado o Vasco já enfrenta o Fluminense.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Pode ser o único do ano</h2>
+  <p>O Botafogo caiu para a Série B, e por isso não tem Vasco x Botafogo no Brasileirão de 2027. No Carioca, eles estão em lados diferentes do chaveamento e só se encontram de novo na final, ou na Taça Rio, se os dois caírem nas quartas. Também existe a chance de um cruzamento na Copa do Brasil.</p>
+  <h2>Os três jogos de 2026</h2>
+  <table>
+    <tr><th>Quando</th><th>Jogo</th><th>Onde</th></tr>
+    <tr><td>08/02/2026<br><small>Carioca</small></td><td class="placar-t">Vasco 2 x 0 Botafogo</td><td>São Januário</td></tr>
+    <tr><td>04/04/2026<br><small>Brasileirão</small></td><td class="placar-t">Vasco 1 x 2 Botafogo</td><td>São Januário</td></tr>
+    <tr><td>07/10/2026<br><small>Brasileirão</small></td><td class="placar-t">Botafogo 1 x 2 Vasco</td><td>Nilton Santos</td></tr>
+  </table>
+  <p>No jogo do Carioca, Brenner e Philippe Coutinho marcaram no segundo tempo. A vitória na última rodada da Taça Guanabara levou o Vasco a 11 pontos e ao 2º lugar do grupo.</p>
+  <p>Em 2025, também pelo Carioca, o Vasco tinha vencido por 1 a 0 em São Januário, gol de Vegetti.</p>
+  <h2>A regra do time principal</h2>
+  <p>A partir desta rodada, o clube que não escalar a equipe principal sem um motivo aceito pela FERJ perde a cota mínima de TV. Está no artigo 43 do regulamento e vale para todos os jogos até o fim do campeonato.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="index.html">Simule os próximos jogos do Vasco na tabela ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/carioca.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

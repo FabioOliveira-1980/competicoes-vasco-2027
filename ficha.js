@@ -19,7 +19,8 @@
 
   const grupo = f.grupos.find((g) => g.times.some((t) => t.time === 'Vasco'));
   const jogos = f.jogos.map((j) => ({ ...j, gm: j.mandante.gols, gv: j.visitante.gols }));
-  const tabela = calcularClassificacao(grupo.times, jogos, f.desempate);
+  // Na Copinha a ordem vem pronta da fonte, como na tabela do Sub-20.
+  const tabela = ficha.camp === 'copinha' && grupo.oficial ? grupo.oficial : calcularClassificacao(grupo.times, jogos, f.desempate);
   const vasco = tabela.find((t) => t.time === 'Vasco');
 
   if (temPlacar(jogo)) $('emJogo').hidden = true;

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco x Camaçariense, 1ª rodada da Copinha · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Vasco x Camaçariense, pela 1ª rodada da Copinha 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Vasco x Camaçariense, 1ª rodada da Copinha">
+<meta property="og:description" content="Data, horário, estádio e informações de Vasco x Camaçariense, pela 1ª rodada da Copinha 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Vasco x Camaçariense</h1>
+    <a href="sub-20.html">‹ Sub-20</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="copinha" data-rodada="1" data-adversario="Camaçariense">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>Estreia do Vasco na Copinha. O Grupo 21 tem quatro times, todos os jogos são no Nogueirão, em Mogi das Cruzes, e passam os dois primeiros.</p>
+  <p>São só três rodadas em sete dias. Uma vitória na estreia já deixa o time perto da segunda fase.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Como o sub-20 chega</h2>
+  <p>O Vasco terminou 2026 com quatro títulos na categoria: Brasileirão, Supercopa do Brasil, Carioca e Copa Rio. A Supercopa valeu a primeira vaga do clube na Libertadores Sub-20, que será em março, no Paraguai.</p>
+  <h2>A Copinha de 2026</h2>
+  <p>No ano passado a campanha durou quatro jogos. O Vasco passou da fase de grupos e caiu logo na segunda fase.</p>
+  <table>
+    <tr><th>Quando</th><th>Jogo</th><th>Fase</th></tr>
+    <tr><td>03/01/2026</td><td class="placar-t">Vasco 2 x 0 Velo Clube</td><td>1ª fase</td></tr>
+    <tr><td>06/01/2026</td><td class="placar-t">Guanabara City 3 x 1 Vasco</td><td>1ª fase</td></tr>
+    <tr><td>09/01/2026</td><td class="placar-t">I9 1 x 3 Vasco</td><td>1ª fase</td></tr>
+    <tr><td>12/01/2026</td><td class="placar-t">Botafogo-SP 1 x 0 Vasco</td><td>2ª fase</td></tr>
+  </table>
+  <h2>O título de 1992</h2>
+  <p>O Vasco foi campeão da Copinha uma vez, em 1992. Também foi vice em 1999 e em 2019, quando perdeu a final para o São Paulo.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="sub-20.html">Veja todos os jogos do grupo na tabela da Copinha ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/copinha.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Americano x Vasco, 5ª rodada do Carioca · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Americano x Vasco, pela 5ª rodada do Carioca 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Americano x Vasco, 5ª rodada do Carioca">
+<meta property="og:description" content="Data, horário, estádio e informações de Americano x Vasco, pela 5ª rodada do Carioca 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Americano x Vasco</h1>
+    <a href="jogos-do-vasco.html">‹ Jogos do Vasco</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="carioca" data-rodada="5" data-adversario="Americano">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>Penúltima rodada da Taça Guanabara. O mando é do Americano, mas o jogo será no Kleber Andrade, em Cariacica, no Espírito Santo, longe de Campos dos Goytacazes.</p>
+  <p>Com esta rodada, o Vasco termina os jogos como visitante na primeira fase. Na última, joga em São Januário contra a Portuguesa.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>O Americano voltou</h2>
+  <p>O time de Campos subiu como campeão da Série A2 de 2026. Na final contra o Resende, perdeu a ida por 1 a 0, devolveu o placar em casa e ganhou nos pênaltis, por 6 a 5. Só o campeão subia. Ele ficou com o lugar do Maricá, rebaixado em 2026.</p>
+  <h2>O último encontro</h2>
+  <p>Foi em 27 de janeiro de 2019, em São Januário. O Vasco ganhou por 1 a 0, com gol de Marrony no começo do segundo tempo.</p>
+  <h2>Vasco no Kleber Andrade</h2>
+  <p>O estádio capixaba já recebeu outros jogos do Vasco pelo Carioca. Estes são três deles:</p>
+  <table>
+    <tr><th>Quando</th><th>Jogo</th><th>Onde</th></tr>
+    <tr><td>04/03/2018</td><td class="placar-t">Vasco 4 x 3 Boavista</td><td>Kleber Andrade</td></tr>
+    <tr><td>25/01/2020</td><td class="placar-t">Boavista 0 x 1 Vasco</td><td>Kleber Andrade</td></tr>
+    <tr><td>01/02/2025</td><td class="placar-t">Vasco 2 x 2 Volta Redonda</td><td>Kleber Andrade</td></tr>
+  </table>
+  <p>Os três tiveram gol do Vasco nos acréscimos do segundo tempo. Erazo fez o da virada em 2018, Cano o da vitória em 2020 e Vegetti o do empate em 2025.</p>
+  <h2>No meio do Brasileirão</h2>
+  <p>O jogo cai entre as duas primeiras rodadas do nacional. O Vasco recebe o Corinthians em 27 ou 28 de janeiro e visita o Coritiba em 3 ou 4 de fevereiro.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="index.html">Simule os próximos jogos do Vasco na tabela ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/carioca.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

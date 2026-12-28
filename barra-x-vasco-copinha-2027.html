@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barra-SC x Vasco, 2ª rodada da Copinha · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Barra-SC x Vasco, pela 2ª rodada da Copinha 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Barra-SC x Vasco, 2ª rodada da Copinha">
+<meta property="og:description" content="Data, horário, estádio e informações de Barra-SC x Vasco, pela 2ª rodada da Copinha 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Barra-SC x Vasco</h1>
+    <a href="sub-20.html">‹ Sub-20</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="copinha" data-rodada="2" data-adversario="Barra-SC">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>Segunda rodada do Grupo 21. Dependendo dos resultados, já dá para sair daqui classificado, porque passam dois dos quatro times.</p>
+  <p>O Barra é de Santa Catarina e estreia contra o União Mogi, dono da casa, na manhã do dia 3, antes de Vasco x Camaçariense.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Outro jogo antes</h2>
+  <p>União Mogi e Camaçariense jogam às 12h45, no mesmo estádio. Quando o Vasco entrar em campo, às 15h, já vai saber esse resultado.</p>
+  <h2>Se dois times empatarem em pontos</h2>
+  <p>A ordem na Copinha é vitórias, saldo de gols, gols marcados, menos vermelhos e menos amarelos. O confronto direto só aparece depois disso, e apenas quando são dois times empatados. Se ainda assim nada resolver, a vaga vai para sorteio.</p>
+  <p>Por isso o saldo dos três jogos costuma valer mais do que a vitória sobre o time que está empatado.</p>
+  <h2>Quem pode jogar</h2>
+  <p>A edição de 2027 é para nascidos de 2006 a 2011. Cada time leva 30 inscritos para a competição, sem troca depois, e pode fazer até seis substituições por jogo, em no máximo três paradas, sem contar o intervalo.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="sub-20.html">Veja todos os jogos do grupo na tabela da Copinha ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/copinha.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

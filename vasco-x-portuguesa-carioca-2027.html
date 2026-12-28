@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco x Portuguesa-RJ, 6ª rodada do Carioca · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Vasco x Portuguesa-RJ, pela 6ª rodada do Carioca 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Vasco x Portuguesa-RJ, 6ª rodada do Carioca">
+<meta property="og:description" content="Data, horário, estádio e informações de Vasco x Portuguesa-RJ, pela 6ª rodada do Carioca 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Vasco x Portuguesa-RJ</h1>
+    <a href="jogos-do-vasco.html">‹ Jogos do Vasco</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="carioca" data-rodada="6" data-adversario="Portuguesa-RJ">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>Última rodada da Taça Guanabara, em São Januário. Aqui se decide quem passa e em que posição. O 1º e o 2º do grupo jogam as quartas em casa, em partida única. O 5º e o 6º vão para o quadrangular do rebaixamento.</p>
+  <p>Em 2026 o Vasco também terminou a fase em São Januário. Ganhou do Botafogo por 2 a 0 e garantiu o 2º lugar.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>A rodada não é toda no mesmo horário</h2>
+  <p>Os jogos do Grupo A estão espalhados por três dias. Flamengo e Nova Iguaçu jogam no sábado, dia 6. O Volta Redonda entra em campo no domingo às 16h, duas horas antes do Vasco. Bangu e Sampaio Corrêa só jogam na segunda.</p>
+  <p>O Vasco vai começar sabendo quase tudo sobre três rivais, mas pode ter que esperar até segunda à noite para saber em que lugar ficou.</p>
+  <h2>Quatro vitórias seguidas</h2>
+  <p>O Vasco ganhou os últimos quatro jogos contra a Portuguesa, com 11 gols marcados e um sofrido. Os dois não se enfrentaram em 2026.</p>
+  <table>
+    <tr><th>Quando</th><th>Jogo</th><th>Onde</th></tr>
+    <tr><td>26/01/2025</td><td class="placar-t">Vasco 4 x 1 Portuguesa-RJ</td><td>São Januário</td></tr>
+    <tr><td>03/03/2024</td><td class="placar-t">Vasco 4 x 0 Portuguesa-RJ</td><td>São Januário</td></tr>
+    <tr><td>25/01/2023</td><td class="placar-t">Portuguesa-RJ 0 x 2 Vasco</td><td>Luso Brasileiro</td></tr>
+    <tr><td>09/02/2022</td><td class="placar-t">Vasco 1 x 0 Portuguesa-RJ</td><td>São Januário</td></tr>
+    <tr><td>03/03/2021</td><td class="placar-t">Vasco 0 x 1 Portuguesa-RJ</td><td>São Januário</td></tr>
+  </table>
+  <p>A última vitória da Portuguesa foi em 2021, em São Januário, com gol de Dilsinho.</p>
+  <h2>Semana cheia</h2>
+  <p>Antes deste jogo o Vasco vai a Curitiba, em 3 ou 4 de fevereiro. Depois, em 10 ou 11, visita o Palmeiras. As duas partidas são pelo Brasileirão.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="index.html">Simule os próximos jogos do Vasco na tabela ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/carioca.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluminense x Vasco, 4ª rodada do Carioca · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Fluminense x Vasco, pela 4ª rodada do Carioca 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Fluminense x Vasco, 4ª rodada do Carioca">
+<meta property="og:description" content="Data, horário, estádio e informações de Fluminense x Vasco, pela 4ª rodada do Carioca 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Fluminense x Vasco</h1>
+    <a href="jogos-do-vasco.html">‹ Jogos do Vasco</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="carioca" data-rodada="4" data-adversario="Fluminense">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>O segundo clássico em quatro dias. O Vasco joga contra o Botafogo na quarta e vai ao Maracanã no sábado. O Fluminense tem um dia a mais de descanso, porque enfrenta o Sampaio Corrêa na terça.</p>
+  <p>Depois deste jogo faltam só duas rodadas, contra Americano e Portuguesa.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Seis jogos em 2026</h2>
+  <p>Vasco e Fluminense se enfrentaram seis vezes no ano passado, por três campeonatos. Foram duas vitórias de cada lado e dois empates, com sete gols do Vasco e seis do Fluminense.</p>
+  <table>
+    <tr><th>Quando</th><th>Jogo</th><th>Onde</th></tr>
+    <tr><td>22/02<br><small>Carioca, semifinal</small></td><td class="placar-t">Vasco 0 x 1 Fluminense</td><td>Nilton Santos</td></tr>
+    <tr><td>01/03<br><small>Carioca, semifinal</small></td><td class="placar-t">Fluminense 1 x 1 Vasco</td><td>Maracanã</td></tr>
+    <tr><td>18/03<br><small>Brasileirão</small></td><td class="placar-t">Vasco 3 x 2 Fluminense</td><td>Maracanã</td></tr>
+    <tr><td>01/08<br><small>Copa do Brasil</small></td><td class="placar-t">Vasco 0 x 0 Fluminense</td><td>Maracanã</td></tr>
+    <tr><td>05/08<br><small>Copa do Brasil</small></td><td class="placar-t">Fluminense 1 x 3 Vasco</td><td>Maracanã</td></tr>
+    <tr><td>05/09<br><small>Brasileirão</small></td><td class="placar-t">Fluminense 1 x 0 Vasco</td><td>Maracanã</td></tr>
+  </table>
+  <h2>Cada um eliminou o outro uma vez</h2>
+  <p>No Carioca, o Fluminense passou na semifinal. O Vasco abriu o placar na volta, mas Ganso empatou aos 44 do segundo tempo. Cinco meses depois, nas oitavas da Copa do Brasil, o Vasco venceu a volta por 3 a 1 e ficou com a vaga.</p>
+  <p>Desta vez eles estão em grupos diferentes. Se os dois seguirem na briga pelo título, só se reencontram na final.</p>
+  <h2>O que vem depois</h2>
+  <p>O Brasileirão começa no meio da semana seguinte. O Vasco recebe o Corinthians em 27 ou 28 de janeiro e só depois volta ao Carioca.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="index.html">Simule os próximos jogos do Vasco na tabela ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/carioca.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

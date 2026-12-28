@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boavista x Vasco, 2ª rodada do Carioca · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de Boavista x Vasco, pela 2ª rodada do Carioca 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Boavista x Vasco, 2ª rodada do Carioca">
+<meta property="og:description" content="Data, horário, estádio e informações de Boavista x Vasco, pela 2ª rodada do Carioca 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Boavista x Vasco</h1>
+    <a href="jogos-do-vasco.html">‹ Jogos do Vasco</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="carioca" data-rodada="2" data-adversario="Boavista">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>Quatro dias depois da estreia em Manaus, o Vasco joga em Saquarema, na casa do Boavista. É o primeiro dos três jogos como visitante na Taça Guanabara.</p>
+  <p>Na rodada seguinte vem o Botafogo, e três dias depois o Fluminense. Quem pontua em Saquarema chega aos dois clássicos com mais folga na briga pelas quatro vagas do grupo.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Vasco em Saquarema</h2>
+  <p>Em 2026 o Vasco foi ao Elcyr Resende e ganhou por 3 a 0, com dois gols de Puma Rodríguez e um de Andrés Gómez. O primeiro saiu só nos acréscimos do primeiro tempo.</p>
+  <p>Nas duas visitas anteriores não tinha conseguido vencer. Empatou em 1 a 1 em 2025 e em 2 a 2 em 2021, depois de estar perdendo por 2 a 0.</p>
+  <h2>Os últimos seis encontros</h2>
+  <table>
+    <tr><th>Quando</th><th>Jogo</th><th>Onde</th></tr>
+    <tr><td>25/01/2026</td><td class="placar-t">Boavista 0 x 3 Vasco</td><td>Saquarema</td></tr>
+    <tr><td>19/01/2025</td><td class="placar-t">Boavista 1 x 1 Vasco</td><td>Saquarema</td></tr>
+    <tr><td>18/01/2024</td><td class="placar-t">Vasco 2 x 0 Boavista</td><td>São Januário</td></tr>
+    <tr><td>27/02/2023</td><td class="placar-t">Vasco 4 x 1 Boavista</td><td>São Januário</td></tr>
+    <tr><td>29/01/2022</td><td class="placar-t">Vasco 1 x 1 Boavista</td><td>São Januário</td></tr>
+    <tr><td>18/04/2021</td><td class="placar-t">Boavista 2 x 2 Vasco</td><td>Saquarema</td></tr>
+  </table>
+  <p>São três vitórias do Vasco e três empates, todos pela Taça Guanabara.</p>
+  <h2>Como chega o Boavista</h2>
+  <p>A estreia do Boavista também é longe de casa. O time enfrenta o Flamengo em Belém no dia 14, um dia depois de Vasco x Madureira, e volta para receber o Vasco no domingo.</p>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="index.html">Simule os próximos jogos do Vasco na tabela ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/carioca.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

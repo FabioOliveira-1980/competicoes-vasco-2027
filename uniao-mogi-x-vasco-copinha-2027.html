@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>União Mogi x Vasco, 3ª rodada da Copinha · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Data, horário, estádio e informações de União Mogi x Vasco, pela 3ª rodada da Copinha 2027.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="União Mogi x Vasco, 3ª rodada da Copinha">
+<meta property="og:description" content="Data, horário, estádio e informações de União Mogi x Vasco, pela 3ª rodada da Copinha 2027.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/ficha.css">
+<link rel="stylesheet" href="estilo/apoio.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>União Mogi x Vasco</h1>
+    <a href="sub-20.html">‹ Sub-20</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main data-camp="copinha" data-rodada="3" data-adversario="União Mogi">
+<section>
+  <div id="jogo"></div>
+
+  <div id="emJogo">
+  <h2>O que está em jogo</h2>
+  <p>Última rodada do Grupo 21, contra o time da cidade. O União Mogi é de Mogi das Cruzes e joga a primeira fase inteira em casa, no Nogueirão.</p>
+  <p>O Vasco joga às 10h30, e Camaçariense x Barra vem na sequência, às 12h45. Se a classificação não estiver resolvida, será preciso esperar o segundo jogo.</p>
+  <table id="cenarios"></table>
+  </div>
+
+  <h2>Passar em 1º ou em 2º</h2>
+  <p>O próximo adversário sai do Grupo 22, que tem América-MG, Ferroviária, IAC e Sobradinho.</p>
+  <table>
+    <tr><th>Se o Vasco passar em</th><th>Enfrenta na 2ª fase</th></tr>
+    <tr><td>1º</td><td>O 2º do Grupo 22</td></tr>
+    <tr><td>2º</td><td>O 1º do Grupo 22</td></tr>
+  </table>
+  <p>A segunda fase está marcada para 12 e 13 de janeiro, três ou quatro dias depois deste jogo.</p>
+  <h2>Do grupo até a final</h2>
+  <p>São 128 times em 32 grupos. Depois da fase de grupos tudo é em jogo único, com pênaltis em caso de empate. O campeão terá feito nove partidas em pouco mais de três semanas.</p>
+  <table>
+    <tr><th>Fase</th><th>Data</th></tr>
+    <tr><td>Segunda fase</td><td>12 e 13/01</td></tr>
+    <tr><td>Terceira fase</td><td>14 e 15/01</td></tr>
+    <tr><td>Oitavas de final</td><td>16 e 17/01</td></tr>
+    <tr><td>Quartas de final</td><td>18 e 19/01</td></tr>
+    <tr><td>Semifinal</td><td>21 e 22/01</td></tr>
+    <tr><td>Final</td><td>25/01, no Pacaembu</td></tr>
+  </table>
+
+  <h2>Classificação do <span id="nomeGrupo"></span></h2>
+  <table id="tabela"></table>
+
+  <h2>O caminho do Vasco</h2>
+  <table id="caminho"></table>
+
+  <!-- Depois do jogo, com as falas aprovadas, entra aqui:
+  <h2>O que a mesa do Tribuna achou</h2>
+  <div class="fala"><b>Nome</b>Fala</div>
+  <p><a href="LINK DO PÓS-JOGO">Assista ao pós-jogo completo no Tribuna Vascaína ›</a></p>
+  -->
+
+  <p><a href="sub-20.html">Veja todos os jogos do grupo na tabela da Copinha ›</a></p>
+  <p><small>Texto escrito em 28 de dezembro de 2026. Data, horário e estádio no topo são atualizados sozinhos.</small></p>
+</section>
+</main>
+<script src="dados/copinha.js"></script>
+<script src="classificacao.js"></script>
+<script src="ficha.js"></script>
+<script src="apoio.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>
