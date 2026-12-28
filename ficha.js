@@ -23,11 +23,16 @@
   const tabela = ficha.camp === 'copinha' && grupo.oficial ? grupo.oficial : calcularClassificacao(grupo.times, jogos, f.desempate);
   const vasco = tabela.find((t) => t.time === 'Vasco');
 
+  // A conta de pontos só aparece quando este é o próximo jogo e o Vasco já jogou no campeonato. Antes disso ela não quer dizer nada.
+  const anteriores = doVasco.slice(0, doVasco.indexOf(jogo));
+  const contaVale = anteriores.length > 0 && anteriores.every(temPlacar) && vasco.j === anteriores.length;
+  $('cenarios').hidden = !contaVale;
   if (temPlacar(jogo)) $('emJogo').hidden = true;
-  else {
+  else if (contaVale) {
+    const pontos = (n) => (n === 1 ? 'ponto' : 'pontos');
     const restam = doVasco.filter((j) => !temPlacar(j)).length - 1;
     $('cenarios').innerHTML = '<tr><th>Se o Vasco…</th><th>Fica com</th><th>Pode chegar a</th></tr>' +
-      [['vencer', 3], ['empatar', 1], ['perder', 0]].map(([r, p]) => `<tr><td>${r}</td><td><b>${vasco.pts + p}</b> ${vasco.pts + p === 1 ? 'ponto' : 'pontos'}</td><td>${vasco.pts + p + restam * 3} pontos</td></tr>`).join('');
+      [['vencer', 3], ['empatar', 1], ['perder', 0]].map(([r, p]) => `<tr><td>${r}</td><td><b>${vasco.pts + p}</b> ${pontos(vasco.pts + p)}</td><td>${vasco.pts + p + restam * 3} ${pontos(vasco.pts + p + restam * 3)}</td></tr>`).join('');
   }
 
   $('nomeGrupo').textContent = grupo.nome;

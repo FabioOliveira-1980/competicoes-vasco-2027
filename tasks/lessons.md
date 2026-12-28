@@ -42,3 +42,5 @@
 
 - **Texto extraído de PDF não é o que se vê na página:** antes de dizer que um documento oficial tem erro, olhar a página como imagem. (Disse que a CBF errou a rodada de Vila Nova x Novorizontino; o PDF visível está certo, 33ª.)
 - Tirou um elemento de uma página? Tire um print dela no computador e no celular depois. Medir só rolagem e texto cortado não pega buraco no layout (campinho desceu ao sair a linha dos times, 27/12/2026).
+
+- **Conta de pontos só com resultado**: não mostrar projeção ("se vencer, fica com...") em ficha de jogo futuro enquanto os jogos anteriores do Vasco não tiverem placar. A conta sai errada, como na 3ª rodada com 0 jogos disputados. Correção do Fabio em 28/12/2026.
