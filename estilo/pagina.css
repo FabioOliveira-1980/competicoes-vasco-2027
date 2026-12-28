@@ -244,5 +244,14 @@ main[hidden] { display:none; }
 .datas-fases li { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
 .datas-fases li span:last-child { text-align:right; }
 /* "Escale o Vasco": no canto esquerdo da linha do menu; no celular, à esquerda de "Jogos do Vasco". */
-@media (min-width:1771px) { .abas { position:relative; } .aba-escale { position:absolute; left:calc(var(--logo) + 16px); bottom:0; } }
+@media (min-width:1771px) { .abas { position:relative; } .aba-escale:not(.do-time) { position:absolute; left:calc(var(--logo) + 20px); bottom:0; padding-left:0; } }
 @media (max-width:760px) { #abaOficial, #abaSimulador { order:-1; } }
+/* No Sub-20 e no Feminino, o link do campinho ocupa a primeira linha do celular; as competições vêm embaixo, de duas em duas. */
+@media (max-width:760px) {
+  .aba-escale.do-time { grid-column:1 / -1; order:-2; }
+  .aba-escale.do-time ~ :last-child:nth-child(odd) { grid-column:auto; }
+  .aba-escale.do-time ~ :last-child:nth-child(even) { grid-column:1 / -1; }
+}
+/* Afasta as abas do "Voltar para as tabelas" em telas médias. */
+@media (min-width:1401px) and (max-width:1900px) { .abas:has(.do-time) { margin-left:172px; } }
+@media (min-width:1501px) and (max-width:1900px) { .abas:has(.do-time) > * { font-size:22px; padding:8px 14px 6px; } }

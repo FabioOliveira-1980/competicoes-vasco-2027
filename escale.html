@@ -29,32 +29,30 @@
 <header>
   <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
   <div>
-    <h1>Escale o Vasco</h1>
-    <a href="index.html">‹ Voltar para as tabelas</a>
+    <h1 id="tituloTime">Escale o Vasco</h1>
+    <a id="voltar" href="index.html">‹ Voltar para as tabelas</a>
   </div>
   <button class="botao-tema" id="botaoTema" type="button"></button>
 </header>
 <main class="escale">
 <section>
-  <div class="botoes" id="times" role="group" aria-label="Escolher o time"></div>
-  <div class="campo">
-    <svg viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5">
-      <path d="M2 2h96v120H2zM2 62h96M26 2v17h48V2M26 122v-17h48v17M39 2v6.5h22V2M39 122v-6.5h22v6.5"/><circle cx="50" cy="62" r="11.5"/></svg>
+  <div class="taticas"><h2>Tática</h2><div class="botoes" id="taticas" role="group" aria-label="Escolher a tática"></div></div>
+  <div class="lateral"><div id="banco" role="group" aria-label="Jogadores para escalar"></div></div>
+  <div class="campo" id="campo">
+    <svg class="em-pe" viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5"><path d="M2 2h96v120H2zM2 62h96M26 2v17h48V2M26 122v-17h48v17M39 2v6.5h22V2M39 122v-6.5h22v6.5"/><circle cx="50" cy="62" r="11.5"/></svg>
+    <svg class="deitado" viewBox="0 0 124 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5"><g transform="matrix(0 1 1 0 0 0)"><path d="M2 2h96v120H2zM2 62h96M26 2v17h48V2M26 122v-17h48v17M39 2v6.5h22V2M39 122v-6.5h22v6.5"/><circle cx="50" cy="62" r="11.5"/></g></svg>
     <div id="vagas"></div>
   </div>
-  <div class="painel">
-    <div class="taticas"><h2>Tática</h2><div class="botoes" id="taticas" role="group" aria-label="Escolher a tática"></div></div>
-    <div class="resto">
-      <p id="conta" aria-live="polite"></p>
-      <div class="acoes">
-        <button type="button" id="compartilhar">Compartilhar</button>
-        <button type="button" id="baixar">Baixar a imagem</button>
-        <button type="button" id="arrumar" hidden>Voltar às posições da tática</button>
-        <button type="button" id="limpar">Limpar o campo</button>
-      </div>
-      <p id="conferido"></p>
-      <p id="creditos">Fotos: Vasco da Gama e divulgação. É dono de alguma e quer que ela saia? Escreva para <a href="mailto:ascomtribunavascaina@gmail.com">ascomtribunavascaina@gmail.com</a>.</p>
+  <div class="resto">
+    <p id="conta" aria-live="polite"></p>
+    <div class="acoes">
+      <button type="button" id="compartilhar">Compartilhar</button>
+      <button type="button" id="baixar">Baixar a imagem</button>
+      <button type="button" id="arrumar" hidden>Voltar às posições da tática</button>
+      <button type="button" id="limpar">Limpar o campo</button>
     </div>
+    <p id="conferido"></p>
+    <p id="creditos">Fotos: Vasco da Gama e divulgação. É dono de alguma e quer que ela saia? Escreva para <a href="mailto:ascomtribunavascaina@gmail.com">ascomtribunavascaina@gmail.com</a>.</p>
   </div>
   <canvas id="tela"></canvas>
 </section>

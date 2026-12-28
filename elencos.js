@@ -1,5 +1,5 @@
 // Elencos do campinho (escale.html). Lista feita à mão: chegou ou saiu alguém, mude aqui.
-// Quem entra e quem sai: decisão do Fabio, pelas pastas de jogadores/profissional. "mostrar: false" esconde o time até o elenco ficar pronto.
+// Quem entra e quem sai: decisão do Fabio, pelas pastas de jogadores/profissional. "mostrar: false" esconde o time. "volta": página do time, que tem o link para o campinho dele.
 // Fotos: 220x220, soltas em jogadores/. Sem foto, aparecem as iniciais.
 // Setores: gol, lat, zag, mei (volantes e meias), ata (pontas e centroavantes).
 window.ELENCOS = [
@@ -49,7 +49,7 @@ window.ELENCOS = [
   },
   {
     // Inscritos na Copinha 2027, divulgados em 22/12/2026.
-    id: 'sub-20', nome: 'Sub-20', mostrar: true, conferido: '27/12/2026',
+    id: 'sub-20', nome: 'Sub-20', volta: 'sub-20.html', mostrar: true, conferido: '27/12/2026',
     gol: ['Lucas Andrade', 'Alemão', 'Miguel', 'Oséias'],
     lat: ['Breno', 'Lucas Melim', 'Erik Leite', 'Alisson'],
     zag: ['Kaique Ferreira', 'Breno Sales', 'Cristopher', 'Renan', 'Villar', 'Yuri Domingues'],
@@ -57,5 +57,14 @@ window.ELENCOS = [
     ata: ['Matheus Lopes', 'Juninho', 'Allan Santos', 'Ian', 'Lucas Ovídio', 'Bruno Lopes', 'Pedro Augusto', 'Diego Minete', 'Rodrigo Júnior'],
     fotos: { 'Breno Sales': { arquivo: 'jogadores/breno-sales.jpg' } },
   },
-  { id: 'feminino', nome: 'Feminino', mostrar: false, conferido: '', gol: [], lat: [], zag: [], mei: [], ata: [] },
+  {
+    // Elenco de outubro/2026 (Wikipédia), sem as 8 que o clube não renovou e com a Annaysa, anunciada para 2027.
+    // Aninha e Tita sobem da base, mas falta saber a posição.
+    id: 'feminino', nome: 'Feminino', fem: true, volta: 'feminino.html', mostrar: true, conferido: '27/12/2026',
+    gol: ['Renata', 'Maria Alyce', 'Belinha'],
+    lat: ['Mayara', 'Arielly', 'Liz Barreto', 'Fernanda'],
+    zag: ['Vilmara', 'Lidy', 'Ludmila', 'Isa Matos'],
+    mei: ['Juh Morais', 'Emilly', 'Arce', 'Derrico', 'Gabi Rocha', 'Myla', 'Graciela Martínez', 'Carolzinha', 'Nayara Couto'],
+    ata: ['Lourdes', 'Annaysa', 'Tefah', 'Helô', 'Silmara', 'Giovanna', 'Avril', 'Vick'],
+  },
 ];

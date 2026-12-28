@@ -1,9 +1,14 @@
-// Campinho "Escale o Vasco": escolher a tática, tocar na posição, escolher o jogador e arrastar no campo.
+// Campinho "Escale o Vasco": escolher a tática e arrastar as fotos para as posições (ou tocar na foto e depois na posição).
+// No computador o campo fica deitado, com as fotos na lateral; no celular, em pé, com as fotos embaixo.
 // A escalação de cada time fica só no aparelho da pessoa (localStorage "escalacao").
 (() => {
   const TIMES = window.ELENCOS.filter((t) => t.mostrar);
-  const SETORES = { gol: 'Goleiros', lat: 'Laterais', zag: 'Zagueiros', mei: 'Meio-campo', ata: 'Ataque' };
-  const NOMES = { GOL: 'Goleiro', LE: 'Lateral-esquerdo', LD: 'Lateral-direito', ZAG: 'Zagueiro', ALE: 'Ala-esquerdo', ALD: 'Ala-direito',
+  // O time vem do endereço: escale.html (profissional), escale.html#sub-20 e escale.html#feminino.
+  const time = TIMES.find((t) => '#' + t.id === location.hash) || TIMES[0];
+  const g = (dele, dela) => (time.fem ? dela : dele);
+  const SETORES = { gol: g('Goleiros', 'Goleiras'), lat: 'Laterais', zag: g('Zagueiros', 'Zagueiras'), mei: 'Meio-campo', ata: 'Ataque' };
+  const NOMES = { GOL: g('Goleiro', 'Goleira'), LE: g('Lateral-esquerdo', 'Lateral-esquerda'), LD: g('Lateral-direito', 'Lateral-direita'),
+    ZAG: g('Zagueiro', 'Zagueira'), ALE: g('Ala-esquerdo', 'Ala-esquerda'), ALD: g('Ala-direito', 'Ala-direita'),
     VOL: 'Volante', MEI: 'Meia', PE: 'Ponta-esquerda', PD: 'Ponta-direita', ATA: 'Atacante' };
   const SETOR = { GOL: 'gol', LE: 'lat', LD: 'lat', ALE: 'lat', ALD: 'lat', ZAG: 'zag', VOL: 'mei', MEI: 'mei', PE: 'ata', PD: 'ata', ATA: 'ata' };
   // Linhas da defesa para o ataque; o goleiro entra sozinho em todas.
@@ -40,7 +45,6 @@
   try { tudo = JSON.parse(localStorage.getItem('escalacao')) || {}; } catch {}
   const salvar = () => { try { localStorage.setItem('escalacao', JSON.stringify(tudo)); } catch {} };
   const vazia = () => ({ tatica: '4-3-3', nomes: Array(11).fill(null), capitao: null, livre: {} });
-  let time = TIMES.find((t) => '#' + t.id === location.hash) || TIMES[0];
   function atual() {
     const e = tudo[time.id];
     if (!e || !TATICAS[e.tatica] || !Array.isArray(e.nomes) || e.nomes.length !== 11) tudo[time.id] = vazia();
@@ -49,6 +53,12 @@
   }
   // Posições da tática, com as que a pessoa arrastou por cima (livre = { vaga: [x, y] }).
   const pontos = (e) => posicoes(e.tatica).map((p, i) => (e.livre[i] ? { ...p, x: e.livre[i][0], y: e.livre[i][1] } : p));
+
+  // As contas são sempre com o campo em pé. Deitado, o Vasco ataca para a direita.
+  const TELA_LARGA = matchMedia('(min-width:761px)');
+  const naTela = (p) => (TELA_LARGA.matches ? { left: 100 - p.y + '%', top: p.x + '%' } : { left: p.x + '%', top: p.y + '%' });
+  // Quanto o dedo andou na tela (0 a 1), em % do campo em pé.
+  const doDedo = (h, v) => (TELA_LARGA.matches ? { x: v * 100, y: -h * 100 } : { x: h * 100, y: v * 100 });
 
   // Trocar a tática sem perder ninguém: primeiro a mesma posição, depois o mesmo setor, depois onde sobrar.
   function mudarTatica(nova) {
@@ -75,18 +85,28 @@
   const circulo = (nome) => (!nome ? '<b class="foto vazia">+</b>' : fotoDe(nome)
     ? `<b class="foto"><img src="${esc(fotoDe(nome))}" alt="" draggable="false"></b>` : `<b class="foto">${esc(iniciais(nome))}</b>`);
 
+  // ---------- Fotos na lateral ----------
+  let escolhido = null; // foto tocada, esperando a posição
+  function desenharBanco() {
+    const e = atual(), rola = [$('banco').scrollLeft, $('banco').scrollTop];
+    $('banco').innerHTML = Object.keys(SETORES).filter((s) => time[s].length).map((s) => `<h3>${SETORES[s]}</h3><div>${time[s].map((n) =>
+      `<button type="button" data-nome="${esc(n)}" aria-pressed="${n === escolhido}" class="${e.nomes.includes(n) ? 'em-campo' : ''}">${circulo(n)}<span>${esc(n)}</span></button>`).join('')}</div>`).join('');
+    [$('banco').scrollLeft, $('banco').scrollTop] = rola;
+  }
+
   function desenhar() {
+    desenharBanco();
     const e = atual(), pos = pontos(e);
-    $('times').innerHTML = TIMES.map((t) => `<button type="button" data-time="${t.id}" aria-pressed="${t === time}">${esc(t.nome)}</button>`).join('');
     $('taticas').innerHTML = Object.keys(TATICAS).map((t) => `<button type="button" data-tatica="${t}" aria-pressed="${t === e.tatica}">${t}</button>`).join('');
     $('vagas').innerHTML = pos.map((p, i) => {
       const nome = e.nomes[i];
-      return `<button type="button" class="vaga${nome ? ' cheia' : ''}" data-vaga="${i}" style="left:${p.x}%;top:${p.y}%"
-        aria-label="${esc(NOMES[p.pos] + ': ' + (nome || 'escolher jogador'))}">${circulo(nome)}${nome && nome === e.capitao ? '<i title="Capitão">C</i>' : ''}
+      return `<button type="button" class="vaga${nome ? ' cheia' : ''}" data-vaga="${i}" style="left:${naTela(p).left};top:${naTela(p).top}"
+        aria-label="${esc(NOMES[p.pos] + ': ' + (nome || g('escolher jogador', 'escolher jogadora')))}">${circulo(nome)}${nome && nome === e.capitao ? `<i title="${g('Capitão', 'Capitã')}">C</i>` : ''}
         <span>${esc(nome || p.pos)}</span></button>`;
     }).join('');
     const n = e.nomes.filter(Boolean).length;
-    $('conta').textContent = n === 11 ? 'Time completo. Agora é só compartilhar.' : n ? `Faltam ${11 - n} de 11` : 'Toque numa posição para escolher o jogador. Arraste para mudar de lugar.';
+    $('campo').classList.toggle('esperando', !!escolhido);
+    $('conta').textContent = escolhido ? `Agora toque na posição: ${escolhido}` : n === 11 ? 'Time completo. Agora é só compartilhar.' : n ? `Faltam ${11 - n} de 11` : 'Arraste as fotos para o campo. Se preferir, toque na foto e depois na posição.';
     $('compartilhar').disabled = $('baixar').disabled = n < 11;
     $('limpar').disabled = !n;
     $('arrumar').hidden = !Object.keys(e.livre).length;
@@ -104,7 +124,7 @@
     $('escolhaTitulo').textContent = NOMES[pos.pos];
     $('doDono').hidden = !dono;
     $('nomeDono').textContent = dono || '';
-    $('capitao').textContent = dono && dono === e.capitao ? 'Tirar a faixa' : 'Dar a faixa de capitão';
+    $('capitao').textContent = dono && dono === e.capitao ? 'Tirar a faixa' : g('Dar a faixa de capitão', 'Dar a faixa de capitã');
     $('nomeLivre').value = '';
     $('lista').innerHTML = ordem.map((s) => `<h3>${SETORES[s]}</h3><div>${time[s].map((n) => {
       const emCampo = e.nomes.includes(n);
@@ -114,13 +134,15 @@
     $('corpoEscolha').scrollTop = 0;
   }
   // Quem já está em campo troca de lugar com o dono da vaga.
-  function colocar(nome) {
+  function colocar(nome, onde = vaga) {
+    vaga = onde;
     const e = atual(), antes = e.nomes.indexOf(nome);
     if (antes >= 0) e.nomes[antes] = e.nomes[vaga];
     else if (e.capitao && e.capitao === e.nomes[vaga]) e.capitao = null;
     e.nomes[vaga] = nome;
     fechar();
   }
+  function tirar(i) { const e = atual(); if (e.capitao === e.nomes[i]) e.capitao = null; e.nomes[i] = null; vaga = i; fechar(); }
   function fechar() { salvar(); janela.close(); desenhar(); const b = document.querySelector(`[data-vaga="${vaga}"]`); if (b) b.focus({ preventScroll: true }); }
 
   // ---------- Imagem para compartilhar (1080 x 1350) ----------
@@ -178,50 +200,123 @@
     $('conta').textContent = 'Imagem salva no seu aparelho.';
   }
 
-  // ---------- Arrastar no campo ----------
-  // Mexeu mais de 6 px: é arrasto. Menos que isso: é toque, e abre a escolha.
+  // ---------- Arrastar ----------
+  // Dois arrastos: jogador do campo (muda de lugar; solto nas fotos, sai do time) e foto (entra na posição mais perto).
+  // Mexeu mais de 6 px: é arrasto. Menos que isso: é toque.
   let pego = null, arrastou = false;
   const limite = (v, a, b) => Math.min(b, Math.max(a, v));
+  const dentro = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  const daVaga = (i) => document.querySelector(`[data-vaga="${i}"]`);
   function mover(i, x, y) {
-    const b = document.querySelector(`[data-vaga="${i}"]`), p = [limite(x, 10, 90), limite(y, 9, 91)].map((v) => Math.round(v * 10) / 10);
-    atual().livre[i] = p; b.style.left = p[0] + '%'; b.style.top = p[1] + '%'; $('arrumar').hidden = false;
+    const p = [limite(x, 10, 90), limite(y, 9, 91)].map((v) => Math.round(v * 10) / 10);
+    atual().livre[i] = p; Object.assign(daVaga(i).style, naTela({ x: p[0], y: p[1] })); $('arrumar').hidden = false;
+  }
+  // Posição que recebe a foto: a que está debaixo dela; se não houver, a vazia mais perto.
+  function alvoEm(x, y) {
+    if (!dentro($('campo').getBoundingClientRect(), x, y)) return -1;
+    const e = atual(), lista = [...document.querySelectorAll('[data-vaga]')].map((b, i) => {
+      const r = b.getBoundingClientRect();
+      return { i, d: Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)), raio: r.width / 2 };
+    }).sort((a, b) => a.d - b.d);
+    if (lista[0].d <= lista[0].raio) return lista[0].i;
+    return (lista.find((v) => !e.nomes[v.i]) || lista[0]).i;
+  }
+  const marcarAlvo = (i) => document.querySelectorAll('[data-vaga]').forEach((b) => b.classList.toggle('alvo', Number(b.dataset.vaga) === i));
+  function pegar(ev, dados) {
+    if (ev.button) return;
+    arrastou = false;
+    pego = { ...dados, x: ev.clientX, y: ev.clientY, id: ev.pointerId };
   }
   $('vagas').onpointerdown = (ev) => {
     const b = ev.target.closest('[data-vaga]');
-    if (!b || ev.button) return;
-    const i = Number(b.dataset.vaga), p = pontos(atual())[i], c = $('vagas').parentElement.getBoundingClientRect();
-    arrastou = false;
-    pego = { b, i, p, c, x: ev.clientX, y: ev.clientY, id: ev.pointerId };
+    if (!b) return;
+    const i = Number(b.dataset.vaga), e = atual();
+    pegar(ev, { b, i, p: pontos(e)[i], antes: e.livre[i], c: $('campo').getBoundingClientRect() });
+  };
+  $('banco').onpointerdown = (ev) => {
+    const b = ev.target.closest('[data-nome]');
+    if (b) pegar(ev, { b, nome: b.dataset.nome });
   };
   // Na página toda, para não perder o jogador quando o dedo ou o mouse anda rápido.
   document.addEventListener('pointermove', (ev) => {
     if (!pego || ev.pointerId !== pego.id) return;
     const dx = ev.clientX - pego.x, dy = ev.clientY - pego.y;
     if (!arrastou && Math.hypot(dx, dy) < 6) return;
-    if (!arrastou) { arrastou = true; pego.b.classList.add('arrastando'); }
-    mover(pego.i, pego.p.x + (dx / pego.c.width) * 100, pego.p.y + (dy / pego.c.height) * 100);
+    if (!arrastou) {
+      arrastou = true;
+      pego.b.classList.add('arrastando');
+      if (pego.nome) {
+        pego.sombra = document.createElement('div');
+        pego.sombra.className = 'sombra';
+        pego.sombra.innerHTML = circulo(pego.nome) + `<span>${esc(pego.nome)}</span>`;
+        document.body.append(pego.sombra);
+      }
+    }
+    if (pego.nome) {
+      pego.sombra.style.left = ev.clientX + 'px'; pego.sombra.style.top = ev.clientY + 'px';
+      marcarAlvo(alvoEm(ev.clientX, ev.clientY));
+      return;
+    }
+    const d = doDedo(dx / pego.c.width, dy / pego.c.height);
+    mover(pego.i, pego.p.x + d.x, pego.p.y + d.y);
+    $('banco').classList.toggle('tirar', !!atual().nomes[pego.i] && dentro($('banco').getBoundingClientRect(), ev.clientX, ev.clientY));
   });
-  const soltar = () => { if (pego && arrastou) { pego.b.classList.remove('arrastando'); salvar(); } pego = null; };
+  function soltar(ev) {
+    if (!pego || ev.pointerId !== pego.id) return;
+    const { b, i, nome, sombra, antes } = pego, valeu = arrastou && ev.type === 'pointerup';
+    pego = null;
+    b.classList.remove('arrastando');
+    $('banco').classList.remove('tirar');
+    if (sombra) sombra.remove();
+    marcarAlvo(-1);
+    if (!arrastou) return;
+    if (nome) {
+      const alvo = valeu ? alvoEm(ev.clientX, ev.clientY) : -1;
+      if (alvo >= 0) { escolhido = null; colocar(nome, alvo); }
+      return;
+    }
+    if (dentro($('banco').getBoundingClientRect(), ev.clientX, ev.clientY)) {
+      const e = atual();
+      if (antes) e.livre[i] = antes; else delete e.livre[i];
+      if (valeu) tirar(i); else desenhar();
+    }
+    salvar();
+  }
   document.addEventListener('pointerup', soltar);
   document.addEventListener('pointercancel', soltar);
-  // Pelo teclado: as setas movem o jogador escolhido.
+  // O clique que vem logo depois de um arrasto não conta como toque.
+  const foiArrasto = () => { const a = arrastou; arrastou = false; return a; };
+  // Pelo teclado: as setas movem o jogador do campo.
   $('vagas').onkeydown = (ev) => {
-    const b = ev.target.closest('[data-vaga]'), d = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[ev.key];
-    if (!b || !d) return;
+    const b = ev.target.closest('[data-vaga]'), s = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, -0.02], ArrowDown: [0, 0.02] }[ev.key];
+    if (!b || !s) return;
     ev.preventDefault();
-    const i = Number(b.dataset.vaga), p = pontos(atual())[i];
-    mover(i, p.x + d[0], p.y + d[1]); salvar();
+    const i = Number(b.dataset.vaga), p = pontos(atual())[i], d = doDedo(...s);
+    mover(i, p.x + d.x, p.y + d.y); salvar();
   };
 
   // ---------- Botões ----------
   $('arrumar').onclick = () => { atual().livre = {}; salvar(); desenhar(); };
-  $('times').onclick = (ev) => { const b = ev.target.closest('[data-time]'); if (!b) return; time = TIMES.find((t) => t.id === b.dataset.time); history.replaceState(null, '', '#' + time.id); desenhar(); };
   $('taticas').onclick = (ev) => { const b = ev.target.closest('[data-tatica]'); if (!b) return; mudarTatica(b.dataset.tatica); salvar(); desenhar(); };
-  $('vagas').onclick = (ev) => { if (arrastou) { arrastou = false; return; } const b = ev.target.closest('[data-vaga]'); if (b) abrirEscolha(Number(b.dataset.vaga)); };
+  $('vagas').onclick = (ev) => {
+    const b = ev.target.closest('[data-vaga]');
+    if (foiArrasto() || !b) return;
+    const i = Number(b.dataset.vaga), nome = escolhido;
+    escolhido = null;
+    if (nome) colocar(nome, i); else abrirEscolha(i);
+  };
+  $('banco').onclick = (ev) => {
+    const b = ev.target.closest('[data-nome]');
+    if (foiArrasto() || !b) return;
+    escolhido = escolhido === b.dataset.nome ? null : b.dataset.nome;
+    desenhar();
+    document.querySelector(`#banco [data-nome="${CSS.escape(b.dataset.nome)}"]`).focus({ preventScroll: true });
+  };
+  TELA_LARGA.addEventListener('change', desenhar);
   $('lista').onclick = (ev) => { const b = ev.target.closest('[data-nome]'); if (b) colocar(b.dataset.nome); };
   $('formNome').onsubmit = (ev) => { ev.preventDefault(); const n = $('nomeLivre').value.trim().replace(/\s+/g, ' '); if (n) colocar(n); };
   $('capitao').onclick = () => { const e = atual(), n = e.nomes[vaga]; e.capitao = e.capitao === n ? null : n; fechar(); };
-  $('tirar').onclick = () => { const e = atual(); if (e.capitao === e.nomes[vaga]) e.capitao = null; e.nomes[vaga] = null; fechar(); };
+  $('tirar').onclick = () => tirar(vaga);
   $('fecharEscolha').onclick = () => janela.close();
   janela.addEventListener('click', (ev) => { if (ev.target === janela) janela.close(); });
   $('limpar').onclick = () => { if (confirm(`Apagar a escalação do ${time.nome}?`)) { tudo[time.id] = { ...vazia(), tatica: atual().tatica }; salvar(); desenhar(); } };
@@ -234,5 +329,10 @@
       try { await navigator.share(dados); } catch (erro) { if (erro.name !== 'AbortError') baixar(blob); }
     } else baixar(blob);
   };
+  const nomeTime = time.volta ? 'Escale o Vasco ' + time.nome : 'Escale o Vasco';
+  $('tituloTime').textContent = nomeTime;
+  document.title = nomeTime + ' · Competições Vasco 2027';
+  if (time.volta) { $('voltar').href = time.volta; $('voltar').textContent = '‹ Voltar para o ' + time.nome; }
+  window.addEventListener('hashchange', () => location.reload());
   desenhar();
 })();
