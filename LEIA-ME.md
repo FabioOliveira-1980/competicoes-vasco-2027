@@ -115,7 +115,7 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 - Se a fonte falhar, fica a artilharia que já estava salva.
 
 ## Faixa de apoio
-- `apoio.js`: faixa sempre visível abaixo do topo com "Inscreva-se no canal" (YouTube com `?sub_confirmation=1`) e "Apoie o site" (janela do Pix).
+- `apoio.js` e `estilo/apoio.css`: faixa branca de todas as páginas (o botão Outros esportes só entra com `data-esportes` no `<script>`), abaixo do topo, com "Inscreva-se no canal" (YouTube com `?sub_confirmation=1`) e "Apoie o site" (janela do Pix).
 - Pix: chave aleatória e o código "copia e cola" estão no `apoio.js`. O QR Code (`pix-qrcode.svg`) foi gerado a partir desse código (pacote `qrcode` do npm). **Se trocar a chave, gere o QR Code de novo**, senão ele aponta para a chave antiga.
 - Não guarda nada no navegador e não usa cookies.
 
