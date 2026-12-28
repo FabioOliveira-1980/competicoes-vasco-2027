@@ -228,6 +228,9 @@ main.feminino { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
 @media (max-width:1120px) { .bandeiras { position:static; justify-content:flex-end; margin:4px 0 6px; } }
 @media (min-width:901px) and (max-width:1120px) { .abas { margin-left:calc(var(--logo) + 10px); } .abas button, .abas a { font-size:19px; padding:8px 5px 6px; white-space:nowrap; } }
 @media (min-width:761px) and (max-width:900px) { .abas button, .abas a { font-size:19px; padding:8px 6px 6px; } }
+@media (min-width:761px) and (max-width:1020px) { .abas { gap:0; } .abas button, .abas a { font-size:17px; padding:8px 5px 6px; letter-spacing:0; } }
+@media (min-width:1121px) and (max-width:1220px) { .abas { gap:0; } .abas button, .abas a { font-size:19px; padding:8px 6px 6px; letter-spacing:0; } }
+@media (min-width:1501px) and (max-width:1640px) { .abas button, .abas a { font-size:22px; padding:8px 14px 6px; } }
 @media (max-width:760px) { .abas button, .abas a { font-size:17px; padding:8px 4px 6px; } }
 .datas-fem + h2 { margin-top:22px; }
 main[hidden] { display:none; }
@@ -240,3 +243,6 @@ main[hidden] { display:none; }
 .datas-fases { list-style:none; margin:2px 0 0; padding:0; }
 .datas-fases li { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
 .datas-fases li span:last-child { text-align:right; }
+/* "Escale o Vasco": no canto esquerdo da linha do menu; no celular, à esquerda de "Jogos do Vasco". */
+@media (min-width:1771px) { .abas { position:relative; } .aba-escale { position:absolute; left:calc(var(--logo) + 16px); bottom:0; } }
+@media (max-width:760px) { #abaOficial, #abaSimulador { order:-1; } }

@@ -8,3 +8,6 @@ logs/
 
 # Configuração local do Claude (caminhos deste computador)
 .claude/
+
+# Fotos originais dos jogadores: ficam só neste PC. Vão para o site só as recortadas, soltas em jogadores/.
+jogadores/*/

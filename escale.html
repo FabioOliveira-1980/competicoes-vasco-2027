@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Trava de conteúdo: o navegador só roda scripts deste site. Imagens podem vir de fora (escudos da CBF e da ESPN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escale o Vasco · Competições Vasco 2027</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-celular.png">
+<meta name="description" content="Escolha a tática e os 11 do Vasco, no profissional ou no Sub-20, e mande a sua escalação para os amigos.">
+<!-- Imagem e texto que aparecem ao compartilhar (WhatsApp e redes). Mudou o domínio? Troque o endereço da imagem. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Competições Vasco 2027">
+<meta property="og:title" content="Escale o Vasco">
+<meta property="og:description" content="Escolha a tática e os 11 do Vasco, no profissional ou no Sub-20, e mande a sua escalação para os amigos.">
+<meta property="og:image" content="https://fabiooliveira-1980.github.io/competicoes-vasco-2027/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Competições Vasco 2027: tabela oficial, simulador, futebol feminino e Sub-20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo/guia.css">
+<link rel="stylesheet" href="estilo/escale.css">
+<script src="tema.js"></script>
+</head>
+<body>
+<header>
+  <img src="tribuna-vascaina.png" alt="Tribuna Vascaína">
+  <div>
+    <h1>Escale o Vasco</h1>
+    <a href="index.html">‹ Voltar para as tabelas</a>
+  </div>
+  <button class="botao-tema" id="botaoTema" type="button"></button>
+</header>
+<main class="escale">
+<section>
+  <div class="botoes" id="times" role="group" aria-label="Escolher o time"></div>
+  <div class="campo">
+    <svg viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5">
+      <path d="M2 2h96v120H2zM2 62h96M26 2v17h48V2M26 122v-17h48v17M39 2v6.5h22V2M39 122v-6.5h22v6.5"/><circle cx="50" cy="62" r="11.5"/></svg>
+    <div id="vagas"></div>
+  </div>
+  <div class="painel">
+    <div class="taticas"><h2>Tática</h2><div class="botoes" id="taticas" role="group" aria-label="Escolher a tática"></div></div>
+    <div class="resto">
+      <p id="conta" aria-live="polite"></p>
+      <div class="acoes">
+        <button type="button" id="compartilhar">Compartilhar</button>
+        <button type="button" id="baixar">Baixar a imagem</button>
+        <button type="button" id="arrumar" hidden>Voltar às posições da tática</button>
+        <button type="button" id="limpar">Limpar o campo</button>
+      </div>
+      <p id="conferido"></p>
+      <p id="creditos">Fotos: Vasco da Gama e divulgação. É dono de alguma e quer que ela saia? Escreva para <a href="mailto:ascomtribunavascaina@gmail.com">ascomtribunavascaina@gmail.com</a>.</p>
+    </div>
+  </div>
+  <canvas id="tela"></canvas>
+</section>
+<dialog id="escolha" aria-labelledby="escolhaTitulo"><div id="corpoEscolha">
+  <div class="topo-escolha"><h2 id="escolhaTitulo"></h2><button type="button" id="fecharEscolha" aria-label="Fechar">×</button></div>
+  <div id="doDono"><p id="nomeDono"></p><button type="button" id="capitao"></button> <button type="button" id="tirar">Tirar do time</button></div>
+  <div id="lista"></div>
+  <form id="formNome"><input id="nomeLivre" maxlength="22" autocomplete="off" placeholder="Outro nome" aria-label="Digitar outro nome"><button type="submit">Colocar</button></form>
+</div></dialog>
+</main>
+<script src="elencos.js"></script>
+<script src="escale.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

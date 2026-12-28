@@ -121,6 +121,11 @@ Se um campeonato der erro, a página continua mostrando os últimos dados dele q
 - Compartilhamento (WhatsApp e redes): a imagem é `compartilhar.jpg`, feita a partir do molde `tasks/imagem-compartilhar.html` (captura em 1200 x 630). Título e descrição ficam nas linhas `og:` do começo de cada página. Ao trocar de domínio, trocar o endereço da imagem em `og:image` em todas as páginas; ao virar o ano, refazer a imagem.
 - Cantos quase retos, linhas no lugar de sombras, fases como abas sublinhadas, ícones desenhados (sem emojis), textos curtos.
 
+## Escale o Vasco (campinho)
+- `escale.html`, `escale.js` e `estilo/escale.css`: escolher tática e jogadores, arrastar, dar a faixa e baixar ou compartilhar a imagem. A escalação fica no navegador (`escalacao`).
+- **Elenco:** `elencos.js`, feito à mão. O Feminino está com `mostrar: false` até o elenco ficar pronto.
+- **Fotos:** recorte de 220 x 220 do rosto, solto em `jogadores/`, e a linha do jogador em `fotos`. As subpastas (`profissional`, `sub-20`, `feminino`) guardam os originais e não vão para o GitHub. Se o dono pedir a retirada, apague o arquivo e a linha: voltam as iniciais. Reserva de fotos livres: `tasks/fotos-livres.md`.
+
 ## Segurança
 - `index.html` e `privacidade.html` têm uma trava (CSP): só rodam scripts do próprio site.
 - `confere-pix.js` roda no GitHub junto com a atualização e avisa por e-mail se a chave Pix ou o QR Code do site mudarem. Trocou a chave de propósito? Mude também nele.
