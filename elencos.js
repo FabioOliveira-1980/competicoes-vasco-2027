@@ -1,11 +1,12 @@
 // Elencos do campinho (escale.html). Lista feita à mão: chegou ou saiu alguém, mude aqui.
 // Quem entra e quem sai: decisão do Fabio, pelas pastas de jogadores/profissional. "mostrar: false" esconde o time. "volta": página do time, que tem o link para o campinho dele.
 // "capitao": aparece com o C no campo e na imagem. Sem a linha, ninguém aparece.
+// "jogos": arquivos da pasta dados/ de onde sai o próximo jogo mostrado ao lado das táticas.
 // Fotos: 220x220, soltas em jogadores/. Sem foto, aparecem as iniciais.
 // Setores: gol, lat, zag, mei (volantes e meias), ata (pontas e centroavantes).
 window.ELENCOS = [
   {
-    id: 'profissional', nome: 'Profissional', capitao: 'Thiago Mendes', mostrar: true, conferido: '27/12/2026',
+    id: 'profissional', nome: 'Profissional', capitao: 'Thiago Mendes', jogos: ['carioca', 'brasileirao', 'copa-do-brasil', 'sul-americana'], mostrar: true, conferido: '27/12/2026',
     gol: ['Léo Jardim', 'Pablo', 'Phillipe Gabriel'],
     lat: ['Paulo Henrique', 'Puma Rodríguez', 'João Vitor', 'Lucas Piton', 'Cuiabano', 'Paulinho'],
     zag: ['Robert Renan', 'Saldivia', 'Lucas Freitas', 'Gabriel Pereira', 'Breno Sales'],
@@ -50,7 +51,7 @@ window.ELENCOS = [
   },
   {
     // Inscritos na Copinha 2027, divulgados em 22/12/2026.
-    id: 'sub-20', nome: 'Sub-20', volta: 'sub-20.html', mostrar: true, conferido: '27/12/2026',
+    id: 'sub-20', nome: 'Sub-20', jogos: ['copinha'], volta: 'sub-20.html', mostrar: true, conferido: '27/12/2026',
     gol: ['Lucas Andrade', 'Alemão', 'Miguel', 'Oséias'],
     lat: ['Breno', 'Lucas Melim', 'Erik Leite', 'Alisson'],
     zag: ['Kaique Ferreira', 'Breno Sales', 'Cristopher', 'Renan', 'Villar', 'Yuri Domingues'],
@@ -61,7 +62,7 @@ window.ELENCOS = [
   {
     // Elenco de outubro/2026 (Wikipédia), sem as 8 que o clube não renovou e com a Annaysa, anunciada para 2027.
     // Aninha e Tita sobem da base, mas falta saber a posição.
-    id: 'feminino', nome: 'Feminino', fem: true, volta: 'feminino.html', mostrar: true, conferido: '27/12/2026',
+    id: 'feminino', nome: 'Feminino', jogos: [], fem: true, volta: 'feminino.html', mostrar: true, conferido: '27/12/2026',
     gol: ['Renata', 'Maria Alyce', 'Belinha'],
     lat: ['Mayara', 'Ariely', 'Liz Barreto', 'Fernanda'],
     zag: ['Vilmara', 'Lidy', 'Ludmila', 'Isa Matos'],

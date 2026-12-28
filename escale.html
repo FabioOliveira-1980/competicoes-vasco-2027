@@ -36,11 +36,12 @@
 </header>
 <main class="escale">
 <section>
-  <div class="taticas"><h2>Tática</h2><div class="botoes" id="taticas" role="group" aria-label="Escolher a tática"></div></div>
+  <div class="taticas"><h2>Tática</h2><div class="botoes" id="taticas" role="group" aria-label="Escolher a tática"></div><div id="proximo" hidden></div></div>
   <div class="lateral"><div id="banco" role="group" aria-label="Jogadores para escalar"></div></div>
   <div class="campo" id="campo">
+    <img class="logo-campo" src="tribuna-vascaina.png" alt="">
     <svg class="em-pe" viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5"><path d="M2 2h96v120H2zM2 62h96M26 2v17h48V2M26 122v-17h48v17M39 2v6.5h22V2M39 122v-6.5h22v6.5"/><circle cx="50" cy="62" r="11.5"/></svg>
-    <svg class="deitado" viewBox="0 0 124 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5"><g transform="matrix(0 1 1 0 0 0)"><path d="M2 2h96v120H2zM2 62h96M26 2v17h48V2M26 122v-17h48v17M39 2v6.5h22V2M39 122v-6.5h22v6.5"/><circle cx="50" cy="62" r="11.5"/></g></svg>
+    <svg class="deitado" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.65)" stroke-width=".5"><path d="M2 2h146v96H2zM75 2v96M2 26h20v48H2M148 26h-20v48h20M2 39h7.5v22H2M148 39h-7.5v22h7.5"/><circle cx="75" cy="50" r="11.5"/></svg>
     <div id="vagas"></div>
   </div>
   <div class="resto">
@@ -63,6 +64,7 @@
   <form id="formNome"><input id="nomeLivre" maxlength="22" autocomplete="off" placeholder="Outro nome" aria-label="Digitar outro nome"><button type="submit">Colocar</button></form>
 </div></dialog>
 </main>
+<script src="fichas.js"></script>
 <script src="elencos.js"></script>
 <script src="escale.js"></script>
 <script src="cookies.js"></script>

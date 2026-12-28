@@ -7,6 +7,8 @@
 .escale .botoes button[aria-pressed="true"] { background:var(--forte); color:var(--cartao); }
 .taticas, .resto { grid-column:1 / -1; } .taticas { display:flex; align-items:center; gap:16px; } .taticas h2 { margin:0; padding:0; border:0; }
 .campo { position:relative; align-self:start; aspect-ratio:3 / 2; background:repeating-linear-gradient(90deg, #2a7340 0 10%, #2f7d46 10% 20%); overflow:hidden; } .campo .em-pe { display:none; }
+/* Logo no círculo central, por baixo das linhas do campo. */
+.logo-campo { position:absolute; left:50%; top:50%; height:22%; aspect-ratio:1; transform:translate(-50%,-50%); opacity:.4; pointer-events:none; }
 .campo > svg { position:absolute; inset:0; width:100%; height:100%; }
 .vaga { position:absolute; transform:translate(-50%,-50%); width:13%; padding:0; border:0; background:none; color:#fff; text-align:center; line-height:1.05; }
 .vaga { touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab; }
@@ -43,6 +45,11 @@
 #lista small { font-size:13px; color:inherit; }
 #formNome { display:flex; gap:8px; margin-top:18px; }
 #formNome input { flex:1; min-width:0; min-height:42px; padding:4px 10px; font:inherit; font-size:16px; color:var(--texto); background:var(--cartao); border:1px solid var(--suave); border-radius:2px; }
+/* Próximo jogo: à direita das táticas; quando não cabe, em uma linha própria. */
+.taticas { flex-wrap:wrap; } #proximo { display:flex; align-items:center; gap:12px; margin-left:auto; } #proximo[hidden] { display:none; }
+#proximo p { margin:0; line-height:1.25; } #proximo small, #proximo b, #proximo p > span { display:block; }
+#proximo small { font-size:13px; color:var(--suave); } #proximo b { font-family:var(--condensada); font-size:20px; line-height:1.15; text-transform:uppercase; } #proximo p > span { font-size:14.5px; }
+#proximo .escudos { display:flex; align-items:center; gap:6px; flex:none; } #proximo img { width:36px; height:36px; object-fit:contain; } #proximo i { font-style:normal; font-weight:700; }
 /* Fotos para arrastar: lista na lateral; em telas menores, uma fileira que passa para o lado. */
 .lateral { position:relative; min-width:0; }
 #banco { position:absolute; inset:0; overflow:auto; padding:0 10px 10px; border:1px solid var(--linha); background:var(--fundo); touch-action:pan-y; }
@@ -66,8 +73,8 @@
 }
 @media (max-width:760px) {
   .escale section { gap:12px; padding:12px; }
-  .taticas { display:block; } .taticas h2 { display:none; } .escale .botoes { gap:6px; } .taticas .botoes button { padding:4px 9px; font-size:17px; }
-  .campo { aspect-ratio:10 / 12.4; margin:0 -4px; background:repeating-linear-gradient(#2a7340 0 10%, #2f7d46 10% 20%); } .campo .em-pe { display:block; } .campo .deitado { display:none; }
+  .taticas { gap:10px; } .taticas h2 { display:none; } #proximo { flex-basis:100%; margin-left:0; border-top:1px solid var(--linha); padding-top:10px; } .escale .botoes { gap:6px; } .taticas .botoes button { padding:4px 9px; font-size:17px; }
+  .campo { aspect-ratio:10 / 12.4; margin:0 -4px; background:repeating-linear-gradient(#2a7340 0 10%, #2f7d46 10% 20%); } .campo .em-pe { display:block; } .logo-campo { height:auto; width:22%; } .campo .deitado { display:none; }
   .vaga { width:19%; } .foto { width:60%; } .lateral { margin:0 -4px; }
 }
 @media (max-width:430px) { .vaga .foto { width:56%; } }

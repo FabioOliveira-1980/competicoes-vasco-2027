@@ -114,6 +114,31 @@
     $('conferido').textContent = time.conferido ? `Elenco conferido em ${time.conferido}. Faltou alguém? Digite o nome na hora de escolher.` : '';
   }
 
+  // ---------- Próximo jogo do Vasco ----------
+  // Sai dos mesmos dados das tabelas. Só entra jogo com dia e hora marcados; 2 horas depois do começo, passa para o seguinte.
+  const carregarDados = (id) => new Promise((ok) => { const s = document.createElement('script'); s.onload = s.onerror = ok; s.src = `dados/${id}.js`; document.head.append(s); });
+  async function mostrarProximo() {
+    await Promise.all((time.jogos || []).map(carregarDados));
+    const curto = window.nomeTime, jogos = [];
+    for (const c of (time.jogos || []).map((id) => (window.CAMPEONATOS || {})[id]).filter((x) => x && x.fases)) {
+      for (const j of c.fases.flatMap((f) => (f.tipo === 'pontos' ? f.jogos : f.confrontos.flatMap((cf) => cf.jogos || [])))) {
+        const d = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(j.data || ''), h = /^(\d{2}):(\d{2})$/.exec(j.hora || '');
+        if (!d || !h || !j.mandante || !j.visitante || ![curto(j.mandante.nome), curto(j.visitante.nome)].includes('Vasco')) continue;
+        // Horário de Brasília, mesmo para quem abre o site em outro país.
+        const inicio = new Date(`${d[3]}-${d[2]}-${d[1]}T${j.hora}:00-03:00`);
+        if (!j.encerrado && inicio.getTime() + 2 * 3600e3 > Date.now()) jogos.push({ c, j, inicio });
+      }
+    }
+    const p = jogos.sort((a, b) => a.inicio - b.inicio)[0], lado = (t) => `<img src="${esc(t.escudo)}" alt="">`;
+    if (p) {
+      const semana = p.inicio.toLocaleDateString('pt-BR', { weekday: 'long', timeZone: 'America/Sao_Paulo' }).replace('-feira', '');
+      $('proximo').innerHTML = `<span class="escudos">${lado(p.j.mandante)}<i>×</i>${lado(p.j.visitante)}</span>
+        <p><small>Próximo jogo · ${esc(p.c.nome.replace('Campeonato ', ''))}</small><b>${esc(curto(p.j.mandante.nome))} × ${esc(curto(p.j.visitante.nome))}</b>
+        <span>${semana[0].toUpperCase() + semana.slice(1)}, ${p.j.data.slice(0, 5)}, ${esc(p.j.hora)} · ${esc(p.j.local || 'Estádio a definir')}</span></p>`;
+    } else $('proximo').innerHTML = '<p><small>Próximo jogo</small><span>Ainda sem data confirmada</span></p>';
+    $('proximo').hidden = false;
+  }
+
   // ---------- Escolha do jogador ----------
   const janela = $('escolha');
   let vaga = 0;
@@ -161,6 +186,7 @@
     // Campo
     const X = 40, Y = 176, W = L - 80, H = 1080;
     for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? '#2f7d46' : '#2a7340'; c.fillRect(X, Y + (i * H) / 10, W, H / 10 + 1); }
+    if (logo) { c.globalAlpha = .4; c.drawImage(logo, L / 2 - 110, Y + H / 2 - 110, 220, 220); c.globalAlpha = 1; }
     c.strokeStyle = 'rgba(255,255,255,.65)'; c.lineWidth = 4;
     const m = 20, cx = L / 2;
     c.strokeRect(X + m, Y + m, W - 2 * m, H - 2 * m);
@@ -334,4 +360,5 @@
   if (time.volta) { $('voltar').href = time.volta; $('voltar').textContent = '‹ Voltar para o ' + time.nome; }
   window.addEventListener('hashchange', () => location.reload());
   desenhar();
+  mostrarProximo();
 })();
