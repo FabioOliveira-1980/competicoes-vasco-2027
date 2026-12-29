@@ -6,12 +6,12 @@
 // Setores: gol, lat, zag, mei (volantes e meias), ata (pontas e centroavantes).
 window.ELENCOS = [
   {
-    id: 'profissional', nome: 'Profissional', capitao: 'Thiago Mendes', jogos: ['carioca', 'brasileirao', 'copa-do-brasil', 'sul-americana'], mostrar: true, conferido: '27/12/2026',
+    id: 'profissional', nome: 'Profissional', capitao: 'Thiago Mendes', jogos: ['carioca', 'brasileirao', 'copa-do-brasil', 'sul-americana'], mostrar: true, conferido: '29/12/2026',
     gol: ['Léo Jardim', 'Pablo', 'Phillipe Gabriel'],
     lat: ['Paulo Henrique', 'Puma Rodríguez', 'João Vitor', 'Lucas Piton', 'Cuiabano', 'Paulinho'],
     zag: ['Robert Renan', 'Saldivia', 'Lucas Freitas', 'Gabriel Pereira', 'Breno Sales'],
     mei: ['Thiago Mendes', 'Santiago Sosa', 'Cauan Barros', 'Mateus Carvalho', 'Euder', 'Lescano', 'Guilherme Estrella', 'Ramon Rique'],
-    ata: ['Andrés Gómez', 'Carlos Vinícius', 'Mosquera', 'David', 'Hinestroza', 'Loide Augusto', 'Colidio', 'Bruno Duarte', 'Brenner', 'Spinelli', 'Adson', 'Andrey Fernandes'],
+    ata: ['Andrés Gómez', 'Carlos Vinícius', 'Mosquera', 'Hinestroza', 'Loide Augusto', 'Colidio', 'Bruno Duarte', 'Brenner', 'Andrey Fernandes'],
     // Fotos escolhidas pelo Fabio, que decidiu publicar sem autorização do clube (27/12/2026).
     // Se alguém pedir a retirada: apague a linha do jogador e o arquivo; volta a aparecer com as iniciais.
     fotos: {
@@ -33,12 +33,9 @@ window.ELENCOS = [
       'Ramon Rique': { arquivo: 'jogadores/ramon-rique.jpg' },
       'Santiago Sosa': { arquivo: 'jogadores/santiago-sosa.jpg' },
       'Lescano': { arquivo: 'jogadores/lescano.jpg' },
-      'David': { arquivo: 'jogadores/david.jpg' },
       'Andrés Gómez': { arquivo: 'jogadores/andres-gomez.jpg' },
-      'Adson': { arquivo: 'jogadores/adson.jpg' },
       'Hinestroza': { arquivo: 'jogadores/hinestroza.jpg' },
       'Brenner': { arquivo: 'jogadores/brenner.jpg' },
-      'Spinelli': { arquivo: 'jogadores/spinelli.jpg' },
       'Colidio': { arquivo: 'jogadores/colidio.jpg' },
       'Bruno Duarte': { arquivo: 'jogadores/bruno-duarte.jpg' },
       'Loide Augusto': { arquivo: 'jogadores/loide-augusto.jpg' },
@@ -60,11 +57,11 @@ window.ELENCOS = [
     fotos: { 'Breno Sales': { arquivo: 'jogadores/breno-sales.jpg' } },
   },
   {
-    // Elenco de outubro/2026 (Wikipédia), sem as 8 que o clube não renovou e com a Annaysa, anunciada para 2027.
+    // Elenco de outubro/2026 (Wikipédia), sem as 9 que o clube não renovou e com a Annaysa, anunciada para 2027.
     // Aninha e Tita sobem da base, mas falta saber a posição.
-    id: 'feminino', nome: 'Feminino', jogos: [], fem: true, volta: 'feminino.html', mostrar: true, conferido: '27/12/2026',
+    id: 'feminino', nome: 'Feminino', jogos: [], fem: true, volta: 'feminino.html', mostrar: true, conferido: '29/12/2026',
     gol: ['Renata', 'Maria Alyce', 'Belinha'],
-    lat: ['Mayara', 'Ariely', 'Liz Barreto', 'Fernanda'],
+    lat: ['Mayara', 'Liz Barreto', 'Fernanda'],
     zag: ['Vilmara', 'Lidy', 'Ludmila', 'Isa Matos'],
     mei: ['Juh Morais', 'Emilly', 'Arce', 'Derrico', 'Gabi Rocha', 'Myla', 'Graciela Martínez', 'Carolzinha', 'Nayara Couto'],
     ata: ['Lourdes', 'Annaysa', 'Tefah', 'Helô', 'Silmara', 'Giovanna', 'Avril', 'Vick'],
@@ -73,7 +70,6 @@ window.ELENCOS = [
       'Maria Alyce': { arquivo: 'jogadores/maria-alyce.jpg' },
       'Belinha': { arquivo: 'jogadores/belinha.jpg' },
       'Mayara': { arquivo: 'jogadores/mayara.jpg' },
-      'Ariely': { arquivo: 'jogadores/ariely.jpg' },
       'Liz Barreto': { arquivo: 'jogadores/liz-barreto.jpg' },
       'Fernanda': { arquivo: 'jogadores/fernanda.jpg' },
       'Vilmara': { arquivo: 'jogadores/vilmara.jpg' },
